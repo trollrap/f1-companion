@@ -19,25 +19,10 @@
   "license": "Public domain",
   "author": "Unknown photographer"
  },
- "drivers/adams": {
-  "source": "https://commons.wikimedia.org/wiki/File:Philippe_Adams'_Lotus_109.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "BrokenGearbox"
- },
- "drivers/agabashian": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fred_Agabashian_1953_(cropped).jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
  "drivers/aguri_suzuki": {
   "source": "https://commons.wikimedia.org/wiki/File:Aguri_Suzuki_2008_Super_GT.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Morio"
- },
- "drivers/ahrens": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-82487-0008%2C_Internationale_Halle-Saale-Schleife_(cropped).jpg",
-  "license": "CC BY-SA 3.0 de",
-  "author": "Ulrich Kohls"
  },
  "drivers/aitken": {
   "source": "https://commons.wikimedia.org/wiki/File:2024-04-27_Motorsport%2C_DTM%2C_Oschersleben_STP_2025_(cropped).jpg",
@@ -69,16 +54,6 @@
   "license": "CC BY-SA 2.0",
   "author": "Jaime_Alguersuari_Canada_2010.jpg: Mark McArdle\nderivative work: F1fans (talk)"
  },
- "drivers/allison": {
-  "source": "https://commons.wikimedia.org/wiki/File:Phil_Hill_y_Cliff_Allison_-_El_Gr%C3%A1fico_2107.jpg",
-  "license": "Public domain",
-  "author": "El Gráfico"
- },
- "drivers/amati": {
-  "source": "https://commons.wikimedia.org/wiki/File:Brabham_BT60_-_Donington_Park.JPG",
-  "license": "CC BY-SA 3.0",
-  "author": "[1]"
- },
  "drivers/amon": {
   "source": "https://commons.wikimedia.org/wiki/File:AmonChris19730706.jpg",
   "license": "CC BY-SA 2.0 de",
@@ -89,20 +64,10 @@
   "license": "CC BY-SA 4.0",
   "author": "Auge=mit"
  },
- "drivers/andersson": {
-  "source": "https://commons.wikimedia.org/wiki/File:Paasraces_op_Zandvoort_(_Formule_III_)_Boye_Haye_(44)_op_kop%2C_gevolgd_door_Ande%2C_Bestanddeelnr_928-5289.jpg",
-  "license": "CC0",
-  "author": "Rob Croes / Anefo"
- },
  "drivers/andrews": {
   "source": "https://commons.wikimedia.org/wiki/File:KeithAndrews33.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Antonia Reeve Photography"
- },
- "drivers/andre_pilette": {
-  "source": "https://commons.wikimedia.org/wiki/File:1950-07-23_12h_Paris_Montlh%C3%A9ry_Ferrari_0014M_0052M.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer. From the Pilette archives.[3]"
  },
  "drivers/arundell": {
   "source": "https://commons.wikimedia.org/wiki/File:Peter_Arundell_1968_kl.JPG",
@@ -123,11 +88,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ian_Ashley.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Lynne Strong-Shinozaki"
- },
- "drivers/aston": {
-  "source": "https://commons.wikimedia.org/wiki/File:Aston_Butterworth_NB42_at_Crystal_Palace_2015.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Eagleash"
  },
  "drivers/attwood": {
   "source": "https://commons.wikimedia.org/wiki/File:Richard_Attwood_1968_kl.JPG",
@@ -164,25 +124,10 @@
   "license": "CC0",
   "author": "Hans van Dijk for Anefo \n\nNL-HaNA, ANEFO / neg. stroken, 1945-1989, 2.24.01.05, item number 932-2369"
  },
- "drivers/ball": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bobby_Ball_1951_Indianapolis_500_car_fire.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
- "drivers/bandini": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bandini1966cropped.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
- },
  "drivers/banks": {
   "source": "https://commons.wikimedia.org/wiki/File:Henry_Banks_1951_(3).jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/barbazza": {
-  "source": "https://commons.wikimedia.org/wiki/File:Barbazza_CART_1992.jpg",
-  "license": "CC BY 2.0",
-  "author": "Stuart Seeger from College Station, Texas, USA"
  },
  "drivers/barrichello": {
   "source": "https://commons.wikimedia.org/wiki/File:Stock_Car_2013_Etapa_Bahia_Fotos_Max_Ag_Haack_Bahia_Noticias_(7)_(8756442927)_(cropped).jpg",
@@ -195,19 +140,9 @@
   "author": "Petr Gabriel Photo"
  },
  "drivers/barth": {
-  "source": "https://commons.wikimedia.org/wiki/File:Edgar_Barth_podium_Nurburgring_1957.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Edgar_Barth_garland_Nurburgring_1957.jpg",
   "license": "CC BY 3.0",
   "author": "Willy Pragher"
- },
- "drivers/bassi": {
-  "source": "https://commons.wikimedia.org/wiki/File:1965_ASA_1000_GTC_Scuderia_Elmo.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
- "drivers/baumgartner": {
-  "source": "https://commons.wikimedia.org/wiki/File:Baumgartner_usgp_2004.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Rick Dikeman"
  },
  "drivers/bechem": {
   "source": "https://commons.wikimedia.org/wiki/File:Bechem_AFM_Norisring_1951.jpg",
@@ -220,24 +155,19 @@
   "author": "El Gráfico"
  },
  "drivers/bell": {
-  "source": "https://commons.wikimedia.org/wiki/File:Derek_Bell_(2356476570).jpg",
-  "license": "CC BY 2.0",
-  "author": "Freewheeling Daredevil from Kingston, TN, USA"
+  "source": "https://commons.wikimedia.org/wiki/File:Derek_Bell_1970.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Raimund Kommer"
  },
  "drivers/bellof": {
-  "source": "https://commons.wikimedia.org/wiki/File:Stefan_Bellof_7508-cropped.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stefan_Bellof_1982.jpg",
   "license": "CC BY-SA 4.0",
-  "author": "Rundvald"
+  "author": "Sam-4u"
  },
  "drivers/belmondo": {
-  "source": "https://commons.wikimedia.org/wiki/File:Paul_Belmondo_2018.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Georges Biard"
- },
- "drivers/bels": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tom_Belso_1973_(JOKAMAL3B08-11).tif",
-  "license": "CC BY 4.0",
-  "author": "Markku Lepola"
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Belmondo_par_Claude_Truong-Ngoc_juillet_2013.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Photo Claude TRUONG-NGOC"
  },
  "drivers/beltoise": {
   "source": "https://commons.wikimedia.org/wiki/File:Jean_Pierre_Beltoise_1969_N%C3%BCrburgring.jpg",
@@ -248,11 +178,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Olivier_Beretta_2012_WEC_Fuji.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Morio"
- },
- "drivers/bernard": {
-  "source": "https://commons.wikimedia.org/wiki/File:Eric_Bernard_Integralhelm_1994.png",
-  "license": "CC BY-SA 4.0",
-  "author": "Auge=mit"
  },
  "drivers/bernoldi": {
   "source": "https://commons.wikimedia.org/wiki/File:Enrique_Bernoldi_2007_Curitiba.jpg",
@@ -265,9 +190,9 @@
   "author": "Unknown authorUnknown author"
  },
  "drivers/beuttler": {
-  "source": "https://commons.wikimedia.org/wiki/File:1972_French_Grand_Prix_Beuttler_(5225615113).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "https://www.flickr.com/photos/zantafio56/"
+  "source": "https://commons.wikimedia.org/wiki/File:Mike_Beuttler_Integralhelm_1973.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Auge=mit"
  },
  "drivers/bhanudej": {
   "source": "https://commons.wikimedia.org/wiki/File:Air_cadets_learn_the_basics_of_flight_at_RNAS_St_Merryn_in_Cornwall%2C_February_1944._A22064-croponBirabongse_Bhanudej.jpg",
@@ -280,9 +205,9 @@
   "author": "Unknown authorUnknown author"
  },
  "drivers/binder": {
-  "source": "https://commons.wikimedia.org/wiki/File:1977_Argentine_Grand_Prix_Binder.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "source": "https://commons.wikimedia.org/wiki/File:Rennanzug_Helm_Hans_Binder_1976.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Lukas Raich"
  },
  "drivers/biondetti": {
   "source": "https://commons.wikimedia.org/wiki/File:1938ClementeBiondetti.jpg",
@@ -300,14 +225,14 @@
   "author": "Koen Suyk / Anefo"
  },
  "drivers/blundell": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mark_Blundell_portrait_2011_(cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mark_Blundell_portrait_2011.jpg",
   "license": "CC BY-SA 2.0",
   "author": "United Autosports"
  },
  "drivers/bobby_unser": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bobby_Unser_-_2015_Indianapolis_500_-_Sarah_Stierch.jpg",
-  "license": "CC BY 4.0",
-  "author": "SarahStierch"
+  "source": "https://commons.wikimedia.org/wiki/File:Bobby_Unser_-_Goodwood_Festival_of_Speed_2011_(9775251471).jpg",
+  "license": "CC BY 2.0",
+  "author": "PSParrot from England"
  },
  "drivers/boesel": {
   "source": "https://commons.wikimedia.org/wiki/File:Raul_Boesel_2007_Mil_Milhas_Brasil.jpg",
@@ -315,9 +240,9 @@
   "author": "Morio"
  },
  "drivers/bondurant": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bob_Portrait2_sm.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Lathe857"
+  "source": "https://commons.wikimedia.org/wiki/File:Bob_Bondurant_James_Coburn_1972.JPG",
+  "license": "Public domain",
+  "author": "ABC Television"
  },
  "drivers/bonetto": {
   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Felice_Bonetto.jpg",
@@ -359,11 +284,6 @@
   "license": "CC BY-SA 4.0",
   "author": "Yu Chu Chin"
  },
- "drivers/brack": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bill_Brack_Formula_Atlantic_EIS_1975.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Fred Young / Effem at en.wikipedia"
- },
  "drivers/brancatelli": {
   "source": "https://commons.wikimedia.org/wiki/File:Gianfranco_Brancatelli_(1974).jpg",
   "license": "Public domain",
@@ -380,14 +300,9 @@
   "author": "GBT2020"
  },
  "drivers/brooks": {
-  "source": "https://commons.wikimedia.org/wiki/File:1957_Aston_Martin_Tony_Brooks_Hotel_de_France.jpg",
-  "license": "Public domain",
-  "author": "Hotel de France"
- },
- "drivers/brudes": {
-  "source": "https://commons.wikimedia.org/wiki/File:Adolf_Brudes_im_BMW_328_Mille_Miglia_am_14.08.1976.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
+  "source": "https://commons.wikimedia.org/wiki/File:Tony_Brooks_Helm_Halbschale_1950er.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Auge=mit"
  },
  "drivers/bruni": {
   "source": "https://commons.wikimedia.org/wiki/File:Gianmaria_Bruni_2012_WEC_Fuji.jpg",
@@ -399,20 +314,10 @@
   "license": "CC BY-SA 2.0",
   "author": "United Autosports"
  },
- "drivers/bryan": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bryan_Dean_Van_Lines_Monza.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "The359"
- },
  "drivers/bucci": {
   "source": "https://commons.wikimedia.org/wiki/File:Clemar_Bucci.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Subject's family"
- },
- "drivers/bucknum": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ron_Bucknum_met_zijn_Honda_(1964).jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Harry Pot"
  },
  "drivers/buemi": {
   "source": "https://commons.wikimedia.org/wiki/File:%C3%96AMTC_Welt_des_Motorsports_2016-78_(cropped).jpg",
@@ -425,17 +330,17 @@
   "author": "UnknownUnknown"
  },
  "drivers/bussinello": {
-  "source": "https://commons.wikimedia.org/wiki/File:1966-07-17_GP_Mugello_De_Tomaso_Sport_5000_Bussinello.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1967_Autodelta_team.jpg",
   "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "author": "Unknown photographer (Studio picture)"
  },
  "drivers/button": {
-  "source": "https://commons.wikimedia.org/wiki/File:2018_British_Grand_Prix_-_Jenson_Button_(08).jpg",
-  "license": "CC BY 2.0",
-  "author": "Engyles"
+  "source": "https://commons.wikimedia.org/wiki/File:Jenson_Button_bust%2C_Hungaroring_(Ank_kumar)_10.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Ank kumar"
  },
  "drivers/cabianca": {
-  "source": "https://commons.wikimedia.org/wiki/File:Giulio_Cabianca_in_an_OSCA_(cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Giulio_Cabianca_in_an_OSCA.jpg",
   "license": "Public domain",
   "author": "Unknown photographer"
  },
@@ -450,9 +355,9 @@
   "author": "KVYTICAL"
  },
  "drivers/campos": {
-  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Campos_Integralhelm_1987.png",
-  "license": "CC BY-SA 4.0",
-  "author": "Auge=mit"
+  "source": "https://commons.wikimedia.org/wiki/File:Monoplazas_Adri%C3%A1n_Campos.jpg",
+  "license": "CC BY 4.0",
+  "author": "Sentoan"
  },
  "drivers/cantrell": {
   "source": "https://commons.wikimedia.org/wiki/File:Bill_Cantrell_1951.jpg",
@@ -463,11 +368,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Capelli_1991_(cropped).jpg",
   "license": "CC BY 2.0",
   "author": "StuSeeger"
- },
- "drivers/carini": {
-  "source": "https://commons.wikimedia.org/wiki/File:Piero_Carini.jpeg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
  },
  "drivers/carter": {
   "source": "https://commons.wikimedia.org/wiki/File:Duane_Carter_at_Soldier_Field_circa_1946.jpg",
@@ -499,20 +399,10 @@
   "license": "CC0",
   "author": "Joost Evers / Anefo;"
  },
- "drivers/charlton": {
-  "source": "https://commons.wikimedia.org/wiki/File:McLaren_M23_(Emerson_Fittipaldi)_-_001.jpg",
-  "license": "Public domain",
-  "author": "Mutari"
- },
  "drivers/cheever": {
   "source": "https://commons.wikimedia.org/wiki/File:Eddie_Cheever_Jr_2009_Indy_500_Second_Qual_Day.JPG",
   "license": "CC BY-SA 3.0",
   "author": "Manningmbd"
- },
- "drivers/chiesa": {
-  "source": "https://commons.wikimedia.org/wiki/File:1992_Andrea_Chiesa_Fondmetal_cropped.jpg",
-  "license": "CC BY 2.0",
-  "author": "Iwao from Tokyo, Japan"
  },
  "drivers/chilton": {
   "source": "https://commons.wikimedia.org/wiki/File:Max_Chilton_2.jpg",
@@ -523,11 +413,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Louis_Chiron_1931.jpg",
   "license": "Public domain",
   "author": "Georges Devred"
- },
- "drivers/chitwood": {
-  "source": "https://commons.wikimedia.org/wiki/File:Chitwood's_Thrill_Show_at_Wall_Stadium_(1954)_a.jpg",
-  "license": "Public domain",
-  "author": "unknown race organizer"
  },
  "drivers/christian_fittipaldi": {
   "source": "https://commons.wikimedia.org/wiki/File:Christian_Fittipaldi_2006_Curitiba.jpg",
@@ -555,24 +440,14 @@
   "author": "Nuvolari72"
  },
  "drivers/comotti": {
-  "source": "https://commons.wikimedia.org/wiki/File:GianfrancoComotti.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1934-Peduzzi-Comotti-Alfa6C1500.png",
   "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "author": "Unknown photographer"
  },
  "drivers/connor": {
-  "source": "https://commons.wikimedia.org/wiki/File:George_Connor_1933.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:George_Connor_1954_(cropped).jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/constantine": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ward_and_Constantine%2C_July_25%2C_1959.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Doncooke2"
- },
- "drivers/corrado_fabi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Corrado_Fabi_Brabham_BT53_1984_Dallas_F1.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "twm1340"
  },
  "drivers/coulthard": {
   "source": "https://commons.wikimedia.org/wiki/File:David_Coulthard_at_the_2025_Adelaide_Grand_Final_Parade_-_12.jpg",
@@ -594,11 +469,6 @@
   "license": "Public domain",
   "author": "El Gráfico"
  },
- "drivers/daigh": {
-  "source": "https://commons.wikimedia.org/wiki/File:John_Fitch%2C_center%2C_with_Pedro_Rodriguez_and_Chuck_Daigh_Lime_Rock_Formula_Libre_1959.jpg",
-  "license": "CC0",
-  "author": "Doncooke2"
- },
  "drivers/dalmas": {
   "source": "https://commons.wikimedia.org/wiki/File:Yannick_DALMAS.JPG",
   "license": "CC BY-SA 3.0",
@@ -610,14 +480,14 @@
   "author": "Hans van Dijk for Anefo \n\nNL-HaNA, ANEFO / neg. stroken, 1945-1989, 2.24.01.05, item number 932-2374"
  },
  "drivers/dambrosio": {
-  "source": "https://commons.wikimedia.org/wiki/File:DAmbrosio_marussia_monaco_2011_cropped_version.jpg",
-  "license": "CC BY 2.0",
-  "author": "Nick Webb"
+  "source": "https://commons.wikimedia.org/wiki/File:DAmbrosioBerlin_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "F1editor22"
  },
  "drivers/damon_hill": {
-  "source": "https://commons.wikimedia.org/wiki/File:Damon_Hill_at_the_Atlassian_Williams_Racing_Fan_Zone_of_2026_(028A8250).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Yu Chu Chin"
+  "source": "https://commons.wikimedia.org/wiki/File:Damon_Hill_in_the_paddock_before_the_1993_British_Grand_Prix_(32873541593)_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Original:  Martin Lee from London, UK / Derivative work:  Danyele"
  },
  "drivers/danner": {
   "source": "https://commons.wikimedia.org/wiki/File:Christian_Danner_1995_Deutsche_Tourenwagen_Meisterschaft%2C_Donington_Park.jpg",
@@ -634,20 +504,15 @@
   "license": "CC BY-SA 4.0",
   "author": "Yu Chu Chin"
  },
- "drivers/david_walker": {
-  "source": "https://commons.wikimedia.org/wiki/File:David_Walker_1971_Lotus_56_B_Pratt_Whitney.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Raimund Kommer"
- },
  "drivers/da_matta": {
   "source": "https://commons.wikimedia.org/wiki/File:Cdmlb06.jpg",
   "license": "CC BY 2.5",
   "author": ""
  },
  "drivers/da_silva_ramos": {
-  "source": "https://commons.wikimedia.org/wiki/File:1955-02-27_Agadir_start.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
+  "source": "https://commons.wikimedia.org/wiki/File:GordiniType32.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Ton1~commonswiki"
  },
  "drivers/deletraz": {
   "source": "https://commons.wikimedia.org/wiki/File:Jean-Denis_D%C3%A9l%C3%A9traz_-_Le_Mans_2012.JPG",
@@ -659,30 +524,10 @@
   "license": "CC BY-SA 3.0",
   "author": "Harald Bischoff"
  },
- "drivers/desire_wilson": {
-  "source": "https://commons.wikimedia.org/wiki/File:The_winning_De_Cadenet_Lola_LM_-_Alain_de_Cadenet_%26_Desire_Wilson_at_the_1980_Silverstone_6_Hours_(50248102498).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
- },
- "drivers/de_adamich": {
-  "source": "https://commons.wikimedia.org/wiki/File:AlfaRomeo_33T12_-_Andrea_de_Adamich.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Spurzem"
- },
  "drivers/de_angelis": {
   "source": "https://commons.wikimedia.org/wiki/File:Anefo_932-2371_Elio_de_Angelis_03.07.1982.jpg",
   "license": "CC0",
   "author": "Hans van Dijk for Anefo"
- },
- "drivers/de_cesaris": {
-  "source": "https://commons.wikimedia.org/wiki/File:Andrea_De_Cesaris_1982.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Gel"
- },
- "drivers/de_dryver": {
-  "source": "https://commons.wikimedia.org/wiki/File:Kremer_962CK6.jpg",
-  "license": "CC BY 2.0",
-  "author": "andy_c from Northamptonish, UK"
  },
  "drivers/de_filippis": {
   "source": "https://commons.wikimedia.org/wiki/File:Maria_Teresa_de_Filippis_(cropped).jpg",
@@ -690,14 +535,9 @@
   "author": "Bertazzini.[3]"
  },
  "drivers/de_graffenried": {
-  "source": "https://commons.wikimedia.org/wiki/File:Toulo_de_Graffenried.gif",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
- "drivers/de_klerk": {
-  "source": "https://commons.wikimedia.org/wiki/File:Porsche_906-_different_angle%2C_exaggerations!_(6268295695).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Bill Abbott"
+  "source": "https://commons.wikimedia.org/wiki/File:Schauinslandrennen-_Siegerehrung%3B_de_Graffenried_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._025705b.jpeg",
+  "license": "CC BY 4.0",
+  "author": "Willy Pragher"
  },
  "drivers/de_la_rosa": {
   "source": "https://commons.wikimedia.org/wiki/File:Pedro_de_la_Rosa_2010_Malaysia.jpg",
@@ -710,9 +550,9 @@
   "author": "Unknown authorUnknown author"
  },
  "drivers/de_tomaso": {
-  "source": "https://commons.wikimedia.org/wiki/File:Alejandro_detomaso.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1965_De_Tomaso_P70_Medardo_e_Alejandro.png",
   "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "author": "Unknown photographer"
  },
  "drivers/de_villota": {
   "source": "https://commons.wikimedia.org/wiki/File:Emilio_de_Villota_(cropped).jpg",
@@ -733,11 +573,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:2014_DTM_HockenheimringII_Paul_di_Resta_by_2eight_8SC5384_(cropped2).jpg",
   "license": "CC BY-SA 3.0 de",
   "author": "Stefan Brending (2eight)"
- },
- "drivers/dolhem": {
-  "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Dolhem%2C_John_Watson_and_Clay_Regazzoni_1974_Watkins_Glen.jpg",
-  "license": "CC BY 2.0",
-  "author": "Christian Sinclair"
  },
  "drivers/donnelly": {
   "source": "https://commons.wikimedia.org/wiki/File:Martin_Donnelly_at_the_2026_Adelaide_Motorsport_Festival_(028A6518).jpg",
@@ -764,30 +599,20 @@
   "license": "CC BY-SA 4.0",
   "author": "Rob Petersen"
  },
- "drivers/driver": {
-  "source": "https://commons.wikimedia.org/wiki/File:AJS_7R_motorcycle.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": ""
- },
  "drivers/dumfries": {
-  "source": "https://commons.wikimedia.org/wiki/File:Hall_of_fame_Le_Mans-Dumfries.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Hall_of_fame_Le_Mans-winners_1988.jpg",
   "license": "CC BY-SA 4.0",
   "author": "OldLion"
  },
  "drivers/dusio": {
-  "source": "https://commons.wikimedia.org/wiki/File:Taruffi-Dusio-Savonuzzi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Coppa_asti_spumante_1947.jpg",
   "license": "Public domain",
-  "author": "Unknown photographer"
+  "author": "No machine-readable author provided. Registro bandini assumed (based on copyright claims)."
  },
  "drivers/eaton": {
   "source": "https://commons.wikimedia.org/wiki/File:24_heures_du_MANS_1971_14_(5000962841).jpg",
   "license": "CC BY-SA 2.0",
   "author": "ZANTAFIO56"
- },
- "drivers/edwards": {
-  "source": "https://commons.wikimedia.org/wiki/File:Formule_1_en_2_races_op_Zandvoort_nr._2_Edwards_(GB)_met_nummer_4_en_Lumger_(US%2C_Bestanddeelnr_929-7196.jpg",
-  "license": "CC0",
-  "author": "Koen Suyk / Anefo"
  },
  "drivers/elford": {
   "source": "https://commons.wikimedia.org/wiki/File:Vic_Elford_Watkins_Glen_2010_(cropped).jpg",
@@ -810,8 +635,8 @@
   "author": "Blue estel"
  },
  "drivers/ertl": {
-  "source": "https://commons.wikimedia.org/wiki/File:HaraldErtl1977.jpg",
-  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:HaraldErtlZolder1978.jpg",
+  "license": "CC BY 3.0",
   "author": "Eddi Laumanns aka RX-Guru"
  },
  "drivers/estefano": {
@@ -824,25 +649,15 @@
   "license": "Public domain",
   "author": "Agence de presse Meurisse"
  },
- "drivers/evans": {
-  "source": "https://commons.wikimedia.org/wiki/File:Monaco_1975_-_Bob_Evans_-_NQ.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Lelièvre Jean-Philippe"
- },
  "drivers/facetti": {
   "source": "https://commons.wikimedia.org/wiki/File:Carlo_Facetti_-_1975_-_Lancia_Marlboro.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
  },
  "drivers/fagioli": {
-  "source": "https://commons.wikimedia.org/wiki/File:Luigi_Fagioli_in_his_Maserati_at_the_1932_Targa_Florio_(cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1950-04-23_Mille_Miglia_Osca_MT4_Fagioli_Diotallevi.jpg",
   "license": "Public domain",
-  "author": "Agence de presse Meurisse"
- },
- "drivers/fairman": {
-  "source": "https://commons.wikimedia.org/wiki/File:Allard_J2X_Le_Mans_(1952)_(18678221540).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Kevin Decherf from Nantes, France"
+  "author": "Unknown photographer"
  },
  "drivers/fangio": {
   "source": "https://commons.wikimedia.org/wiki/File:Juan_Manuel_Fangio_(circa_1952).jpg",
@@ -864,38 +679,28 @@
   "license": "CC BY-SA 3.0",
   "author": "Morio"
  },
- "drivers/fitch": {
-  "source": "https://commons.wikimedia.org/wiki/File:1950_Fitch-Whitmore_Special%2C_front_left_(Greenwich%2C_2018).jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Mr.choppers"
- },
- "drivers/flaherty": {
-  "source": "https://commons.wikimedia.org/wiki/File:Pat_Flaherty_wreck_1949.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
  "drivers/flinterman": {
   "source": "https://commons.wikimedia.org/wiki/File:Majoor_Flinterman%2C_Bestanddeelnr_903-5819.jpg",
   "license": "CC0",
   "author": "Nationaal Archief"
  },
  "drivers/flockhart": {
-  "source": "https://commons.wikimedia.org/wiki/File:Coopers_lead_home_Donington_2007.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "John Chapman (Pyrope)"
+  "source": "https://commons.wikimedia.org/wiki/File:Scene_at_Le_Mans_prior_to_the_disaster_(1536744).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Geoff Charles"
  },
  "drivers/fohr": {
-  "source": "https://commons.wikimedia.org/wiki/File:Myron_Fohr_(circa_1946)_(1).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Myron_Fohr_(circa_1946).jpg",
   "license": "Public domain",
   "author": "Chicago Auto Racing Association"
  },
  "drivers/follmer": {
-  "source": "https://commons.wikimedia.org/wiki/File:George_Follmer_1973.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Raimund Kommer"
+  "source": "https://commons.wikimedia.org/wiki/File:1973_Vallelunga_6-Hours_-_Cevert%2C_Beltoise%2C_Schenken%2C_Follmer.jpg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
  },
  "drivers/fontana": {
-  "source": "https://commons.wikimedia.org/wiki/File:Expo_Warnes_2026._Torino_2011_r%C3%A9plica_de_Norberto_Fontana_-_(1).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Expo_Warnes_2026._Torino_2011_r%C3%A9plica_de_Norberto_Fontana_-_(2).jpg",
   "license": "CC BY 4.0",
   "author": "Just a Man"
  },
@@ -904,20 +709,15 @@
   "license": "CC BY 4.0",
   "author": "SarahStierch"
  },
- "drivers/franchi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Gimax_GP_Monza_1978.png",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
  "drivers/freeland": {
   "source": "https://commons.wikimedia.org/wiki/File:Don_Freeland_1953_(cropped).jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
  },
  "drivers/frentzen": {
-  "source": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_a.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Frent1ah.jpg: The original uploader was Ger1axg at German Wikipedia.\nderivative work: Canis dirus"
+  "source": "https://commons.wikimedia.org/wiki/File:H-HFrentzen.jpg",
+  "license": "CC BY-SA 2.5",
+  "author": "Steve Gregory"
  },
  "drivers/frere": {
   "source": "https://commons.wikimedia.org/wiki/File:2003-04-26_Paul_Fr%C3%A8re_Cfs.JPG",
@@ -929,20 +729,10 @@
   "license": "CC BY-SA 2.0",
   "author": ""
  },
- "drivers/gabbiani": {
-  "source": "https://commons.wikimedia.org/wiki/File:Beppe_Gabbiani_crop.jpg",
-  "license": "CC BY 2.0",
-  "author": "Spyder Monkey, original author Emil Kirschner"
- },
  "drivers/gachot": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bertrand_Gachot_-_1991_US_GP.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bertrand_gachot_1991.jpg",
   "license": "CC BY 2.0",
   "author": "Stuart Seeger"
- },
- "drivers/galica": {
-  "source": "https://commons.wikimedia.org/wiki/File:Brabham_BT37_2009_Lime_Rock.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Mike Powell from United States"
  },
  "drivers/galli": {
   "source": "https://commons.wikimedia.org/wiki/File:1972_Targa_Florio_-_Nanni_Galli_(cropped).jpg",
@@ -955,7 +745,7 @@
   "author": "Ex Editorial Haynes"
  },
  "drivers/gamble": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fred_Gamble_-_1961_U.S._National_Championship.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Fred_Gamble_(1967).jpg",
   "license": "CC BY-SA 3.0",
   "author": "CaptainVegas"
  },
@@ -964,40 +754,25 @@
   "license": "CC BY-SA 4.0",
   "author": "StickboyNZ"
  },
- "drivers/gardner": {
-  "source": "https://commons.wikimedia.org/wiki/File:1969-06-01_Porsche_917.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": ""
- },
  "drivers/gartner": {
   "source": "https://commons.wikimedia.org/wiki/File:Grab_Jo_Gartner.jpg",
   "license": "CC BY-SA 3.0",
   "author": "HeinzLW"
  },
- "drivers/gaze": {
-  "source": "https://commons.wikimedia.org/wiki/File:1954_Frazer_Nash_Sebring_(31325227034).jpg",
-  "license": "CC BY 2.0",
-  "author": "David Merrett from Daventry, England"
- },
  "drivers/gendebien": {
-  "source": "https://commons.wikimedia.org/wiki/File:Olivier_Gendebien%2C_1960s.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1962-05-06_Targa_Florio_winners_Mairesse_Gendebien_Rodriguez.jpg",
   "license": "Public domain",
   "author": "Unknown photographer"
  },
  "drivers/gene": {
-  "source": "https://commons.wikimedia.org/wiki/File:Marc_Gen%C3%A9_Le_Mans_drivers_parade_2011.jpg",
-  "license": "CC BY 2.0",
-  "author": "David Merrett from Daventry, England"
+  "source": "https://commons.wikimedia.org/wiki/File:Hall_of_fame_Le_Mans-winners_2009.JPG",
+  "license": "CC BY-SA 4.0",
+  "author": "OldLion"
  },
  "drivers/gerhard_berger": {
   "source": "https://commons.wikimedia.org/wiki/File:Gerhard_Berger_1991USA.jpg",
   "license": "CC BY 2.0",
   "author": "StuSeeger"
- },
- "drivers/gerini": {
-  "source": "https://commons.wikimedia.org/wiki/File:Gerino_Gerini_1954-10-06.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
  },
  "drivers/gethin": {
   "source": "https://commons.wikimedia.org/wiki/File:Peter_Gethin%2C_Bestanddeelnr_924-6614.jpg",
@@ -1018,11 +793,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Giacomo_Russo_1966.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/gilles_villeneuve": {
-  "source": "https://commons.wikimedia.org/wiki/File:Gilles_Villeneuve_1979_Imola.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "ideogibs"
  },
  "drivers/ginther": {
   "source": "https://commons.wikimedia.org/wiki/File:Richie_Ginther_and_Roger_Penske%2C_1964_(cropped).jpg",
@@ -1049,21 +819,6 @@
   "license": "CC BY-SA 4.0",
   "author": "Steffen Prößdorf"
  },
- "drivers/glockler": {
-  "source": "https://commons.wikimedia.org/wiki/File:Porsche_Gl%C3%B6ckler_Coupe_1954_Front.JPG",
-  "license": "CC BY-SA 3.0 de",
-  "author": "Buch-t"
- },
- "drivers/godia": {
-  "source": "https://commons.wikimedia.org/wiki/File:Hawthorn_and_Collins_Ferraris_Nurburgring_1957.jpg",
-  "license": "CC BY 3.0",
-  "author": "Willy Pragher"
- },
- "drivers/godin_de_beaufort": {
-  "source": "https://commons.wikimedia.org/wiki/File:N._13_at_1962_Dutch_Grand_Prix_(2)_(cropped).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Bilsen, Joop van / Anefo / neg. stroken, 1945-1989, 2.24.01.05, item number 913-9366"
- },
  "drivers/gounon": {
   "source": "https://commons.wikimedia.org/wiki/File:Jean-Marc_Gounon_(2015).JPG",
   "license": "CC BY-SA 4.0",
@@ -1073,11 +828,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:HillGraham1969Aug.jpg",
   "license": "CC BY-SA 2.0 de",
   "author": "Lothar Spurzem"
- },
- "drivers/graham_whitehead": {
-  "source": "https://commons.wikimedia.org/wiki/File:El%C3%A4intarhanajot_1959_(KUVKOSKN852-24).jpg",
-  "license": "CC BY 4.0",
-  "author": "Kosken Kuvaamo"
  },
  "drivers/gregory": {
   "source": "https://commons.wikimedia.org/wiki/File:GregoryMasten1965.jpg",
@@ -1098,11 +848,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Briangubby.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Bretonbanquet (talk) / Steve Dennis"
- },
- "drivers/guerra": {
-  "source": "https://commons.wikimedia.org/wiki/File:Miguel_Angel_Guerra_Renault_Fuego_(1989).jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
  },
  "drivers/guerrero": {
   "source": "https://commons.wikimedia.org/wiki/File:Roberto_Guerrero_2010_Indy_500_Practice_Day_7.JPG",
@@ -1125,9 +870,9 @@
   "author": "Lutz H"
  },
  "drivers/hahne": {
-  "source": "https://commons.wikimedia.org/wiki/File:Hahne%2C_Hubert_-_1968.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_F2%2C_4-Zyl.%2C_2_l_-_Hahne_1968.jpg",
   "license": "CC BY-SA 2.0 de",
-  "author": ""
+  "author": "Lothar Spurzem"
  },
  "drivers/hailwood": {
   "source": "https://commons.wikimedia.org/wiki/File:Mike_Hailwood.jpg",
@@ -1135,9 +880,9 @@
   "author": "Jack de Nijs for Anefo"
  },
  "drivers/hakkinen": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mika_H%C3%A4kkinen_at_the_2026_Adelaide_Motorsport_Festival_(028A7498).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mika_H%C3%A4kkinen_Champions_for_Charity_2016-07-27.jpg",
   "license": "CC BY-SA 4.0",
-  "author": "Yu Chu Chin"
+  "author": "Sven Mandel"
  },
  "drivers/hall": {
   "source": "https://commons.wikimedia.org/wiki/File:Jim_Hall_(racer).jpg",
@@ -1148,11 +893,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Sam_Hanks_1942_RESTORED.jpg",
   "license": "Public domain",
   "author": "Los Angeles Daily News"
- },
- "drivers/hansgen": {
-  "source": "https://commons.wikimedia.org/wiki/File:1962_Stanguellini_Delfino_Formula_Junior_(rear)%2C_ex-Cunningham_at_Greenwich_2018.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Mr.choppers"
  },
  "drivers/hansjoachim_stuck": {
   "source": "https://commons.wikimedia.org/wiki/File:HansJoachimStuck2008.jpg",
@@ -1170,24 +910,19 @@
   "author": "F1fans"
  },
  "drivers/hasemi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_LM_-_Kazuyoshi_Hoshino%2C_Masahiro_Hasemi_%26_Toshio_Suzuki_at_Dunlop_Curve_at_the_1996_Le_Mans_(51718055585).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
+  "source": "https://commons.wikimedia.org/wiki/File:Hasemi_Helmet_1992_Shoei.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Sasa21"
  },
  "drivers/hawkins": {
-  "source": "https://commons.wikimedia.org/wiki/File:Hawkins%2C_Paul_1966.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Hawkins_(1968).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Eric Koch for Anefo"
  },
  "drivers/hawthorn": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mike_Hawthorn_1958_Argentine_GP.jpg",
-  "license": "Public domain",
-  "author": ""
- },
- "drivers/hayje": {
-  "source": "https://commons.wikimedia.org/wiki/File:Formule_1_en_2_races_op_Zandvoort_Nederlander_Bob_Hayje_in_actie%2C_Bestanddeelnr_929-7197.jpg",
-  "license": "CC0",
-  "author": "Koen Suyk / Anefo"
+  "source": "https://commons.wikimedia.org/wiki/File:Scene_at_Le_Mans_prior_to_the_disaster_(1536748).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Geoff Charles"
  },
  "drivers/heidfeld": {
   "source": "https://commons.wikimedia.org/wiki/File:Nick_Heidfeld_2014_WEC_Fuji.jpg",
@@ -1254,15 +989,10 @@
   "license": "CC BY-SA 3.0",
   "author": "Dick Ralstin"
  },
- "drivers/ian_scheckter": {
-  "source": "https://commons.wikimedia.org/wiki/File:1977_Argentine_Grand_Prix_Ian_Scheckter.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
  "drivers/ickx": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mille_Miglia_2018_press_conference%2C_Le_Grand-Saconnex_(1X7A9592).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Matti Blume"
+  "source": "https://commons.wikimedia.org/wiki/File:Jacky_Ickx_(cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "WolfgangS at German Wikipedia\n\n(Original text: WolfgangS)"
  },
  "drivers/ide": {
   "source": "https://commons.wikimedia.org/wiki/File:Yuji_Ide_2008_Super_GT.jpg",
@@ -1275,19 +1005,14 @@
   "author": "El Gráfico"
  },
  "drivers/inoue": {
-  "source": "https://commons.wikimedia.org/wiki/File:Taki_Inoue_1995_Britain.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Fox 1 from Beta Quadrant, England"
+  "source": "https://commons.wikimedia.org/wiki/File:Inoue_Footwork_Monaco.jpg",
+  "license": "CC BY-SA 2.5",
+  "author": "Steve Gregory"
  },
  "drivers/ireland": {
-  "source": "https://commons.wikimedia.org/wiki/File:Innes_Ireland_1968.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Raimund Kommer"
- },
- "drivers/irvine": {
-  "source": "https://commons.wikimedia.org/wiki/File:Eddie_Irvine_on_the_podium_at_the_1994_Le_Mans_(cropped).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Original:  Martin Lee from London, UK / Derivative work:  Danyele"
+  "source": "https://commons.wikimedia.org/wiki/File:Het_rennerskwartier_Stirling_Moss_(links)_in_gesprek_met_Innes_Ireland%2C_Bestanddeelnr_912-5052.jpg",
+  "license": "CC0",
+  "author": "Anefo"
  },
  "drivers/irwin": {
   "source": "https://commons.wikimedia.org/wiki/File:Chris_Irwin_1968.JPG",
@@ -1345,9 +1070,9 @@
   "author": ""
  },
  "drivers/johansson": {
-  "source": "https://commons.wikimedia.org/wiki/File:Stefan_Johansson_at_the_2026_Adelaide_Motorsport_Festival_(028A6526).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Yu Chu Chin"
+  "source": "https://commons.wikimedia.org/wiki/File:Stefan_Johansson_(3250955803).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Hans J E"
  },
  "drivers/jolyon_palmer": {
   "source": "https://commons.wikimedia.org/wiki/File:Jolyon_Palmer_2016_Malaysia.jpg",
@@ -1385,17 +1110,17 @@
   "author": "Bryan Lipovetsky from Toronto, Canada"
  },
  "drivers/karthikeyan": {
-  "source": "https://commons.wikimedia.org/wiki/File:Narain_Karthikeyan_2011_Malaysia.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Morio"
+  "source": "https://commons.wikimedia.org/wiki/File:NarainKarthikeyan.JPG",
+  "license": "CC BY 2.0 de",
+  "author": "Lutz H"
  },
  "drivers/katayama": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ukyo_Katayama_2008.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Morio"
+  "source": "https://commons.wikimedia.org/wiki/File:Ukyo_Katayama_2007.jpg",
+  "license": "CC BY 2.0",
+  "author": "Masaru Kamikura"
  },
  "drivers/kavanagh": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ken_Kavanagh_1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ken_Kavanagh.jpg",
   "license": "CC0",
   "author": "Harry Pot for Anefo"
  },
@@ -1413,16 +1138,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Anefo_932-2378_Keke_Rosberg%2C_Zandvoort%2C_03-07-1982.jpg",
   "license": "CC0",
   "author": "Hans van Dijk for Anefo"
- },
- "drivers/kelly": {
-  "source": "https://commons.wikimedia.org/wiki/File:Joe_Kelly_in_Jaguar_C-Type.jpg",
-  "license": "Public domain",
-  "author": "red kelly"
- },
- "drivers/kessel": {
-  "source": "https://commons.wikimedia.org/wiki/File:Loris_Kessel_-_Brabham_BT44_-_1976_Race_of_Champions%2C_Brands_Hatch.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee"
  },
  "drivers/kevin_magnussen": {
   "source": "https://commons.wikimedia.org/wiki/File:Kevin_Magnussen%2C_2019_Formula_One_Tests_Barcelona_(cropped).jpg",
@@ -1449,20 +1164,10 @@
   "license": "Public domain",
   "author": "El Gráfico"
  },
- "drivers/klodwig": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006301_028_Stadtparkrennen_%22Rund_um_das_Scheibenholz%22.jpg",
-  "license": "CC BY-SA 3.0 de",
-  "author": "Roger Rössing / Renate Rössing"
- },
  "drivers/kobayashi": {
   "source": "https://commons.wikimedia.org/wiki/File:Kamui_Kobayashi_2024_WEC_Fuji_1.jpg",
   "license": "CC BY-SA 4.0",
   "author": "Morio"
- },
- "drivers/koinigg": {
-  "source": "https://commons.wikimedia.org/wiki/File:Koinigg%2C_Helmut%2C_BMW_Alpina_-_1974-07-13_(cropped).jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
  },
  "drivers/kovalainen": {
   "source": "https://commons.wikimedia.org/wiki/File:Heikki_Kovalainen_2010_Malaysia.jpg",
@@ -1470,19 +1175,14 @@
   "author": "Morio"
  },
  "drivers/krause": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1108-021%2C_Dresden%2C_Kabinett_des_Freistaat_Sachsen_(cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1108-021%2C_Dresden%2C_Kabinett_des_Freistaat_Sachsen.jpg",
   "license": "CC BY-SA 3.0 de",
   "author": "Matthias Hiekel"
  },
  "drivers/kubica": {
-  "source": "https://commons.wikimedia.org/wiki/File:Robert_Kubica_at_Monza_2023.jpg",
-  "license": "CC BY 2.0",
-  "author": "bonebeast"
- },
- "drivers/kuhnke": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-82487-0011%2C_Internationale_Halle-Saale-Schleife.jpg",
-  "license": "CC BY-SA 3.0 de",
-  "author": "Ulrich Kohls"
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Kubica.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "www.kubica.pl"
  },
  "drivers/kvyat": {
   "source": "https://commons.wikimedia.org/wiki/File:Daniil_Kvyat_2015_Malaysia.jpg",
@@ -1500,9 +1200,9 @@
   "author": "Thesupermat"
  },
  "drivers/lammers": {
-  "source": "https://commons.wikimedia.org/wiki/File:Jan_Lammers_LeMans24_2017.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Muztiko"
+  "source": "https://commons.wikimedia.org/wiki/File:Jan_Lammers_(2007).JPG",
+  "license": "CC BY 2.0 de",
+  "author": "Lutz H"
  },
  "drivers/lamy": {
   "source": "https://commons.wikimedia.org/wiki/File:Pedro_Lamy_Le_Mans_Series_Interlagos_Novembro_2007.jpg",
@@ -1524,11 +1224,6 @@
   "license": "CC BY-SA 3.0",
   "author": "Morio"
  },
- "drivers/larrauri": {
-  "source": "https://commons.wikimedia.org/wiki/File:1988_F1_Spa_Oscar_Larrauri.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Eurobrun"
- },
  "drivers/larrousse": {
   "source": "https://commons.wikimedia.org/wiki/File:GerardLarrousse1975.jpg",
   "license": "CC BY-SA 3.0",
@@ -1543,26 +1238,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Lauda_at_1982_Dutch_Grand_Prix.jpg",
   "license": "CC0",
   "author": "Hans van Dijk for Anefo \n\n/ neg. stroken, 1945-1989, 2.24.01.05, item number 932-2315"
- },
- "drivers/laurent": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ecosse_and_Francorchamps_Jaguar_C-types_Zandvoort_1954_crop.jpg",
-  "license": "CC0",
-  "author": "Joop van Bilsen"
- },
- "drivers/lavaggi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Lavaggi_LS1_Spa_2009.JPG",
-  "license": "CC BY-SA 3.0",
-  "author": "DoomWarrior"
- },
- "drivers/leclere": {
-  "source": "https://commons.wikimedia.org/wiki/File:Italian_F3_Championship_1973-09-23_Monza_-_Michel_Lecl%C3%A8re_(Alpine_A364).jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
- "drivers/lees": {
-  "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Thierry_Boutsen%2C_Ralf_Kelleners_%26_Geoff_Lees_at_the_1998_Le_Mans_(51841391200).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
  },
  "drivers/legat": {
   "source": "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Museum_(51010747627).jpg",
@@ -1619,25 +1294,10 @@
   "license": "CC BY-SA 4.0",
   "author": "Morio"
  },
- "drivers/love": {
-  "source": "https://commons.wikimedia.org/wiki/File:John_Love_Surtees_TS9_2019_Silverstone_Classic_(48557776041).jpg",
-  "license": "CC BY 2.0",
-  "author": "https://www.flickr.com/photos/davehamster/"
- },
- "drivers/lovely": {
-  "source": "https://commons.wikimedia.org/wiki/File:1960_Sebring_Awards.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "CTR117"
- },
  "drivers/loyer": {
   "source": "https://commons.wikimedia.org/wiki/File:Roger_Loyer_sur_Porsche_spyder_550%2C_en_1956.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/lucas": {
-  "source": "https://commons.wikimedia.org/wiki/File:1953-02-27_Agadir_Ferrari_225_0164ED_Lucas.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
  },
  "drivers/lucien_bianchi": {
   "source": "https://commons.wikimedia.org/wiki/File:BianciLucien_19680802.jpg",
@@ -1645,34 +1305,19 @@
   "author": "Lothar Spurzem"
  },
  "drivers/lunger": {
-  "source": "https://commons.wikimedia.org/wiki/File:SurteesTS19BarryBoor.JPG",
-  "license": "Attribution",
-  "author": "The original uploader was Scottanon at English Wikipedia."
- },
- "drivers/macklin": {
-  "source": "https://commons.wikimedia.org/wiki/File:1950-11-08_Daily_Express_1000_mile_Aston_DB2_Moss_Macklin.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
- "drivers/maggs": {
-  "source": "https://commons.wikimedia.org/wiki/File:P._Hill_and_Maggs_at_1962_Dutch_Grand_Prix.jpg",
-  "license": "CC BY-SA 3.0 nl",
-  "author": "Bilsen, Joop van / Anefo / neg. stroken, 1945-1989, 2.24.01.05, item number 913-9474"
+  "source": "https://commons.wikimedia.org/wiki/File:Eagle_74A-Chevrolet%2C_2016_Autosport_Show%2C_NEC_Birmingham%2C_16th_January_(31415293194).jpg",
+  "license": "CC BY 2.0",
+  "author": "Interceptor73"
  },
  "drivers/maglioli": {
-  "source": "https://commons.wikimedia.org/wiki/File:Umberto_Maglioli.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1956-04-25_Mille_Miglia_Osca_Chiron_Maglioli.jpg",
   "license": "Public domain",
-  "author": ""
+  "author": "Template:Unknown photograph"
  },
  "drivers/maldonado": {
   "source": "https://commons.wikimedia.org/wiki/File:Pastor_Maldonado_2015_Malaysia.jpg",
   "license": "CC BY-SA 4.0",
   "author": "Morio"
- },
- "drivers/manfred_winkelhock": {
-  "source": "https://commons.wikimedia.org/wiki/File:WinkelhockM1985.jpg",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
  },
  "drivers/mansell": {
   "source": "https://commons.wikimedia.org/wiki/File:NigelMansell.jpg",
@@ -1759,25 +1404,15 @@
   "license": "CC BY-SA 4.0",
   "author": "AndrewHenkelman"
  },
- "drivers/mcrae": {
-  "source": "https://commons.wikimedia.org/wiki/File:Graham_McRae_at_Levin_1970.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Archives New Zealand from New Zealand"
- },
  "drivers/menditeguy": {
   "source": "https://commons.wikimedia.org/wiki/File:Carlos_Menditeguy_-_El_Gr%C3%A1fico_2152.jpg",
   "license": "Public domain",
   "author": "El Gráfico"
  },
  "drivers/merhi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Roberto_Merhi_2015_Malaysia.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Merhi_Jakarta.jpg",
   "license": "CC BY-SA 4.0",
-  "author": "Morio"
- },
- "drivers/merkel": {
-  "source": "https://commons.wikimedia.org/wiki/File:Porsche_Spyder_Rometsch_-_Harry_Merkel_-_1954.jpg",
-  "license": "CC BY 3.0",
-  "author": "Vermiform"
+  "author": "Thfeeder"
  },
  "drivers/merzario": {
   "source": "https://commons.wikimedia.org/wiki/File:Arturo_Merzario_en_1973.jpg",
@@ -1804,11 +1439,6 @@
   "license": "Public domain",
   "author": "El Gráfico"
  },
- "drivers/migault": {
-  "source": "https://commons.wikimedia.org/wiki/File:Rondeau_M482_-_Jean_Rondeau_%26_Francois_Migault_at_the_1982_Silverstone_6_Hours_(49905175726).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
- },
  "drivers/miles": {
   "source": "https://commons.wikimedia.org/wiki/File:John_Miles_1970_N%C3%BCrburgring.jpg",
   "license": "CC BY-SA 3.0",
@@ -1819,20 +1449,15 @@
   "license": "CC BY-SA 2.0 de",
   "author": ""
  },
- "drivers/modena": {
-  "source": "https://commons.wikimedia.org/wiki/File:1988_GP_Imola_Stefano_Modena_Eurobrun.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Eurobrun"
- },
  "drivers/montagny": {
   "source": "https://commons.wikimedia.org/wiki/File:Franck_Montagny_Le_Mans_drivers_parade_2011_crop.jpg",
   "license": "CC BY 2.0",
   "author": "David Merrett from Daventry, England"
  },
  "drivers/monteiro": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tiago_Monteiro_2010_WTCC_Race_of_Japan.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Morio"
+  "source": "https://commons.wikimedia.org/wiki/File:Tiago_Monteiro_2008_Brands_Hatch.jpg",
+  "license": "CC BY 2.0",
+  "author": "KevBow"
  },
  "drivers/montermini": {
   "source": "https://commons.wikimedia.org/wiki/File:Andrea_Montermini_at_the_2026_Adelaide_Motorsport_Festival_(028A7639).jpg",
@@ -1854,13 +1479,8 @@
   "license": "Public domain",
   "author": "No machine-readable author provided. Massimo Macconi assumed (based on copyright claims)."
  },
- "drivers/munaron": {
-  "source": "https://commons.wikimedia.org/wiki/File:1957-08-11_Kristianstad_Ferrari_500_0698MDTR_Munaron.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
  "drivers/musso": {
-  "source": "https://commons.wikimedia.org/wiki/File:Luigi_Musso.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:1957ArgentineGP05_(PortraitCropped).jpg",
   "license": "Public domain",
   "author": "Spin2Win at English Wikipedia"
  },
@@ -1870,29 +1490,14 @@
   "author": "Morio"
  },
  "drivers/nalon": {
-  "source": "https://commons.wikimedia.org/wiki/File:Duke_Nalon_1946.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Duke_Nalon_1951.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
  },
- "drivers/nannini": {
-  "source": "https://commons.wikimedia.org/wiki/File:Alessandro_Nannini_1989_Belgian_GP_1.jpg",
-  "license": "CC BY 2.0",
-  "author": "madagascarica from Verneuil Grand, France"
- },
- "drivers/naspetti": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ferrari_575_Maranello_GTC_-_Emanuele_Naspetti_%26_Gianni_Morbidelli_at_Melbourne_at_the_2004_FIA_GT_Championship%2C_Donington_(50932599771).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
- },
  "drivers/nasr": {
-  "source": "https://commons.wikimedia.org/wiki/File:Piloto_Felipe_Nasr_fala_%C3%A0_imprensa_ap%C3%B3s_encontro_com_Temer_(28412246304)_(cropped).jpg",
-  "license": "CC BY 2.0",
-  "author": "Agência Brasil Fotografias"
- },
- "drivers/naylor": {
-  "source": "https://commons.wikimedia.org/wiki/File:Oulton_Park_-_marshalling_the_starting_grid_1957_-_geograph.org.uk_-_1267540.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Geoff Royle"
+  "source": "https://commons.wikimedia.org/wiki/File:Felipe_Nasr_at_2024_24_Hours_at_Daytona.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Josefnewgardenracing"
  },
  "drivers/needell": {
   "source": "https://commons.wikimedia.org/wiki/File:TiffNeedell.jpg",
@@ -1909,20 +1514,15 @@
   "license": "CC BY 3.0",
   "author": "Andreas Bakkerud"
  },
- "drivers/neve": {
-  "source": "https://commons.wikimedia.org/wiki/File:March_761_Williams_40th_Anniversary_(35029130216).jpg",
-  "license": "CC BY 2.0",
-  "author": "Andrew &amp; Alan Frost from Essex, United Kingdom"
- },
  "drivers/nico_rosberg": {
-  "source": "https://commons.wikimedia.org/wiki/File:Nico_Rosberg_2016.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Sven Mandel"
+  "source": "https://commons.wikimedia.org/wiki/File:2017_NDR_Talk_Show_-_Nico_Rosberg_-_by_2eight_-_8SC0695.jpg",
+  "license": "CC BY-SA 3.0 de",
+  "author": "Stefan Brending (2eight)"
  },
  "drivers/niedermayr": {
-  "source": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006637_005_Automobilrennfahrer_in_seinem_Wagen_mit_der_Numm.jpg",
-  "license": "CC BY-SA 3.0 de",
-  "author": "Roger Rössing / Renate Rössing"
+  "source": "https://commons.wikimedia.org/wiki/File:Grenzlandring2012-MemorialStoneOf1952Accident.jpg",
+  "license": "CC BY 3.0",
+  "author": "Eddi Laumanns aka RX-Guru"
  },
  "drivers/nilsson": {
   "source": "https://commons.wikimedia.org/wiki/File:1976-07-10_Gunnar_Nilsson_im_BMW_CSL.jpg",
@@ -1965,9 +1565,9 @@
   "author": "Rick Dikeman"
  },
  "drivers/pantano": {
-  "source": "https://commons.wikimedia.org/wiki/File:Giorgiopantano01.jpg",
-  "license": "CC BY 2.5",
-  "author": "Igor Furchì"
+  "source": "https://commons.wikimedia.org/wiki/File:Giorgio_pantano_brandshatch2014.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Robk23oxf"
  },
  "drivers/papis": {
   "source": "https://commons.wikimedia.org/wiki/File:Max_Papis.jpg",
@@ -1999,11 +1599,6 @@
   "license": "Public domain",
   "author": "Governor Eric Holcomb"
  },
- "drivers/perdisa": {
-  "source": "https://commons.wikimedia.org/wiki/File:1966_Modena_Quattroporte_Orsi_Benvenuti_Perdisa.png",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
  "drivers/perkins": {
   "source": "https://commons.wikimedia.org/wiki/File:Larry_Perkins_at_the_2025_Adelaide_Grand_Final_-_01.jpg",
   "license": "CC BY-SA 4.0",
@@ -2013,11 +1608,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Henri_Pescarolo_2007_Mil_Milhas_Brasil.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Morio"
- },
- "drivers/peters": {
-  "source": "https://commons.wikimedia.org/wiki/File:Veritas_RS_(1949)_Retro_Classics_2020_IMG_0312.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Alexander Migl"
  },
  "drivers/peterson": {
   "source": "https://commons.wikimedia.org/wiki/File:Ronnie_Peterson_1971_Hockenheim.JPG",
@@ -2064,20 +1654,10 @@
   "license": "Public domain",
   "author": "Unknown photographer, was in the Franco Zagari collection"
  },
- "drivers/piotti": {
-  "source": "https://commons.wikimedia.org/wiki/File:1957ArgentineGP03.jpg",
-  "license": "Public domain",
-  "author": "Spin2Win at English Wikipedia"
- },
  "drivers/piper": {
   "source": "https://commons.wikimedia.org/wiki/File:David_Piper.JPG",
   "license": "CC BY-SA 3.0",
   "author": "Saschaporsche"
- },
- "drivers/pirocchi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Renato_Pirocchi_-_VII_Gran_Premio_di_Modena_F1_1961.jpg",
-  "license": "Public domain",
-  "author": "Jiri Papakiriakos"
  },
  "drivers/pironi": {
   "source": "https://commons.wikimedia.org/wiki/File:Didier_Pironi_1982.jpg",
@@ -2085,9 +1665,9 @@
   "author": "Hans van Dijk for Anefo \n\nNL-HaNA, ANEFO / neg. stroken, 1945-1989, 2.24.01.05, item number 932-2373"
  },
  "drivers/pirro": {
-  "source": "https://commons.wikimedia.org/wiki/File:Emanuele_Pirro_2012_WEC_Fuji_2.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Morio"
+  "source": "https://commons.wikimedia.org/wiki/File:Emanuele_Pirro_Umberto_Grano_1992.jpg",
+  "license": "CC BY 4.0",
+  "author": "Carlo Marzetti"
  },
  "drivers/pizzonia": {
   "source": "https://commons.wikimedia.org/wiki/File:Fale_F1_Monza_2004_13.jpg",
@@ -2099,40 +1679,30 @@
   "license": "CC BY-SA 3.0 nl",
   "author": "Jack de Nijs for Anefo  / Anefo"
  },
- "drivers/posey": {
-  "source": "https://commons.wikimedia.org/wiki/File:Surtees_TS9B_Sam_Posey%60_Goodwood_2008.jpg",
-  "license": "CC BY 2.0",
-  "author": "Darren"
- },
  "drivers/prost": {
-  "source": "https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2015_-_Photocall_-_065_(cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Handprint_relief_of_Alain_Prost_at_the_General_Havelock_Hotel%2C_Hutt_Street%2C_Adelaide%2C_February_2023.jpg",
   "license": "CC BY-SA 4.0",
-  "author": "Thesupermat"
+  "author": "No Swan So Fine"
  },
  "drivers/pryce": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tom_Pryce_1975_Watkins_Glen.jpg",
-  "license": "CC BY 2.0",
-  "author": "Christian Sinclair"
- },
- "drivers/purley": {
-  "source": "https://commons.wikimedia.org/wiki/File:David_Purley_Silverstone_03.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tom_Pryce_UOP_Shadow_S_JPGP_75_a.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Gillfoto"
+ },
+ "drivers/purley": {
+  "source": "https://commons.wikimedia.org/wiki/File:David_Purley_Memorial.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Ian Wegg"
  },
  "drivers/quester": {
   "source": "https://commons.wikimedia.org/wiki/File:QuesterDieter1973.jpg",
   "license": "CC BY-SA 2.0 de",
   "author": "Lothar Spurzem"
  },
- "drivers/raby": {
-  "source": "https://commons.wikimedia.org/wiki/File:Grote_Prijs_van_Zandvoort_Formule_II_._Jan_Raby_wordt_op_brancard_helicopter_ing%2C_Bestanddeelnr_920-5532.jpg",
-  "license": "CC0",
-  "author": "Joost Evers / Anefo"
- },
  "drivers/rahal": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bobby_Rahal_(2021).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Wolkenjaeger"
+  "source": "https://commons.wikimedia.org/wiki/File:Bobby_Rahal_2004_full.jpg",
+  "license": "CC BY 2.0",
+  "author": "Nathan Bittinger"
  },
  "drivers/raikkonen": {
   "source": "https://commons.wikimedia.org/wiki/File:Kimi_raikkonen_(52780844274)_(cropped).jpg",
@@ -2143,11 +1713,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ralf_Schumacher%2C_2016.png",
   "license": "CC BY-SA 4.0",
   "author": "9EkieraM1"
- },
- "drivers/raphanel": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mclaren_F1_GTR_-_Pierre-Henri_Raphanel_%26_Lindsay_Owen-Jones_at_Donington_1995_(49673632817).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
  },
  "drivers/ratzenberger": {
   "source": "https://commons.wikimedia.org/wiki/File:Ratzenberger_(cropped).jpg",
@@ -2160,14 +1725,9 @@
   "author": "Unknown authorUnknown author"
  },
  "drivers/redman": {
-  "source": "https://commons.wikimedia.org/wiki/File:Brian_Redman_1969_kl.JPG",
-  "license": "CC BY-SA 3.0",
-  "author": "Raimund Kommer"
- },
- "drivers/rees": {
-  "source": "https://commons.wikimedia.org/wiki/File:Pits_at_1970_Dutch_Grand_Prix_(3).jpg",
-  "license": "CC BY-SA 3.0 nl",
-  "author": "Evers, Joost / Anefo / neg. stroken, 1945-1989, 2.24.01.05, item number 923-6047"
+  "source": "https://commons.wikimedia.org/wiki/File:Brian_Redman_Sebring_2010.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Legends of Motorsports on Flickr"
  },
  "drivers/regazzoni": {
   "source": "https://commons.wikimedia.org/wiki/File:Anefo_924-6609_Clay_Reggazoni%2C_Catherine_Blaton%2C_Jacky_Ickx_Zandvoort_18_06_1971_-_Cropped.jpg",
@@ -2175,9 +1735,9 @@
   "author": "Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - neg"
  },
  "drivers/reutemann": {
-  "source": "https://commons.wikimedia.org/wiki/File:Reutemann_1981.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carlos_Alberto_Reutemann.png",
   "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "author": "Revista Boom (Rosario, Argentina), Nº 3, octubre de 1968."
  },
  "drivers/reventlow": {
   "source": "https://commons.wikimedia.org/wiki/File:Lance_Reventlow_wedding_portrait%2C_Calif.%2C_1964_(cropped).jpg",
@@ -2205,39 +1765,19 @@
   "author": "JaToMa"
  },
  "drivers/rindt": {
-  "source": "https://commons.wikimedia.org/wiki/File:Rindt_at_1970_Dutch_Grand_Prix_(2C).jpg",
-  "license": "CC BY-SA 3.0 nl",
-  "author": "Evers, Joost / Anefo / neg. stroken, 1945-1989, 2.24.01.05, item number 923-6109"
+  "source": "https://commons.wikimedia.org/wiki/File:Jochen_Rindt_Monster_Antosschau_(Wenen)._Automatisch_sluitende_sneeuwketting%2C_Bestanddeelnr_922-9992_(cropped).jpg",
+  "license": "CC0",
+  "author": "Anefo"
  },
  "drivers/rodriguez_larreta": {
-  "source": "https://commons.wikimedia.org/wiki/File:Jorge_Rodr%C3%ADguez_Larreta_-_El_Gr%C3%A1fico_2001.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Larry_-_El_Gr%C3%A1fico_2455.jpg",
   "license": "Public domain",
   "author": "El Gráfico"
  },
- "drivers/rol": {
-  "source": "https://commons.wikimedia.org/wiki/File:1950-07-16_Dolomiti_Maserati_A6GCS_Rol.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
- "drivers/rolt": {
-  "source": "https://commons.wikimedia.org/wiki/File:Autoraces_te_Zandvoort._Tony_Rolt_met_zijn_Alfa_Romeo_onderaan_de_Hunzerug%2C_Bestanddeelnr_902-9012.jpg",
-  "license": "CC0",
-  "author": "Daan Noske / Anefo"
- },
- "drivers/rose": {
-  "source": "https://commons.wikimedia.org/wiki/File:Deidt-Offenhauser_1947-48_Indy_500_Winner_-_Mauri_Rose.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "OctaviaCombi"
- },
  "drivers/rosier": {
-  "source": "https://commons.wikimedia.org/wiki/File:Louis_Rosier_Zandvoort_1950.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Louis_Rosier_Zandvoort_1950_(cropped).jpg",
   "license": "CC BY-SA 3.0 nl",
   "author": "Noske, J.D. / Anefo"
- },
- "drivers/rosset": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Rosset_at_1997_Australian_Grand_Prix.jpg",
-  "license": "CC BY 2.0",
-  "author": "pher38"
  },
  "drivers/rossi": {
   "source": "https://commons.wikimedia.org/wiki/File:Andretti_Autosport_Visit_180405-F-KS667-0012_(cropped).jpg",
@@ -2263,11 +1803,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Troy_Ruttman_1951.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/sachs": {
-  "source": "https://commons.wikimedia.org/wiki/File:American_Red_Ball_Halibrand_Ford_front_view_Honda_Collection_Hall.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Morio"
  },
  "drivers/said": {
   "source": "https://commons.wikimedia.org/wiki/File:Trainingsdag_sportwagenraces_Zandvoort_Amerikaan._Boris_'Bob_Said_bij_zijn_Ferr%E2%80%A6%2C_Bestanddeelnr_906-6631_(cropped).jpg",
@@ -2319,30 +1854,15 @@
   "license": "CC BY-SA 3.0",
   "author": "Raimund Kommer"
  },
- "drivers/scarlatti": {
-  "source": "https://commons.wikimedia.org/wiki/File:1957-08-18_Pescara_GP_Maserati_250_Scarlatti.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
  "drivers/schell": {
   "source": "https://commons.wikimedia.org/wiki/File:1957ArgentineGP05_(cropped).jpg",
   "license": "Public domain",
   "author": "Spin2Win at English Wikipedia"
  },
  "drivers/schenken": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tim_Schenken_1971_Hockenheim.JPG",
-  "license": "CC BY-SA 3.0",
-  "author": "Raimund Kommer"
- },
- "drivers/schiattarella": {
-  "source": "https://commons.wikimedia.org/wiki/File:Simtek_S951_1995.PNG",
-  "license": "CC BY-SA 3.0",
-  "author": "Juanjoyutu"
- },
- "drivers/schiller": {
-  "source": "https://commons.wikimedia.org/wiki/File:1964-05-31_Nr._65_Siffert%2CSchiller%2C_Nr._45_Pon%2C_Koch.JPG",
-  "license": "CC BY-SA 2.0 de",
-  "author": "Lothar Spurzem"
+  "source": "https://commons.wikimedia.org/wiki/File:1973_Vallelunga_6-Hours_-_Cevert%2C_Beltoise%2C_Schenken%2C_Follmer.jpg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
  },
  "drivers/schindler": {
   "source": "https://commons.wikimedia.org/wiki/File:Bill_Schindler_at_Soldier_Field_(circa_1946).jpg",
@@ -2354,11 +1874,6 @@
   "license": "CC BY-SA 2.5",
   "author": "user:AngMoKio"
  },
- "drivers/schuppan": {
-  "source": "https://commons.wikimedia.org/wiki/File:GTC_Mirage_11.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "John Pease"
- },
  "drivers/schwelm_cruz": {
   "source": "https://commons.wikimedia.org/wiki/File:Adolfo_Schwelm_Cruz_-_El_Gr%C3%A1fico_1704.jpg",
   "license": "Public domain",
@@ -2369,20 +1884,10 @@
   "license": "Public domain",
   "author": "Unknown"
  },
- "drivers/scotti": {
-  "source": "https://commons.wikimedia.org/wiki/File:1952-08-31_Maloja_Ferrari_340_0196A_Scotti.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
  "drivers/scott_brown": {
   "source": "https://commons.wikimedia.org/wiki/File:Archie_Scott-Brown_plaque.jpg",
   "license": "CC BY-SA 2.0",
   "author": "temporalata"
- },
- "drivers/seidel": {
-  "source": "https://commons.wikimedia.org/wiki/File:1955-05-01_Mille_Miglia_Porsche_550-15_Seidel_Gl%C3%B6ckler.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
  },
  "drivers/serafini": {
   "source": "https://commons.wikimedia.org/wiki/File:Serafini_1936.jpg",
@@ -2394,30 +1899,15 @@
   "license": "CC BY-SA 3.0",
   "author": "Morio"
  },
- "drivers/serrurier": {
-  "source": "https://commons.wikimedia.org/wiki/File:SAF1_Lupini_Cooper_Maser.jpg",
-  "license": "CC0",
-  "author": "Michele Lupini"
- },
- "drivers/servozgavin": {
-  "source": "https://commons.wikimedia.org/wiki/File:24_heures_du_MANS_1969_(4986130404).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "ZANTAFIO56"
- },
  "drivers/settember": {
   "source": "https://commons.wikimedia.org/wiki/File:Scirocco_02_2017_Silverstone_Classic_(25572415057).jpg",
   "license": "CC BY 2.0",
   "author": "https://www.flickr.com/photos/davehamster/"
  },
- "drivers/sharp": {
-  "source": "https://commons.wikimedia.org/wiki/File:1967-05-14_Targa_Florio_Collesano_Chaparral_2F_Hill%2BSharp.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
- },
  "drivers/shelby": {
-  "source": "https://commons.wikimedia.org/wiki/File:CarrollShelbyVIR2007.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:CarrollShelbyAtVirginiaInternationalRaceway2007.jpg",
   "license": "CC BY-SA 2.0",
-  "author": "Sherry Lambert Stapleton from No.. I live in Halifax VA., USA!"
+  "author": "Sherry Lambert Stapleton"
  },
  "drivers/siffert": {
   "source": "https://commons.wikimedia.org/wiki/File:Siffert%2C_Joseph_1968.jpg",
@@ -2429,20 +1919,10 @@
   "license": "FAL",
   "author": "A.Savin"
  },
- "drivers/solana": {
-  "source": "https://commons.wikimedia.org/wiki/File:Solanas_racecar_at_2003_Wine_Country_Classic.jpg",
-  "license": "CC BY 2.0",
-  "author": "Craig Howell from San Carlos, CA, USA"
- },
  "drivers/sommer": {
   "source": "https://commons.wikimedia.org/wiki/File:Raymond_Sommer_in_Montlh%C3%A9ry_in_1933_(cropped).jpg",
   "license": "Public domain",
   "author": "Agence de presse Meurisse"
- },
- "drivers/sparken": {
-  "source": "https://commons.wikimedia.org/wiki/File:1955-02-27_Agadir_WINNER_Ferrari_750_0504M_Mike_Sparken.jpg",
-  "license": "Public domain",
-  "author": "Unknown photographer"
  },
  "drivers/speed": {
   "source": "https://commons.wikimedia.org/wiki/File:Scott_Speed_at_the_2025_Adelaide_Grand_Final_-_04.jpg",
@@ -2450,14 +1930,14 @@
   "author": "Yu Chu Chin"
  },
  "drivers/spence": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mike_Spence_(cropped).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Dainofly"
+  "source": "https://commons.wikimedia.org/wiki/File:Colin_Chapman_vertrokken_van_Schiphol%2C_Colin_Chapman_(links)_en_Mike_Spence_2e_c%2C_Bestanddeelnr_917-9828.jpg",
+  "license": "CC0",
+  "author": "Joost Evers / Anefo"
  },
  "drivers/stacey": {
-  "source": "https://commons.wikimedia.org/wiki/File:Alan_Stacey_1960.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-74166-0001%2C_Gro%C3%9Fer_Preis_von_Belgien%2C_Todesopfer.jpg",
   "license": "CC BY-SA 3.0 de",
-  "author": "UnknownUnknown"
+  "author": "Unknown authorUnknown author"
  },
  "drivers/stevens": {
   "source": "https://commons.wikimedia.org/wiki/File:Will_Stevens_2017.jpg",
@@ -2470,14 +1950,9 @@
   "author": "Associated Press"
  },
  "drivers/stirling_moss": {
-  "source": "https://commons.wikimedia.org/wiki/File:Stirling_Moss_2014_2_amk.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "AngMoKio"
- },
- "drivers/stohr": {
-  "source": "https://commons.wikimedia.org/wiki/File:1981_Argentine_Grand_Prix%2C_Stohr.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stirling_Moss_-_El_Gr%C3%A1fico_1900.jpg",
   "license": "Public domain",
-  "author": "Unknown authorUnknown author"
+  "author": "El Gráfico"
  },
  "drivers/stommelen": {
   "source": "https://commons.wikimedia.org/wiki/File:Stommelen%2C_Rolf_am_1972-07-07.jpg",
@@ -2489,15 +1964,10 @@
   "license": "CC BY-SA 4.0",
   "author": "Thesupermat"
  },
- "drivers/stuppacher": {
-  "source": "https://commons.wikimedia.org/wiki/File:Otto_Stuppacher_GP_Italia_1976.jpg",
-  "license": "Public domain",
-  "author": "Unknown authorUnknown author"
- },
  "drivers/sullivan": {
-  "source": "https://commons.wikimedia.org/wiki/File:Danny_Sullivan_1991.jpg",
-  "license": "CC BY 2.0",
-  "author": "Stuart Seeger from College Station, Texas, USA"
+  "source": "https://commons.wikimedia.org/wiki/File:DannySullivanAt2015indy500.JPG",
+  "license": "CC BY-SA 4.0",
+  "author": "Doctorindy"
  },
  "drivers/surer": {
   "source": "https://commons.wikimedia.org/wiki/File:Marc_Surer_1982.jpg",
@@ -2510,19 +1980,14 @@
   "author": ""
  },
  "drivers/sutil": {
-  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Sutil.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Nic Redhead"
+  "source": "https://commons.wikimedia.org/wiki/File:Adrian_Sutil_and_Force_India_at_Tower_Bridge.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "TeamSport"
  },
  "drivers/swaters": {
   "source": "https://commons.wikimedia.org/wiki/File:Jacques_Swaters_1980.jpg",
   "license": "Public domain",
   "author": "Unknown photographer"
- },
- "drivers/sweikert": {
-  "source": "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Museum_May_2026_40_(Bob_Sweikert's_1955_John_Zink_Special_Kurtis-Kraft).jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Michael Barera"
  },
  "drivers/takagi": {
   "source": "https://commons.wikimedia.org/wiki/File:Toranosuke_Takagi_2008_Super_GT.jpg",
@@ -2535,9 +2000,9 @@
   "author": "Jack de Nijs for Anefo"
  },
  "drivers/tambay": {
-  "source": "https://commons.wikimedia.org/wiki/File:Zandvoort_circuit_De_striptekenaar_Graton_in_de_pits%2C_NL-HlmNHA_54005237_-_Patrick_Tambay_(cropped).JPG",
-  "license": "CC0",
-  "author": "Original:  Boer, Cees de (1918-1985)\nDerivative work:  Danyele / RX-Guru"
+  "source": "https://commons.wikimedia.org/wiki/File:PatrickTambay1995.jpg",
+  "license": "CC BY 3.0",
+  "author": "Eddi Laumanns aka RX-Guru"
  },
  "drivers/taramazzo": {
   "source": "https://commons.wikimedia.org/wiki/File:Luigi_Taramazzo_Targa_Florio_1965.jpg",
@@ -2554,50 +2019,20 @@
   "license": "Public domain",
   "author": "Indeciso42 at the Italian Wikipedia project."
  },
- "drivers/teo_fabi": {
-  "source": "https://commons.wikimedia.org/wiki/File:Teo_Fabi_Toleman_TG185.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Juanjoyutu"
- },
- "drivers/thackwell": {
-  "source": "https://commons.wikimedia.org/wiki/File:2011_11_2_Imperial_Palace_Harrahs_Auto_collection-1-64_-_Flickr_-_Moto%40Club4AG.jpg",
-  "license": "CC BY 2.0",
-  "author": "Motohide Miwa from USA"
- },
  "drivers/theodore_pilette": {
   "source": "https://commons.wikimedia.org/wiki/File:TeddyPilette1975.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Eddi Laumanns aka RX-Guru"
- },
- "drivers/thiele": {
-  "source": "https://commons.wikimedia.org/wiki/File:Walkiria-Terradura-Alfonso_Thiele.jpg",
-  "license": "Public domain",
-  "author": "Autore sconosciuto"
- },
- "drivers/tingle": {
-  "source": "https://commons.wikimedia.org/wiki/File:1965_Sam_Tingle_Formula_1_LDS_Race_Car-1_(29891690293).jpg",
-  "license": "CC BY 2.0",
-  "author": "naeem mayet"
  },
  "drivers/tolan": {
   "source": "https://commons.wikimedia.org/wiki/File:Johnnie_Tolan_1950_(cropped).jpg",
   "license": "Public domain",
   "author": "Unknown"
  },
- "drivers/toshio_suzuki": {
-  "source": "https://commons.wikimedia.org/wiki/File:Toyota_GT-One_-_Ukyou_Katayama%2C_Keiichi_Tsuchiya_%26_Toshio_Suzuki_at_the_1999_Le_Mans_(51971158179).jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee from London, UK"
- },
  "drivers/trevor_taylor": {
   "source": "https://commons.wikimedia.org/wiki/File:Grand_Prix_te_Zandvoort_Nummer_12_Hill%2C_nummer_22_Taylor_21%2C_Bestanddeelnr_915-2880.jpg",
   "license": "CC0",
   "author": "Harry Pot for Anefo"
- },
- "drivers/trimmer": {
-  "source": "https://commons.wikimedia.org/wiki/File:Tony_Trimmer_1975_RoC.jpg",
-  "license": "CC BY-SA 2.0",
-  "author": "Martin Lee"
  },
  "drivers/trintignant": {
   "source": "https://commons.wikimedia.org/wiki/File:Maurice_Trintignant_-_El_Gr%C3%A1fico_1801.jpg",
@@ -2618,11 +2053,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Esteban_Tuero_2017_(cropped).jpg",
   "license": "CC BY-SA 4.0",
   "author": "Agustinvivo"
- },
- "drivers/ulmen": {
-  "source": "https://commons.wikimedia.org/wiki/File:Schauinsland-Rennstrecke%3B_Rennen%3B_In_der_Holzschl%C3%A4germatte-_Nr._112%3B_Toni_Ulmen%3B_Veritas_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._021064.jpeg",
-  "license": "CC BY 4.0",
-  "author": "Willy Pragher"
  },
  "drivers/vaccarella": {
   "source": "https://commons.wikimedia.org/wiki/File:Vaccarella%2C_Nino_1972-07-07.jpg",
@@ -2679,25 +2109,15 @@
   "license": "CC BY-SA 3.0",
   "author": "Gillfoto"
  },
- "drivers/von_opel": {
-  "source": "https://commons.wikimedia.org/wiki/File:Ensign_at_Silverstone_Classic_2012.jpg",
-  "license": "CC BY 2.0",
-  "author": "David Merrett from Daventry, England"
- },
  "drivers/von_trips": {
-  "source": "https://commons.wikimedia.org/wiki/File:Wolfgang_von_Trips_in_1957.JPG",
-  "license": "Public domain",
-  "author": "Spin2Win at English Wikipedia"
+  "source": "https://commons.wikimedia.org/wiki/File:Coureurscursus_door_Wolfgang_Graf_Berghe_von_Trips_en_Alfred_Neubauer_op_circuit%2C_Bestanddeelnr_909-4988.jpg",
+  "license": "CC0",
+  "author": "Joop van Bilsen / Anefo"
  },
  "drivers/vukovich": {
   "source": "https://commons.wikimedia.org/wiki/File:Bill_Vukovich_1951.jpg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
- },
- "drivers/wacker": {
-  "source": "https://commons.wikimedia.org/wiki/File:Cunningham_C2-R_no_5103%2C_front_right_(Greenwich_2018).jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Mr.choppers"
  },
  "drivers/walter": {
   "source": "https://commons.wikimedia.org/wiki/File:Schauinsland_Heini_Walter%2C_Genf_(Schweiz)%3B_Porsche%3B_Portrait_-_W134Nr.073227_-_Willy_Pragher_(cropped).jpg",
@@ -2705,24 +2125,19 @@
   "author": "Willy Pragher"
  },
  "drivers/ward": {
-  "source": "https://commons.wikimedia.org/wiki/File:Bandini_fjunior.jpg",
-  "license": "CC BY-SA 3.0",
-  "author": "Unknown authorUnknown author"
+  "source": "https://commons.wikimedia.org/wiki/File:Rodger_Ward_1950.jpg",
+  "license": "Public domain",
+  "author": "Unknown"
  },
  "drivers/warwick": {
   "source": "https://commons.wikimedia.org/wiki/File:Grand_Pris_van_Nederland_te_Zandvoort_koppen_coureurs%2C_Derek_Warwick%2C_Bestanddeelnr_932-2375.jpg",
   "license": "CC0",
   "author": "Hans van Dijk for Anefo"
  },
- "drivers/warwick_brown": {
-  "source": "https://commons.wikimedia.org/wiki/File:Lola_T430.jpg",
-  "license": "CC BY 2.0",
-  "author": "Richard Taylor from Australia"
- },
  "drivers/webber": {
-  "source": "https://commons.wikimedia.org/wiki/File:Mark_Webber_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8717)_cropped.jpg",
-  "license": "CC BY-SA 4.0",
-  "author": "Yu Chu Chin"
+  "source": "https://commons.wikimedia.org/wiki/File:Mark_Weber_(30522910123).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Steve"
  },
  "drivers/wehrlein": {
   "source": "https://commons.wikimedia.org/wiki/File:2023-04-21_Motorsport%2C_ABB_FIA_Formula_E_World_Championship%2C_Berlin_E-Prix_2023_1DX_0600_by_Stepro.jpg",
@@ -2813,11 +2228,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Zonta_2007_Curitiba.jpg",
   "license": "CC BY-SA 3.0",
   "author": "Morio"
- },
- "drivers/zorzi": {
-  "source": "https://commons.wikimedia.org/wiki/File:1975_Italian_GP_-_A_group_at_the_Mirabello_chicane.jpg",
-  "license": "Public domain",
-  "author": "Fotocolors ATTUALFOTO"
  },
  "drivers/zunino": {
   "source": "https://commons.wikimedia.org/wiki/File:1980_Argentine_Grand_Prix_Zunino.jpg",
@@ -2914,11 +2324,6 @@
   "license": "Public domain",
   "author": "Jaguar Cars"
  },
- "logos/lancia": {
-  "source": "https://commons.wikimedia.org/wiki/File:Lancia_Logo_2023.svg",
-  "license": "Public domain",
-  "author": "Gruppo Stellantis N.V. - upload: Giov.c"
- },
  "logos/ligier": {
   "source": "https://commons.wikimedia.org/wiki/File:Ligier2017.png",
   "license": "CC BY-SA 4.0",
@@ -2995,9 +2400,9 @@
   "author": "Racing Point UK Limited"
  },
  "logos/red_bull": {
-  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Red_bull.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ipiranga_Racing_(A.Mattheis_Motorsport)_logo.png",
   "license": "Public domain",
-  "author": "Red Bull GmbH"
+  "author": "Ipiranga Racing"
  },
  "logos/renault": {
   "source": "https://commons.wikimedia.org/wiki/File:Renault_F1_Team_logo_2019.png",
@@ -3058,5 +2463,390 @@
   "source": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg",
   "license": "Public domain",
   "author": "Atlassian Williams F1 Team"
+ },
+ "drivers/chaboud": {
+  "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Chaboud_(G)_et_Jean_Tr%C3%A9moulet_(D)%2C_vainqueurs_1938_des_24_Heures_du_Mans%2C_sur_Delahaye_135CS.jpg",
+  "license": "Public domain",
+  "author": "L'Ouest Éclair"
+ },
+ "drivers/drogo": {
+  "source": "https://commons.wikimedia.org/wiki/File:1962_ASA_1000_GTC_Drogo_Bizzarini.jpg",
+  "license": "Public domain",
+  "author": "Unknown photographer"
+ },
+ "logos/adams": {
+  "source": "https://commons.wikimedia.org/wiki/File:Samuel_Adams_logo.svg",
+  "license": "Public domain",
+  "author": "The Boston Beer Company"
+ },
+ "logos/afm": {
+  "source": "https://commons.wikimedia.org/wiki/File:Afm-logo.svg",
+  "license": "CC BY-SA 2.5",
+  "author": "AFM"
+ },
+ "logos/ags": {
+  "source": "https://commons.wikimedia.org/wiki/File:AGS_Logo.svg",
+  "license": "Public domain",
+  "author": "Sambarku"
+ },
+ "logos/alta": {
+  "source": "https://commons.wikimedia.org/wiki/File:ALTA_1938_Logo.png",
+  "license": "CC0",
+  "author": "Altaskiareawikilogoupdate"
+ },
+ "logos/amon": {
+  "source": "https://commons.wikimedia.org/wiki/File:Amonamarth_logo.svg",
+  "license": "Public domain",
+  "author": "Amon Amarth"
+ },
+ "logos/andrea_moda": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Free_Logo_Andrea_Moda.png",
+  "license": "CC0",
+  "author": "MiniPictures"
+ },
+ "logos/aston_martin": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aston_Martin_Logo_1921-1926.png",
+  "license": "Public domain",
+  "author": "Sidd vishnoi garg"
+ },
+ "logos/balsa": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Panev%C4%97%C5%BEio_apygardos_balsas_(1941_December).png",
+  "license": "CC BY-SA 4.0",
+  "author": "UnknownUnknown"
+ },
+ "logos/bar": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg",
+  "license": "Public domain",
+  "author": "Mercedes-AMG Petronas F1 Team"
+ },
+ "logos/benetton": {
+  "source": "https://commons.wikimedia.org/wiki/File:United_Colors_of_Benetton_-_logo_(Italy%2C_2011).svg",
+  "license": "Public domain",
+  "author": "Pentagram Studio\nJoe Finocchiaro (type)"
+ },
+ "logos/bmw_sauber": {
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_Sauber_Logo.svg",
+  "license": "Public domain",
+  "author": "This W3C-unspecified vector image was created with Inkscape by Lispir (Lispir) ."
+ },
+ "logos/brawn": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg",
+  "license": "Public domain",
+  "author": "Mercedes-AMG Petronas F1 Team"
+ },
+ "logos/brm": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_BRM_Government_Law_College.png",
+  "license": "CC0",
+  "author": "BRM Law College"
+ },
+ "logos/brp": {
+  "source": "https://commons.wikimedia.org/wiki/File:British_Racing_Partnership_logo.png",
+  "license": "Public domain",
+  "author": ""
+ },
+ "logos/coloni": {
+  "source": "https://commons.wikimedia.org/wiki/File:Enzo_coloni_racing_logo.svg",
+  "license": "Public domain",
+  "author": "Scuderia Coloni"
+ },
+ "logos/connaught": {
+  "source": "https://commons.wikimedia.org/wiki/File:SMK_Taman_Connaught_Badge.png",
+  "license": "CC BY-SA 4.0",
+  "author": ""
+ },
+ "logos/cooper": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_Cooper_%26_Hunter.png",
+  "license": "Public domain",
+  "author": "Cooper &amp; Hunter"
+ },
+ "logos/dunn": {
+  "source": "https://commons.wikimedia.org/wiki/File:Gibson_Dunn_Logo.svg",
+  "license": "Public domain",
+  "author": "Gibson, Dunn &amp; Crutcher LLP"
+ },
+ "logos/eagle": {
+  "source": "https://commons.wikimedia.org/wiki/File:The_Wichita_Eagle_logo.svg",
+  "license": "Public domain",
+  "author": "Unknown author"
+ },
+ "logos/elder": {
+  "source": "https://commons.wikimedia.org/wiki/File:Elder-Beerman_logo.svg",
+  "license": "Public domain",
+  "author": "Elder-Beerman"
+ },
+ "logos/emw": {
+  "source": "https://commons.wikimedia.org/wiki/File:Eisenacher_Motorenwerk.svg",
+  "license": "CC BY-SA 4.0",
+  "author": "EMWWME"
+ },
+ "logos/enb": {
+  "source": "https://commons.wikimedia.org/wiki/File:Wiki_ENB_Logo.png",
+  "license": "CC BY-SA 3.0",
+  "author": "Paraplegicemu"
+ },
+ "logos/era": {
+  "source": "https://commons.wikimedia.org/wiki/File:Cher_Love_Hurts_era_logo.svg",
+  "license": "Public domain",
+  "author": "Cher"
+ },
+ "logos/ferguson": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ferguson_plc_logo.svg",
+  "license": "Public domain",
+  "author": "Original: Ferguson plc Vector:  Benstown"
+ },
+ "logos/fondmetal": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fondmetal_Logo.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Fondmetal S.p.A."
+ },
+ "logos/footwork": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Free_Logo_Footwork.png",
+  "license": "CC0",
+  "author": "MiniPictures"
+ },
+ "logos/forti": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fortis_logo.svg",
+  "license": "Public domain",
+  "author": "Fortis SA/NV"
+ },
+ "logos/frank_williams_racing_cars": {
+  "source": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg",
+  "license": "Public domain",
+  "author": "Atlassian Williams F1 Team"
+ },
+ "logos/hall": {
+  "source": "https://commons.wikimedia.org/wiki/File:AthensConcertHall-logo_(2018).svg",
+  "license": "Public domain",
+  "author": "Athens Concert Hall"
+ },
+ "logos/heck": {
+  "source": "https://commons.wikimedia.org/wiki/File:Heck_House_Title_Logo.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Axol Studio, LLC"
+ },
+ "logos/hill": {
+  "source": "https://commons.wikimedia.org/wiki/File:SILENT_HILL_2_LOGO.svg",
+  "license": "Public domain",
+  "author": "™/®Konami"
+ },
+ "logos/hrt": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo-HRT-1.png",
+  "license": "CC0",
+  "author": "SatyrMagnus"
+ },
+ "logos/hwm": {
+  "source": "https://commons.wikimedia.org/wiki/File:Weihrauch_Logo_HWM_Mellrichstadt.png",
+  "license": "Public domain",
+  "author": "Weihrauch"
+ },
+ "logos/jordan": {
+  "source": "https://commons.wikimedia.org/wiki/File:Wiki-Jordan-logo.svg",
+  "license": "CC BY-SA 3.0",
+  "author": "SpinnerLaserzthe2nd"
+ },
+ "logos/kojima": {
+  "source": "https://commons.wikimedia.org/wiki/File:Kojima_Bic_Camera_Group_logo.svg",
+  "license": "Public domain",
+  "author": "Kojima / Bic Camera Group"
+ },
+ "logos/krakau": {
+  "source": "https://commons.wikimedia.org/wiki/File:Flughafen_Johannes_Paul_II._Krakau-Balice_2017_logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/langley": {
+  "source": "https://commons.wikimedia.org/wiki/File:Langley-holdings-logo.svg",
+  "license": "CC BY-SA 4.0",
+  "author": "Nickm94"
+ },
+ "logos/larrousse": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Free_Logo_Larrousse.png",
+  "license": "CC0",
+  "author": "MiniPictures"
+ },
+ "logos/lds": {
+  "source": "https://commons.wikimedia.org/wiki/File:LDS_Church_logo_-_jpn.png",
+  "license": "Public domain",
+  "author": "The Church of Jesus Christ of Latter-day Saints"
+ },
+ "logos/lec": {
+  "source": "https://commons.wikimedia.org/wiki/File:LEC_Logo.png",
+  "license": "CC BY-SA 3.0",
+  "author": "LEC"
+ },
+ "logos/maki": {
+  "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Communist_Party_of_Israel_(Maki)_1959_or_1961.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/march": {
+  "source": "https://commons.wikimedia.org/wiki/File:Citi_logo_March_2023.svg",
+  "license": "Public domain",
+  "author": "Citigroup"
+ },
+ "logos/marchese": {
+  "source": "https://commons.wikimedia.org/wiki/File:Il_Marchese_del_Grillo_-_logo_(Italy%2C_1981).svg",
+  "license": "Public domain",
+  "author": "Unknown"
+ },
+ "logos/marussia": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Free_Logo_Marussia.png",
+  "license": "CC0",
+  "author": "MiniPictures"
+ },
+ "logos/midland": {
+  "source": "https://commons.wikimedia.org/wiki/File:Midland_Brick_logo.svg",
+  "license": "Public domain",
+  "author": "Midland Brick"
+ },
+ "logos/minardi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Free_Logo_Minardi.png",
+  "license": "CC0",
+  "author": "MiniPictures"
+ },
+ "logos/modena": {
+  "source": "https://commons.wikimedia.org/wiki/File:Modena_FC_2018_(logo).svg",
+  "license": "Public domain",
+  "author": "Modena FC 2018"
+ },
+ "logos/moore": {
+  "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Moore_logo.svg",
+  "license": "Public domain",
+  "author": "Benjamin Moore &amp; Co."
+ },
+ "logos/onyx": {
+  "source": "https://commons.wikimedia.org/wiki/File:Onyx.tv-Logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/pacific": {
+  "source": "https://commons.wikimedia.org/wiki/File:Air_Pacific_logo.svg",
+  "license": "Public domain",
+  "author": "Air Pacific"
+ },
+ "logos/phillips": {
+  "source": "https://commons.wikimedia.org/wiki/File:Phillips-logo-1-Harlequin.svg",
+  "license": "CC BY 4.0",
+  "author": "Zaums"
+ },
+ "logos/protos": {
+  "source": "https://commons.wikimedia.org/wiki/File:Protos_Security_logo.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/rae": {
+  "source": "https://commons.wikimedia.org/wiki/File:RAE_logo_2011.svg",
+  "license": "Public domain",
+  "author": "LRA Radio Nacional (original logo)  (Vector graphics image by Gabriel dos Santos)"
+ },
+ "logos/ram": {
+  "source": "https://commons.wikimedia.org/wiki/File:DVD-RAM_Logo.svg",
+  "license": "Public domain",
+  "author": "DVD Format / Logo Licensing Company (DVD FLLC) [1]"
+ },
+ "logos/rb": {
+  "source": "https://commons.wikimedia.org/wiki/File:RB_Logo_Bayern.svg",
+  "license": "Public domain",
+  "author": "Bayerische Eisenbahngesellschaft"
+ },
+ "logos/rial": {
+  "source": "https://commons.wikimedia.org/wiki/File:Rial-logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/schroeder": {
+  "source": "https://commons.wikimedia.org/wiki/File:Anker-Schroeder.DE_ASDO_Logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/shadow": {
+  "source": "https://commons.wikimedia.org/wiki/File:Miranda_ng_logo_(with_shadow).svg",
+  "license": "GPL",
+  "author": "Miranda-NG-Projekt"
+ },
+ "logos/shannon": {
+  "source": "https://commons.wikimedia.org/wiki/File:Shannon_Brewing_Company_Logo.png",
+  "license": "Public domain",
+  "author": "Shannon Brewing Company"
+ },
+ "logos/sherman": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mr._Peabody_and_Sherman_logo.svg",
+  "license": "Public domain",
+  "author": "DreamWorks Animation"
+ },
+ "logos/simtek": {
+  "source": "https://commons.wikimedia.org/wiki/File:Simtek_logo.svg",
+  "license": "Public domain",
+  "author": "This W3C-unspecified vector image was created with Inkscape by Lispir, dg and Masur as substantive assistance) ."
+ },
+ "logos/spirit": {
+  "source": "https://commons.wikimedia.org/wiki/File:Spirit_Untamed_logo.svg",
+  "license": "Public domain",
+  "author": "DreamWorks Animation"
+ },
+ "logos/stevens": {
+  "source": "https://commons.wikimedia.org/wiki/File:Stevens_logo_from_NCAA.svg",
+  "license": "Public domain",
+  "author": "NCAA member institutions"
+ },
+ "logos/super_aguri": {
+  "source": "https://commons.wikimedia.org/wiki/File:Super_Aguri_logo.svg",
+  "license": "Public domain",
+  "author": "Flyz1"
+ },
+ "logos/surtees": {
+  "source": "https://commons.wikimedia.org/wiki/File:SurteesLogo.svg",
+  "license": "Public domain",
+  "author": "Surtees"
+ },
+ "logos/sutton": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Sutton%2C_West_Virginia.svg",
+  "license": "Public domain",
+  "author": "Owner: Town of Sutton, West Virginia\n\nVector: Frank Zigler"
+ },
+ "logos/tec_mec": {
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_Ing_Mec_Tec_Tuxtla-Gtz.svg",
+  "license": "Public domain",
+  "author": "Instituto Tecnologico de Tuxtla Gutierrez"
+ },
+ "logos/theodore": {
+  "source": "https://commons.wikimedia.org/wiki/File:Theodore_logo.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Cassio96"
+ },
+ "logos/token": {
+  "source": "https://commons.wikimedia.org/wiki/File:Token_Corporation_logo.svg",
+  "license": "Public domain",
+  "author": "東建コーポレーション"
+ },
+ "logos/toleman": {
+  "source": "https://commons.wikimedia.org/wiki/File:Toleman_logo.svg",
+  "license": "CC BY-SA 3.0",
+  "author": "Lispir"
+ },
+ "logos/trojan": {
+  "source": "https://commons.wikimedia.org/wiki/File:Trojan_logo.svg",
+  "license": "Public domain",
+  "author": ""
+ },
+ "logos/turner": {
+  "source": "https://commons.wikimedia.org/wiki/File:Turner_logo.svg",
+  "license": "Public domain",
+  "author": "Turner Broadcasting System"
+ },
+ "logos/tyrrell": {
+  "source": "https://commons.wikimedia.org/wiki/File:Tyrrell_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "The original uploader was Docteur Doc at French Wikipedia."
+ },
+ "logos/virgin": {
+  "source": "https://commons.wikimedia.org/wiki/File:Virgin-logo.svg",
+  "license": "Public domain",
+  "author": "Virgin Group"
+ },
+ "logos/wolf": {
+  "source": "https://commons.wikimedia.org/wiki/File:Wolf_Logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
  }
 }
