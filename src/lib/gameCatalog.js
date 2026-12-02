@@ -58,6 +58,7 @@ export const GAMES = [
   { r: 'Duel', n: 'Pass-and-play duel', s: 'Two players, one phone', i: 'people-circle', c: 'two', k: 'duel', two: true },
   { r: 'Slipstream', n: 'Slipstream dodge', s: 'Swipe between lanes', i: 'speedometer', c: 'arcade', b: 'slip:best', f: '{} m' },
   { r: 'Sweeper', n: 'Safety car sweeper', s: 'Clear the debris', i: 'warning', c: 'puzzle', k: 'sweeper', b: 'sweeper:best', f: '{}s' },
+  { r: 'CircuitSlide', n: 'Circuit slide', s: 'Rebuild a real track', i: 'extension-puzzle', c: 'puzzle', k: 'slide', nw: true },
   { r: 'Points2048', n: 'Points 2048', s: 'Slide and merge', i: 'apps', c: 'puzzle', k: 'p2048', b: 'p2048:best', f: '{}' },
   { r: 'ColourMemory', n: 'Colour memory', s: 'Repeat the sequence', i: 'color-palette', c: 'puzzle', k: 'simon', b: 'simon:best' },
   { r: 'Battleship', n: 'Track battleship', s: 'Hunt the cars', i: 'locate', c: 'arcade', k: 'battle', b: 'battle:best', f: '{} shots' },

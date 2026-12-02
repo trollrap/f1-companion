@@ -2,7 +2,7 @@
   "expo": {
     "name": "F1 Companion",
     "slug": "f1-companion",
-    "version": "1.77.0",
+    "version": "1.79.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0A0506",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.f1companion.app",
-      "versionCode": 17700,
+      "versionCode": 17710,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app/adaptive-icon.png",
         "backgroundColor": "#0A0506"
@@ -21,6 +21,10 @@
         "SCHEDULE_EXACT_ALARM",
         "USE_EXACT_ALARM",
         "RECEIVE_BOOT_COMPLETED"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "plugins": [
@@ -42,6 +46,72 @@
         "expo-image-picker",
         {
           "photosPermission": "Allow F1 Companion to use a photo for your driver profile and fantasy team logos."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": [
+              "arm64-v8a",
+              "armeabi-v7a"
+            ]
+          }
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "NextRace",
+              "label": "Next race",
+              "description": "The next Grand Prix with a countdown and the next session.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widgets/next.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "LastResult",
+              "label": "Last race podium",
+              "description": "The top three of the last Grand Prix.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widgets/last.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "Standings",
+              "label": "Driver standings",
+              "description": "The top five drivers in the championship.",
+              "minWidth": "250dp",
+              "minHeight": "180dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 3,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widgets/standings.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "MotoNext",
+              "label": "Next MotoGP",
+              "description": "The next MotoGP weekend with a countdown.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widgets/moto.png",
+              "updatePeriodMillis": 1800000
+            }
+          ]
         }
       ]
     ],

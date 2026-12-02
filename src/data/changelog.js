@@ -1,5 +1,55 @@
 // Newest first. Plain language, one line per change.
 export const CHANGELOG = [
+  { v: '1.79.0', items: [
+    'New: home screen widgets: Next race (countdown and next session), Last race podium, Driver standings and Next MotoGP. Add them from Settings > Home screen widgets or by holding an empty spot on your home screen. They refresh when you open the app and about every 30 minutes.',
+    'New: Push alerts when the app is closed, from a free GitHub job (new stories, qualifying, sprint and race results). One time setup in PUSH_SETUP.md; the token comes from Settings > Push alerts. The old background check stays as a backup.',
+    'Smaller and faster: the app is built for the two phone processor types in use today (about half the download size), unused microphone and overlay permissions are removed, and every Expo package is updated to the exact versions SDK 58 expects.',
+  ] },
+  { v: '1.78.0', items: [
+    'New: Power unit tracker (top of Statistics, and on every driver and team page): engines, turbos, exhausts, MGU-K, energy stores and control electronics used against the season allowance, with the 2027 allowance too. It is a dated snapshot (after round 8) with the engine grid drops reported at Las Vegas.',
+    'New: Super licence points: penalty points per driver with every penalty, the date each one drops off (counted from today) and who is closest to a ban. Also on driver pages. List dated 3 Nov 2026.',
+    'New: Race replay: watch a whole race on the real circuit. Cars move at the pace of their official lap times, with pit stops, safety car laps, a running order with gaps, speeds up to 240x and a scrub bar.',
+    'New: Driver market: who changes team, who is new and who is not on the next grid, read from this season and the next entry list.',
+    'New: Corner guide: the corners of a circuit found on its real outline, numbered from the start line, left or right, slow, medium or fast, with the longest straights. On every circuit page and as its own page.',
+    'New game: Circuit slide, a sliding puzzle that rebuilds the outline of a real circuit (3 x 3 and 4 x 4).',
+    'MotoGP: new Season stats page (points race chart, form table, head to head) from the Statistics screen.',
+    'Faster start: screens open from a memory copy of the data you used before and refresh quietly in the background.',
+  ] },
+  { v: '1.77.8', items: [
+    'MotoGP: the 2027 calendar is not published yet and the service answers with an error for it. That error broke the whole MotoGP side (HTTP 500 on Home, endless loading on the calendar). The finished season now stays current, and 2027 shows "not published yet".',
+    'MotoGP seasons are asked for once and shared by all screens instead of every screen asking again.',
+  ] },
+  { v: '1.77.7', items: [
+    'MotoGP: the data service already calls 2027 the current season, which hid the last race result and the season summary. The season that just finished stays current until the first 2027 race starts. Opening 2027 shows its calendar like a coming season.',
+    'MotoGP constructors table now follows the real rule: in every race and sprint only the best rider of each manufacturer scores for it.',
+    'MotoGP rider pictures show everywhere right away, using the rider\'s free Wikipedia picture, until the photo tool has downloaded a proper cut-out (which then replaces it).',
+  ] },
+  { v: '1.77.6', items: [
+    'The whole MotoGP side now copies the F1 app: Calendar (months, winner colours, season switch, add to calendar, hide winners), Standings (leader card, gap modes, champion), Paddock, rider, team and race pages, and its own MotoGP News tab.',
+    'MotoGP team and manufacturer logos (with the photo tool) and rider photos show everywhere, like in F1.',
+    'Results arrive much sooner: when the main database is late, F1 results come from OpenF1 and ESPN. An empty answer is no longer kept for an hour.',
+    'A finished session shows "Results pending" until its result is published, and checks again every minute (F1 and MotoGP).',
+    'Every podium box and result row is tappable and opens the driver or rider.',
+  ] },
+  { v: '1.77.5', items: [
+    'Season finished: Home shows a season summary (champion, races, wins, margin, constructors, next season) instead of the countdown, for F1 and MotoGP.',
+    'MotoGP Home is built like the F1 Home: next race with countdown, last race with winner and podium, your riders, statistics, rivalry, standings, explore.',
+    'MotoGP: new Statistics screen and a search for any rider since 1949 with their top class career. Rider photos show in Home, standings, paddock and rider pages once downloaded.',
+    'Photo tool also finds MotoGP riders (npm run media:remote / media:quick).',
+  ] },
+  { v: '1.77.4', items: [
+    'Photo tool is much faster: several drivers at once, newest drivers first, searches that show no clear face skip the slow cut-out, and a progress line shows the time left. Nothing changes in the app itself.',
+  ] },
+  { v: '1.77.3', items: [
+    'Fixed career totals counting the current season twice for drivers and teams (for example a driver showing one win too many, or one season too many). Finished seasons come from the built-in history and the running season is added once.',
+  ] },
+  { v: '1.77.2', items: [
+    'Photo tool: can also search the web with Brave image search (your own key in tools/media-fetch/brave-key.txt) for drivers nothing else found. Nothing changes in the app itself.',
+  ] },
+  { v: '1.77.1', items: [
+    'Small photo boxes (result rows, chips) show a ready-made head crop as it is, instead of zooming into the big picture. Downloaded photos are no longer zoomed again in Standings rows.',
+    'Photo tool: looks for more pictures when Wikidata has none or a bad one (Wikipedia article, Commons search, Openverse, and Google with your own key). Search results are only used when a clear face is found and are marked for checking.',
+  ] },
   { v: '1.77.0', items: [
     'Driver photos from the photo tool are framed the same way for everyone: head about a third of the width, chest-up, one person only. Cars, groups and wrongly cropped photos are skipped.',
     'Wide team logos (wordmarks) get a wider slot in lists, and a round badge instead when they would be tiny.',

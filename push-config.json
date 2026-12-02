@@ -1,0 +1,17 @@
+{
+  "_help": "Edit this file (also possible from the GitHub phone app) to choose what the server pushes to your phone. Changes apply on the next run.",
+  "news": {
+    "on": true,
+    "sources": ["autosport", "motorsport", "racefans", "therace", "f1", "bbc"],
+    "motoSources": [],
+    "onlyContaining": [],
+    "maxPerRun": 3
+  },
+  "results": {
+    "on": true,
+    "race": true,
+    "sprint": true,
+    "qualifying": true,
+    "sprintQualifying": false
+  }
+}

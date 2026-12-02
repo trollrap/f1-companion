@@ -37,6 +37,7 @@ import CompareScreen from './screens/CompareScreen';
 import DriverSeasonsScreen from './screens/DriverSeasonsScreen';
 import PredictScreen from './screens/PredictScreen';
 import { warmCaches } from './lib/warm';
+import { refreshWidgets } from './widgets/handler';
 import { FunHome, FunProfile } from './screens/FunScreens';
 import SettingsScreen from './screens/SettingsScreen';
 import AlertScheduler from './components/AlertScheduler';
@@ -53,7 +54,7 @@ const navTheme = { ...DefaultTheme, dark: !colors.isLight, colors: { ...DefaultT
 const ICONS = { Home: 'home', Calendar: 'calendar', Standings: 'trophy', Paddock: 'people', News: 'newspaper', Fun: 'game-controller' };
 
 const MTab = createBottomTabNavigator();
-const MICONS = { Home: 'home', Calendar: 'calendar', Standings: 'trophy', Paddock: 'people' };
+const MICONS = { Home: 'home', Calendar: 'calendar', Standings: 'trophy', Paddock: 'people', News: 'newspaper' };
 function MotoTabs() {
   return (
     <MTab.Navigator tabBar={(p) => <NavBar {...p} icons={MICONS} />} screenOptions={({ route }) => ({
@@ -63,9 +64,10 @@ function MotoTabs() {
       tabBarLabel: tr(route.name), tabBarIcon: ({ color, size }) => <Ionicons name={MICONS[route.name]} size={size} color={color} />,
     })}>
       <MTab.Screen name="Home" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoHome, 'MotoHome')} />
-      <MTab.Screen name="Calendar" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoCalendar, 'MotoCalendar')} />
-      <MTab.Screen name="Standings" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoStandings, 'MotoStandings')} />
-      <MTab.Screen name="Paddock" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoPaddock, 'MotoPaddock')} />
+      <MTab.Screen name="Calendar" getComponent={() => guardScreen(require('./screens/MotoF1').MotoCalendar, 'MotoCalendar')} />
+      <MTab.Screen name="Standings" getComponent={() => guardScreen(require('./screens/MotoF1').MotoStandings, 'MotoStandings')} />
+      <MTab.Screen name="Paddock" getComponent={() => guardScreen(require('./screens/MotoF1').MotoPaddock, 'MotoPaddock')} />
+      <MTab.Screen name="News" getComponent={() => guardScreen(require('./screens/MotoF1').MotoNews, 'MotoNews')} />
     </MTab.Navigator>
   );
 }
@@ -112,7 +114,7 @@ function Shell() {
   // Coming back to the app after a while (or after a race ended) reloads the short-lived data, so the Home cards are never a stale copy.
   React.useEffect(() => warmCaches(), []);
   React.useEffect(() => {
-    let away = 0; const sub = AppState.addEventListener('change', (st) => { if (st !== 'active') away = Date.now(); else if (away && Date.now() - away > 3 * 60000) { away = 0; refreshAll(); } });
+    let away = 0; const sub = AppState.addEventListener('change', (st) => { if (st !== 'active') away = Date.now(); else if (away && Date.now() - away > 3 * 60000) { away = 0; refreshAll(); refreshWidgets().catch(() => {}); } });
     return () => sub.remove();
   }, []);
   setLang(prefs.opts.lang === 'el' ? 'el' : 'en'); // set before this render so no screen is drawn with the previous language
@@ -135,6 +137,10 @@ function Shell() {
                 <Stack.Screen name="Tabs" component={MotoTabs} options={{ headerShown: false }} />
                 <Stack.Screen name="MotoEvent" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoEvent, 'MotoEvent')} options={({ route }) => ({ title: route.params.event.short || route.params.event.name })} />
                 <Stack.Screen name="MotoTeam" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoTeam, 'MotoTeam')} options={({ route }) => ({ title: route.params.name })} />
+                <Stack.Screen name="MotoStats" getComponent={() => guardScreen(require('./screens/MotoMore').MotoStats, 'MotoStats')} options={{ title: 'Statistics' }} />
+                <Stack.Screen name="MotoLab" getComponent={() => guardScreen(require('./screens/MotoLab').default, 'default')} options={{ title: 'Season stats' }} />
+                <Stack.Screen name="MotoRiderSearch" getComponent={() => guardScreen(require('./screens/MotoMore').MotoRiderSearch, 'MotoRiderSearch')} options={{ title: 'Find a rider' }} />
+                <Stack.Screen name="MotoCareer" getComponent={() => guardScreen(require('./screens/MotoMore').MotoCareer, 'MotoCareer')} options={({ route }) => ({ title: route.params.rider.name })} />
                 <Stack.Screen name="MotoRider" getComponent={() => guardScreen(require('./screens/MotoScreens').MotoRider, 'MotoRider')} options={({ route }) => ({ title: route.params.rider.name })} />
                 <Stack.Screen name="Settings" component={guardScreen(SettingsScreen, 'SettingsScreen')} options={{ title: tr('Settings') }} />
               </Stack.Navigator>
@@ -163,6 +169,12 @@ function Shell() {
               <Stack.Screen name="Rookies" getComponent={() => guardScreen(require('./screens/InsightScreens').RookieScreen, 'RookieScreen')} options={{ title: 'Rookie report' }} />
               <Stack.Screen name="FlagQuiz" getComponent={() => guardScreen(require('./screens/ExtraGames').FlagQuizScreen, 'FlagQuizScreen')} options={{ title: 'Flag quiz' }} />
               <Stack.Screen name="YearReview" getComponent={() => guardScreen(require('./screens/ExtraGames').YearReviewScreen, 'YearReviewScreen')} options={{ title: 'Year in review' }} />
+              <Stack.Screen name="PowerUnits" getComponent={() => guardScreen(require('./screens/Licence').PowerUnitScreen, 'PowerUnitScreen')} options={{ title: 'Power unit tracker' }} />
+              <Stack.Screen name="Licence" getComponent={() => guardScreen(require('./screens/Licence').LicenceScreen, 'LicenceScreen')} options={{ title: 'Super licence points' }} />
+              <Stack.Screen name="TrackReplay" getComponent={() => guardScreen(require('./screens/TrackReplay').default, 'default')} options={{ title: 'Race replay' }} />
+              <Stack.Screen name="DriverMarket" getComponent={() => guardScreen(require('./screens/DriverMarket').default, 'default')} options={{ title: 'Driver market' }} />
+              <Stack.Screen name="CornerGuide" getComponent={() => guardScreen(require('./screens/CornerGuide').default, 'default')} options={{ title: 'Corner guide' }} />
+              <Stack.Screen name="CircuitSlide" getComponent={() => guardScreen(require('./screens/CircuitSlide').default, 'default')} options={{ title: 'Circuit slide' }} />
               <Stack.Screen name="GridDrops" getComponent={() => guardScreen(require('./screens/GridDropsScreen').default, 'default')} options={{ title: 'Grid penalties' }} />
               <Stack.Screen name="RadioGame" getComponent={() => guardScreen(require('./screens/RadioGame').RadioGameScreen, 'RadioGameScreen')} options={{ title: 'Team radio' }} />
               <Stack.Screen name="PitStop" getComponent={() => guardScreen(require('./screens/MoreGames').PitStopScreen, 'PitStopScreen')} options={{ title: 'Pit stop timer' }} />

@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import Screen, { Card, Eyebrow, Note } from '../components/Screen';
 import Grad from '../components/Grad';
 import { circuitFor } from '../data/circuits';
+import { CornerGuide } from './CornerGuide';
 import { fetchOutline, YEAR } from '../api/openf1';
 import { raceHistory } from '../api/history';
 import { flag } from '../lib/time';
@@ -50,6 +51,7 @@ export default function CircuitScreen({ route, navigation }) {
       )}
       {miss ? <Note>{miss}</Note> : null}
       {meeting.year && meeting.year < YEAR ? <Note>{`Shown with today's track details. The ${meeting.year} layout may have been different.`}</Note> : null}
+      {pts && pts.length > 20 ? <View><Eyebrow>Corner guide</Eyebrow><View style={{ marginTop: 10 }}><CornerGuide pts={pts} circuit={c} /></View></View> : null}
       {c && c.facts.length > 0 && <Card><Eyebrow>Notable details</Eyebrow>{c.facts.map(([t, x]) => <Text key={t} style={s.fact}><Text style={{ fontWeight: '700', color: colors.fg }}>{t}. </Text>{x}</Text>)}</Card>}
       {hist ? (
         <Card>

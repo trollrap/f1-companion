@@ -7,9 +7,23 @@ const get = (path, ttl) => cachedJSON(`${MG}${path}`, ttl);
 const arr = (x) => (Array.isArray(x) ? x : Array.isArray(x?.classification) ? x.classification : []);
 const clean = (s) => String(s || '').replace(/[™®]/g, '').trim();
 
-export async function seasons() {
+let seasonsP = null, seasonsAt = 0;
+// One shared answer for a few minutes: every Moto screen asks for it, and a failing calendar request must not be repeated by each of them.
+export function seasons() {
+  if (!seasonsP || Date.now() - seasonsAt > 5 * 60e3) { seasonsAt = Date.now(); seasonsP = loadSeasons().catch((e) => { seasonsP = null; throw e; }); }
+  return seasonsP;
+}
+async function loadSeasons() {
   const l = arr(await get('/results/seasons', DAY));
-  return l.map((s) => ({ id: s.id, year: Number(s.year ?? s.name), current: !!s.current })).filter((s) => s.id && s.year).sort((a, b) => b.year - a.year);
+  const out = l.map((s) => ({ id: s.id, year: Number(s.year ?? s.name), current: !!s.current })).filter((s) => s.id && s.year).sort((a, b) => b.year - a.year);
+  // The service flags the next year as "current" as soon as it is set up, before its first race. Until a race has started, the season that just finished is the current one.
+  const flagged = out.find((s) => s.current) || out[0]; const i = out.indexOf(flagged);
+  if (flagged && out[i + 1]) {
+    // The next year's calendar is often not published yet (the service answers with an error or an empty list): that counts as "not started" too.
+    let started = false; try { started = (await events(flagged.id, flagged.year)).some((e) => Date.parse(e.start) <= Date.now()); } catch { started = false; }
+    if (!started) { out.forEach((s) => { s.current = false; }); out[i + 1].current = true; }
+  }
+  return out;
 }
 export const currentSeason = async () => { const l = await seasons(); return l.find((s) => s.current) || l[0] || null; };
 export async function events(seasonId, year) {
@@ -21,23 +35,24 @@ export async function events(seasonId, year) {
 }
 export async function categories(seasonId) {
   const l = arr(await get(`/results/categories?seasonUuid=${seasonId}`, DAY));
-  const rank = (n) => (/motogp/i.test(n) && !/moto[23]/i.test(n) ? 0 : /moto2/i.test(n) ? 1 : /moto3/i.test(n) ? 2 : 3);
+  const rank = (n) => (/motogp/i.test(n) && !/moto[23]/i.test(n) ? 0 : /\b500\s*cc\b|^500\b/i.test(n) ? 0 : /moto2/i.test(n) ? 1 : /moto3/i.test(n) ? 2 : 3);
   return l.map((c) => ({ id: c.id, name: clean(c.name) })).filter((c) => c.id).sort((a, b) => rank(a.name) - rank(b.name));
 }
 const TYPE = { RAC: 'Race', SPR: 'Sprint', Q1: 'Qualifying 1', Q2: 'Qualifying 2', FP1: 'Practice 1', FP2: 'Practice 2', PR: 'Practice', WUP: 'Warm up', NQ: 'Qualifying' };
 export async function sessions(eventId, categoryId) {
-  const l = arr(await get(`/results/sessions?eventUuid=${eventId}&categoryUuid=${categoryId}`, 10 * MIN));
+  const l = arr(await get(`/results/sessions?eventUuid=${eventId}&categoryUuid=${categoryId}`, 3 * MIN));
   const order = (t) => ['FP1', 'PR', 'FP2', 'Q1', 'Q2', 'NQ', 'SPR', 'WUP', 'RAC'].indexOf(t);
   return l.map((s) => ({ id: s.id, type: s.type, name: TYPE[s.type] || s.name || s.type || 'Session', date: s.date, status: s.status || '', number: s.number }))
     .filter((s) => s.id).sort((a, b) => (order(a.type) - order(b.type)) || (Date.parse(a.date) - Date.parse(b.date)));
 }
-const person = (r) => ({ riderId: r.rider?.id || r.rider?.legacy_id, name: r.rider?.full_name || `${r.rider?.name || ''} ${r.rider?.surname || ''}`.trim(), number: r.rider?.number ?? null, iso: r.rider?.country?.iso || '', team: clean(r.team?.name), bike: clean(r.constructor?.name) });
+const caseFix = (t) => { const x = String(t || '').trim(); return x && x === x.toUpperCase() && /[A-Z]/.test(x) ? x.toLowerCase().replace(/(^|[\s'’-])(\S)/g, (m, a, c) => a + c.toUpperCase()) : x; };
+const person = (r) => ({ riderId: r.rider?.id || r.rider?.legacy_id, name: r.rider?.full_name || `${r.rider?.name || ''} ${r.rider?.surname || ''}`.trim(), first: caseFix(r.rider?.name), last: caseFix(r.rider?.surname), number: r.rider?.number ?? null, iso: r.rider?.country?.iso || '', team: clean(r.team?.name), bike: clean(r.constructor?.name) });
 export async function classification(sessionId, year) {
-  const d = await get(`/results/session/${sessionId}/classification?seasonYear=${year}&test=false`, 10 * MIN);
+  const d = await get(`/results/session/${sessionId}/classification?seasonYear=${year}&test=false`, Number(year) < new Date().getFullYear() ? 30 * DAY : 2 * MIN);
   return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: r.points ?? null, time: r.time || r.best_lap?.time || '', lap: r.best_lap?.time || '', gap: r.gap?.first ?? '', laps: r.total_laps ?? null, speed: r.top_speed ?? null, status: r.status || '' }));
 }
-export async function standings(seasonId, categoryId) {
-  const d = await get(`/results/standings?seasonUuid=${seasonId}&categoryUuid=${categoryId}`, 10 * MIN);
+export async function standings(seasonId, categoryId, long) {
+  const d = await get(`/results/standings?seasonUuid=${seasonId}&categoryUuid=${categoryId}`, long ? 30 * DAY : 10 * MIN);
   return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: Number(r.points ?? 0) })).filter((r) => r.name);
 }
 // Race of the most recent finished event, for the Home card.
@@ -47,14 +62,14 @@ export async function lastRace(seasonId, year) {
   for (const e of past.slice(0, 3)) {
     const ss = await sessions(e.id, top.id).catch(() => []); const race = ss.find((s) => s.type === 'RAC');
     if (!race) continue; const rows = await classification(race.id, year).catch(() => []);
-    if (rows.length) return { event: e, category: top, rows };
+    if (rows.length) return { event: e, category: top, rows, pending: past[0] && past[0].id !== e.id && Date.now() - Date.parse(past[0].end) < 72 * 3600e3 ? past[0] : null };
   }
-  return null;
+  return past[0] && Date.now() - Date.parse(past[0].end) < 72 * 3600e3 ? { event: past[0], category: top, rows: [], pending: past[0] } : null;
 }
 // Winner of the MotoGP race of every finished event (three letters of the surname for the calendar). Three events are read at a time, the service is rate limited.
 export async function winnersByEvent(seasonId, year) {
   const evs = (await events(seasonId, year)).filter((e) => Date.parse(e.end) < Date.now()); const top = (await categories(seasonId))[0]; const out = {}; if (!top) return out;
-  const one = async (e) => { try { const race = (await sessions(e.id, top.id)).find((x) => x.type === 'RAC'); if (!race) return; const w = (await classification(race.id, year)).find((r) => Number(r.position) === 1); if (w) { const parts = w.name.trim().split(/\s+/); out[e.id] = { name: w.name, code: parts.slice(1).join('').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || parts[0].slice(0, 3).toUpperCase() }; } } catch {} };
+  const one = async (e) => { try { const race = (await sessions(e.id, top.id)).find((x) => x.type === 'RAC'); if (!race) return; const w = (await classification(race.id, year)).find((r) => Number(r.position) === 1); if (w) { const parts = w.name.trim().split(/\s+/); out[e.id] = { name: w.name, last: w.last || parts.slice(1).join(' ') || w.name, team: w.team, bike: w.bike, riderId: w.riderId, code: parts.slice(1).join('').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || parts[0].slice(0, 3).toUpperCase() }; } } catch {} };
   for (let i = 0; i < evs.length; i += 3) await Promise.all(evs.slice(i, i + 3).map(one));
   return out;
 }
@@ -76,6 +91,21 @@ export function groupStandings(rows, key) {
   rows.forEach((r) => { const k = r[key]; if (!k) return; const x = m.get(k) || { name: k, points: 0, riders: [] }; x.points += r.points || 0; x.riders.push(r.name); m.set(k, x); });
   return [...m.values()].sort((a, b) => b.points - a.points).map((x, i) => ({ ...x, position: i + 1 }));
 }
+// Manufacturers' championship: in every race and sprint only the best-scoring rider of each manufacturer counts (not the sum of all its riders).
+export async function constructorStandings(seasonId, year, categoryId, riders = []) {
+  const evs = (await events(seasonId, year)).filter((e) => Date.parse(e.end) < Date.now()); const tot = new Map();
+  const one = async (e) => {
+    const ss = await sessions(e.id, categoryId).catch(() => []);
+    for (const s of ss.filter((x) => x.type === 'RAC' || x.type === 'SPR')) {
+      const rows = await classification(s.id, year).catch(() => []); const best = new Map();
+      rows.forEach((r) => { if (r.bike && r.points > 0) best.set(r.bike, Math.max(best.get(r.bike) || 0, r.points)); });
+      best.forEach((p, b) => tot.set(b, (tot.get(b) || 0) + p));
+    }
+  };
+  for (let i = 0; i < evs.length; i += 6) await Promise.all(evs.slice(i, i + 6).map(one));
+  if (!tot.size) return null;
+  return [...tot.entries()].sort((a, b) => b[1] - a[1]).map(([name, points], i) => ({ name, points, position: i + 1, riders: riders.filter((r) => r.bike === name).map((r) => r.name) }));
+}
 // Everything one rider did in a season in the top class, read from the race (and sprint) classifications.
 export async function riderSeason(seasonId, year, riderId) {
   const evs = (await events(seasonId, year)).filter((e) => Date.parse(e.end) < Date.now()); const top = (await categories(seasonId))[0]; if (!top) return [];
@@ -89,6 +119,17 @@ export async function riderSeason(seasonId, year, riderId) {
   return out;
 }
 
+// The whole season in one pass: for every finished event, the full race and sprint classification of the top class.
+export async function seasonGrid(seasonId, year) {
+  const evs = (await events(seasonId, year)).filter((e) => Date.parse(e.end) < Date.now()); const top = (await categories(seasonId))[0]; if (!top) return { top: null, rounds: [] };
+  const one = async (e) => {
+    const ss = await sessions(e.id, top.id).catch(() => []); const race = ss.find((x) => x.type === 'RAC'); if (!race) return null;
+    const spr = ss.find((x) => x.type === 'SPR'); const [rows, srows] = await Promise.all([classification(race.id, year).catch(() => []), spr ? classification(spr.id, year).catch(() => []) : Promise.resolve([])]);
+    return rows.length ? { event: e, race: rows, sprint: srows } : null;
+  };
+  const rounds = []; for (let i = 0; i < evs.length; i += 4) { (await Promise.all(evs.slice(i, i + 4).map(one))).forEach((x) => x && rounds.push(x)); }
+  return { top, rounds };
+}
 // One team's season in the top class: for every finished event, how each of its riders finished (race and sprint). One pass over the events for the whole team.
 export async function teamSeason(seasonId, year, riderIds) {
   const evs = (await events(seasonId, year)).filter((e) => Date.parse(e.end) < Date.now()); const top = (await categories(seasonId))[0]; if (!top) return [];
@@ -111,3 +152,25 @@ const STAND_INS = [/crutchlow/i];
 // The two LCR entries (and any "Pro" variant of a name) are one team.
 const teamKey = (t) => (/\blcr\b/i.test(t || '') ? 'LCR Honda' : String(t || '').replace(/^pro\s+/i, ''));
 export const mainRiders = (rows) => { const by = new Map(); rows.filter((r) => !STAND_INS.some((x) => x.test(r.name || ''))).forEach((r) => { const k = teamKey(r.team) || r.name; (by.get(k) || by.set(k, []).get(k)).push({ ...r, team: k === 'LCR Honda' || r.team ? (/\blcr\b/i.test(r.team || '') ? 'LCR Honda' : r.team) : r.team }); }); return [...by.values()].flatMap((l) => [...l].sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 2)).sort((a, b) => (a.position ?? 999) - (b.position ?? 999)); };
+
+// Every rider who ever scored in the top class, built from the final standings of every season (about 150 small requests the first time, then cached on the phone).
+// Used by the rider search. Four seasons are read at a time (the service is rate limited). Returns [{ riderId, name, iso, seasons: [{ year, seasonId, position, points, team, bike, number, champion }] }].
+let INDEX = null;
+export async function riderIndex(onProgress) {
+  if (INDEX) return INDEX;
+  const ss = await seasons(); const cur = ss.find((x) => x.current); const by = new Map(); let done = 0;
+  const one = async (se) => {
+    try {
+      const top = (await categories(se.id))[0]; if (!top) return;
+      const rows = await standings(se.id, top.id, !cur || se.id !== cur.id);
+      rows.forEach((r) => {
+        if (!r.riderId) return; const o = by.get(r.riderId) || by.set(r.riderId, { riderId: r.riderId, name: r.name, iso: r.iso, seasons: [] }).get(r.riderId);
+        o.seasons.push({ year: se.year, seasonId: se.id, position: r.position, points: r.points, team: r.team, bike: r.bike, number: r.number, champion: Number(r.position) === 1, category: top.name }); if (!o.iso && r.iso) o.iso = r.iso;
+      });
+    } catch {} finally { done++; if (onProgress) onProgress(done, ss.length); }
+  };
+  for (let i = 0; i < ss.length; i += 4) await Promise.all(ss.slice(i, i + 4).map(one));
+  const list = [...by.values()].map((o) => ({ ...o, seasons: o.seasons.sort((a, b) => b.year - a.year) })).sort((a, b) => a.name.localeCompare(b.name));
+  if (list.length > 50) INDEX = list; // do not keep a half-empty list from a bad connection
+  return list;
+}

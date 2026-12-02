@@ -1,4 +1,5 @@
 node_modules/
 .expo/
-*.apk
-*.apk
+.push-state/
+*firebase-adminsdk*.json
+tools/media-fetch/brave-key.txt

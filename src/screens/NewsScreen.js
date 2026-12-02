@@ -48,7 +48,7 @@ export default function NewsScreen({ navigation }) {
   );
 }
 // One story. Memoised and drawn with plain views, so a long list stays smooth; tapping opens the article in the phone's browser.
-const Story = React.memo(function Story({ x, i, saved }) {
+export const Story = React.memo(function Story({ x, i, saved }) {
   // Pictures are fetched after the card has appeared (and scaled down by the system), so adding more stories never freezes the list.
   const [pic, setPic] = useState(false); useEffect(() => { const h = setTimeout(() => setPic(true), 80); return () => clearTimeout(h); }, []);
   const img = (style) => (pic && x.image ? <Image source={{ uri: x.image }} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={style} /> : <View style={style} />);

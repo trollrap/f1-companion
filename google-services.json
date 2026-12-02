@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "140993934200",
+    "project_id": "f1-companion-d4d7b",
+    "storage_bucket": "f1-companion-d4d7b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:140993934200:android:80f785023da57cfa758e8d",
+        "android_client_info": {
+          "package_name": "com.f1companion.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKm8JHy-t6ROZM0dvDqqLHNkRPCmcLHFQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

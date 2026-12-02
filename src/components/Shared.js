@@ -13,7 +13,7 @@ import { Card, Eyebrow } from './Screen';
 import Grad, { Scrim } from './Grad';
 import { circuitFor } from '../data/circuits';
 import { flag } from '../lib/time';
-import { driverPhoto, teamLogo, teamLogoWide, numberImage, principalPhoto } from '../lib/media';
+import { driverPhoto, driverFace, photoIsDownloaded, teamLogo, teamLogoWide, numberImage, principalPhoto } from '../lib/media';
 import { principalsOf } from '../data/principals';
 import { useNavigation } from '@react-navigation/native';
 import { YEAR } from '../api/openf1';
@@ -113,9 +113,12 @@ export function DriverName({ first, last, size = 18, align }) {
 // Head and shoulders photo cropped tight on the face. Renders nothing when the driver has no photo.
 export function HeadShot({ id, size = 48, color, round }) {
   const photo = driverPhoto(id); if (!photo) return null;
+  const face = driverFace(id), dl = photoIsDownloaded(id);
   return (
     <View style={{ width: size, height: size, borderRadius: round ? size / 2 : size * 0.28, overflow: 'hidden', backgroundColor: alpha(color || colors.muted, 0.2), ...(round ? { borderWidth: 2, borderColor: 'rgba(255,255,255,0.25)' } : null) }}>
-      <Image source={photo} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ position: 'absolute', width: size * 1.8, height: size * 1.8, left: -size * 0.4, top: -size * 0.12 }} />
+      {face ? <Image source={face} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ position: 'absolute', width: size, height: size }} />
+        : dl ? <Image source={photo} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ position: 'absolute', width: size * 1.45, height: size * 1.45, left: -size * 0.225, top: -size * 0.02 }} />
+        : <Image source={photo} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ position: 'absolute', width: size * 1.8, height: size * 1.8, left: -size * 0.4, top: -size * 0.12 }} />}
     </View>
   );
 }

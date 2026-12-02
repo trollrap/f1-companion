@@ -618,3 +618,60 @@ User screenshots showed cars/groups used as portraits, over-zoomed face crops, w
 - tools/media-fetch: lib.js `frameDriver` (connected-component person selection, group/car rejection, face-based framing: face width ~1/3, bottom fade for head-only), `squareLogo` (white-box removal, aspect), SYN names + `pickLogoFile` Commons search fallback; facenet.js (RFB-320 onnx run in cutout-worker) with pico fallback (faces.js); fetch.js candidates loop (P18 + Commons category, era preference, RULES=3 auto-redo), manual/ drop folder, out/missing.md/csv; publish.js writes `wide[]`, takes down rejected/none ids, rebuilds index from files.
 - app: media.js (`wide` set, `logoPick`, `teamLogoWide`, `missingPictures`), Shared.js TeamBadge (wide logo slot 1.6x, round badge under 30px), SettingsScreen "Missing pictures (share list)".
 - Verified: selftest, mock end-to-end fetch, framing on real faces from screenshots, `expo export --platform android` OK. Not verified on device.
+
+
+## 1.77.1 (JS-only)
+User: many drivers still missing, small boxes (result rows) too zoomed, wants photos shown as is and a wider search (Google).
+- App: media.js `photoKey`, `driverFace`, `photoIsDownloaded`, index `faces[]`; Shared HeadShot uses the head crop 1:1 (downloaded photo without crop: 1.45x, own photos keep 1.8x); Standings slot 80px for downloaded photos.
+- Tool: lib `headCrop`/`faceFromPng`; fetch.js candidate stages (Wikidata P18, Commons category, Wikipedia article images, Commons text search, Openverse, optional Google CSE via GOOGLE_API_KEY/GOOGLE_CX, quota 95/day in state._google); non-Wikidata sources need a clear face and are flagged check; backfills out/faces from existing out/drivers; publish handles faces and takes them down with their driver. Google scraping deliberately not done.
+- Verified: mock end-to-end (Openverse path), selftest, android export. Not on device; real Openverse/Google responses unverified.
+
+
+## 1.77.2 (tool only, app unchanged)
+Brave image search stage in tools/media-fetch/fetch.js (`braveImages`, key in brave-key.txt or BRAVE_API_KEY, 950/month cap in state._brave, thumbnail fallback when the original is blocked). Google CSE is closed to new customers (ends 1 Jan 2027) so its stage only works for old keys. Verified with the mock only; real Brave response field names (properties.url, thumbnail.src, title, url, source) are from the docs and handled defensively.
+
+## 1.77.3 (JS only)
+Career totals counted the running season twice: history.json holds some 2026 rounds (thru 2026) while upTo is 2025, and driverCareer/constructorCareer add the live season on top. api/history.js now has finishedRows() and the localCareer / localTeamsList / localTeamCareer totals only use years <= upTo. Rule: any total that a caller adds live data to must use finished seasons only.
+
+## 1.77.4 (tool only, app unchanged)
+media-fetch speed: run() does --jobs N (default 4) drivers at once, worker pool (--workers, default cpus/4, max 3), HTTP gap 350->140 ms, face finder runs before the cut-out and untrusted (search-engine) photos without one clear face skip the cut-out, drivers sorted newest first, ETA in the progress line, atomic src writes + unique cut-out temp names, Brave 1 req/s slot reservation. `npm run media:quick` = only drivers who raced since 2010. Measured: the cut-out itself (~4 s on a 2-core box) dominates; the 'small' model was only ~20% faster so it is not used.
+
+## 1.77.5 (JS only + photo tool)
+- components/SeasonEnd.js: animated season summary card used by HomeScreen (no next race) and MotoHome (all events over).
+- MotoHome rewritten in the F1 Home structure (MotoPodium component, ResultLine standings, your riders cards, Statistics tile -> MotoStats, rivalry from two starred riders, Explore tiles). Tab menu unchanged (Home/Calendar/Standings/Paddock): F1 News/Fun tabs are F1 only.
+- screens/MotoMore.js: MotoStats, MotoRiderSearch, MotoCareer (routes in Main.js). api/motogp.js: riderIndex() (final standings of every season, cached), 500cc ranked as top class, first/last name fields.
+- Rider photos: id `moto-<slug>` (src/lib/motoKey.js == motoKey in tools/media-fetch/fetch.js; keep identical). Tool reads riders from pulselive itself; flags --moto-only / --f1-only; scoreDriver has want.moto.
+- Not verified on a device (no emulator); expo export bundles fine; tool tested with mocks only.
+
+## 1.77.6 (JS only + photo tool)
+- MotoGP copy of the F1 app: `src/screens/MotoF1.js` (MotoCalendar, MotoStandings, MotoPaddock, MotoNews) mirrors CalendarScreen / StandingsScreen / PaddockScreen / NewsScreen. MotoTabs = Home, Calendar, Standings, Paddock, News (no Fun yet). Rider / team / event pages rewritten in MotoScreens.js in the F1 layout. News feeds: `MOTO_SOURCES` in api/news.js; prefs `motoNewsSel`, `motoNewsFav`.
+- Logos: `src/components/MotoBadge.js`, ids `moto-team-<slug>` / `moto-bike-<slug>` (`teamKey`, `bikeKey` in lib/motoKey.js, same rules in tools/media-fetch/fetch.js, `MSYN` there). Run `npm run media:quick`, review, publish like the photos.
+- Results: `src/api/resultsFallback.js` (OpenF1 session_result, then ESPN core API competitors). `sessionResults` and `lastRace` in api/jolpica.js use it when Jolpica is empty. Cache for current-season results is 90 s (OpenF1 2 min, 45 s right after a session). ESPN is untested from the sandbox (only its JSON shape was checked): it fails silently to the next source.
+- Pending state: LastSession, WeekendResults, RoundScreen, MotoHome show "Results pending" for a finished session with no result and retry every minute.
+- Podium boxes and result rows open the driver (F1) or rider (MotoGP).
+
+## 1.77.7 (JS only)
+- api/motogp.js `seasons()`: the service flags the next year (2027) as current before its first race; `current` now moves back to the finished season until a race has started. MotoCalendar treats a not-yet-started season like the running one.
+- `constructorStandings()` (best rider per manufacturer per race and sprint, summed) used by the MotoGP Constructors table; falls back to the rider sum if the results cannot be read.
+- `src/lib/riderWeb.js` + `src/components/RiderPic.js`: downloaded/own photo first, else the rider's Wikipedia lead picture (MediaWiki API, cached 30 days, accepted only if the page describes a motorcycle racer). Used on MotoGP Home, standings, paddock, podium, rider and team pages.
+
+## 1.77.8 (JS only)
+- pulselive answers HTTP 500 for the 2027 events (calendar not published). `seasons()` now treats an error/empty calendar as "not started", keeps the finished season current, and is memoised for 5 minutes. MotoCalendar shows a friendly note for a future year.
+- Constructors: best-scoring bike per manufacturer in each race AND sprint, summed (checked against Autosport's 2026 table: Aprilia 635, Ducati 614, KTM 401, Honda 203, Yamaha 113; 635 is above the 550 a race-only table can reach, so sprints count). `media:remote` is the slow full scan; to only publish already reviewed pictures use `media:publish`, then git.
+
+## 1.78.0 (JS only)
+- lib/cache.js: in-memory layer (`ram`, `primeCache()` from warm.js after 300 ms, `dropRam()` called by Storage screens when they clear keys).
+- data/licence.js (penalty points, STATIC, SportBible list updated 3 Nov 2026; expiry applied against today's date) and data/puUsage.js (STATIC FIA snapshot after round 8, 2026/2027 allowances, Las Vegas drops from RaceFans). Both must be edited by hand to refresh; asOf shown in the UI.
+- screens/Licence.js: LicenceScreen, PowerUnitScreen, PuDriverCard (DriverScreen season tab), PuTeamCard (TeamScreen). Routes PowerUnits, Licence; first in Statistics.
+- screens/TrackReplay.js: jolpica `raceTiming()` (cumulative lap times + pit laps), openf1 `raceSessionAt()` and `raceNeutral()` (SC/VSC laps from race control), outline from `fetchOutline`. 2023+ only (OpenF1 outlines).
+- screens/DriverMarket.js (lineups(YEAR) vs entryList(YEAR+1); no contract lengths, none are available).
+- lib/corners.js + screens/CornerGuide.js: corners detected from outline curvature (tested on a synthetic stadium); card in CircuitScreen. Does NOT invent names or speeds.
+- screens/CircuitSlide.js: route CircuitSlide, catalogue entry in gameCatalog (puzzle).
+- api/motogp.js `seasonGrid()`; screens/MotoLab.js (route MotoLab) linked from MotoStats.
+
+## 1.79.0 (NATIVE: new APK needed)
+- package.json main = index.js (registers the app and the widget task handler). New deps: react-native-android-widget 0.26.0, expo-build-properties ~58.0.12. All expo-* aligned to expo/bundledNativeModules.json, lockfile regenerated (npm install --package-lock-only). runtimeVersion (app.config.js fingerprint) therefore changes: old APKs no longer get OTA from the new branch state; install the new APK first.
+- Widgets: app.json plugin entries (NextRace, LastResult, Standings, MotoNext), assets/widgets/*.png (scripts/gen-widget-previews.js), src/widgets/{data,Widgets,handler}.js; refreshWidgets() called from warm.js and Main.js foreground; Settings section with pin buttons.
+- ABI trim: expo-build-properties buildArchs arm64-v8a + armeabi-v7a. blockedPermissions RECORD_AUDIO, SYSTEM_ALERT_WINDOW.
+- Push: scripts/push-check.js (Node 20, tested with a mock fetch), .github/workflows/push.yml (cron + cache for state), push-config.json, PUSH_SETUP.md, src/lib/push.js, channel 'push' in notifications.js, app.config.js uses ./google-services.json only if it exists. News push data carries data.item so AlertScheduler opens the Article screen on tap.
+- NOT compiled here (no Android SDK in the sandbox): only `expo export` and `expo prebuild` (plugins generate receivers/xml correctly) were run.

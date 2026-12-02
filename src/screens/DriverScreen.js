@@ -9,6 +9,7 @@ import { TeammatesBody } from './TeammatesScreen';
 import DriverDNA from '../components/DriverDNA';
 import DriverTimeline from '../components/DriverTimeline';
 import { Text } from '../components/Text';
+import { PuDriverCard } from './Licence';
 import Screen, { ErrorNote, Card, Eyebrow, Note } from '../components/Screen';
 import { StatGrid, ExpandStats, StarButton, Segmented, TeamBadge } from '../components/Shared';
 import Grad, { Scrim } from '../components/Grad';
@@ -196,6 +197,7 @@ export default function DriverScreen({ route, navigation }) {
             ]} />}
           </Card>
         )}
+        {tab === 'season' && isCur ? <PuDriverCard driverId={driverId} navigation={navigation} /> : null}
         {tab === 'season' && isCur && (eng || engName) ? (
           <Grad color={color} from={0.5} to={0.05} dir="h" radius={14} border={0.35} style={{ height: eng ? 96 : 60 }}>
             {eng ? <Image source={eng} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 96, height: 96 }} /> : null}

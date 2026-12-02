@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
+import { dropRam } from '../lib/cache';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { Text } from '../components/Text';
@@ -26,7 +27,7 @@ export default function StorageScreen() {
     } catch { setRows([]); }
   }, []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
-  const wipe = (g) => Alert.alert(`Clear ${g.name.toLowerCase()}?`, g.id === 'games' ? 'Unfinished games will start again from the beginning.' : 'This only frees space. Nothing you made is lost.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Clear', style: 'destructive', onPress: async () => { try { await AsyncStorage.multiRemove(g.keys); } catch {} load(); } }]);
+  const wipe = (g) => Alert.alert(`Clear ${g.name.toLowerCase()}?`, g.id === 'games' ? 'Unfinished games will start again from the beginning.' : 'This only frees space. Nothing you made is lost.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Clear', style: 'destructive', onPress: async () => { try { dropRam(); await AsyncStorage.multiRemove(g.keys); } catch {} load(); } }]);
   const total = (rows || []).reduce((n, g) => n + g.bytes, 0);
   return (
     <Screen header={false}>

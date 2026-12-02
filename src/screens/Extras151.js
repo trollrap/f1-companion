@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Pressable, TextInput, Image } from 'react-native';
+import { dropRam } from '../lib/cache';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
@@ -94,7 +95,7 @@ export function FreshnessScreen() {
       setRows(out); } catch { setRows({}); }
   }, []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
-  const refresh = (g) => Alert.alert('Refresh this source?', 'Its saved copy is removed, so the next screen that needs it downloads fresh data. Needs a connection.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Refresh', onPress: async () => { setBusy(true); try { await AsyncStorage.multiRemove(rows[g].keys); } catch {} setBusy(false); load(); } }]);
+  const refresh = (g) => Alert.alert('Refresh this source?', 'Its saved copy is removed, so the next screen that needs it downloads fresh data. Needs a connection.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Refresh', onPress: async () => { setBusy(true); try { dropRam(); await AsyncStorage.multiRemove(rows[g].keys); } catch {} setBusy(false); load(); } }]);
   if (!rows) return <Screen header={false}><Note>Loading…</Note></Screen>;
   return (
     <Screen header={false}>

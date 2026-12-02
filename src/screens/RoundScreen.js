@@ -64,7 +64,8 @@ export default function RoundScreen({ route, navigation }) {
   const labelOf = (n) => ((n === 'Race' && gridRace) || (n === 'Sprint' && gridSprint) ? `${n} · starting grid` : n);
   const sessOf = (n) => sessions.find((x) => x.session_name === n);
   // Penalties from the stewards (race control messages), matched to drivers by car number. Only seasons OpenF1 covers (2023 on) have them.
-  const [pens, setPens] = useState([]);
+  const [pens, setPens] = useState([]); const [retry, setRetry] = useState(0);
+  useEffect(() => { if (!res.pending) return; const h = setInterval(() => setRetry((x) => x + 1), 60000); return () => clearInterval(h); }, [res.pending]);
   useEffect(() => {
     setPens([]); const target = (cur === 'Sprint' || cur === 'Race') ? sessOf(cur) : null; if (!target) return; let dead = false;
     (async () => {
@@ -75,19 +76,20 @@ export default function RoundScreen({ route, navigation }) {
   }, [cur, sessions.length]);
   const numberOf = (driverId) => meta?.drivers?.[driverId]?.number ?? stand.v?.find((x) => x.driverId === driverId)?.permNumber;
   const tagsOf = (driverId, grid) => { const n = Number(numberOf(driverId)); if (!n) return []; return pens.filter((p) => p.number === n && (grid ? ['grid', 'back', 'pit'].includes(p.kind) : true)).map((p) => ({ text: p.text })); };
+  const sessOverNow = (name) => { const x = sessions.find((y) => y.session_name === name); return !!x && Date.parse(x.date_end) < Date.now() && Date.now() - Date.parse(x.date_end) < 72 * 3600e3; };
   useEffect(() => {
-    if (!cur) return; setRes({ loading: true });
+    if (!cur) return; if (!res.pending) setRes({ loading: true });
     // Jolpica publishes qualifying late; OpenF1 has it within minutes, so it is the fallback (and tried at once when Jolpica is slow).
     const viaOpenF1 = (grid) => { const q = sessOf('Qualifying'); if (!q) { setRes({ note: 'Qualifying results are not archived yet.' }); return; } sessionClassification(q.session_key).then((t) => (t && t.length ? setRes({ timing: t, grid, gridQ: grid }) : setRes({ note: 'Qualifying results are not published yet. They appear here as soon as the timing feed has them.' }))).catch((e) => setRes({ error: String(e.message || e) })); };
     if (isGrid && cur === 'Race') { sessionResults(year, meeting.round, 'qualifying').then((v) => (v && v.length ? setRes({ v, grid: true }) : viaOpenF1(true))).catch(() => viaOpenF1(true)); return; }
     if (cur === 'Qualifying' && year >= YEAR) { sessionResults(year, meeting.round, 'qualifying').then((v) => (v && v.length ? setRes({ v }) : viaOpenF1(false))).catch(() => viaOpenF1(false)); return; }
     if (isGrid && cur === 'Sprint') { const sq = sessOf('Sprint Qualifying'); if (!sq) { setRes({ note: 'This session is not in the schedule data.' }); return; } sessionClassification(sq.session_key).then((v) => setRes({ timing: v, grid: true })).catch((e) => setRes({ error: String(e.message || e) })); return; }
     const kind = KIND[cur];
-    if (kind) { sessionResults(year, meeting.round, kind).then((v) => (v ? setRes({ v }) : setRes({ note: 'No results are archived for this session.' }))).catch((e) => setRes({ error: String(e.message || e) })); return; }
+    if (kind) { sessionResults(year, meeting.round, kind).then((v) => (v && v.length ? setRes({ v }) : sessOverNow(cur) ? setRes({ pending: true, note: 'Results pending. The session is over and the result will appear here as soon as a source publishes it. Checking every minute.' }) : setRes({ note: 'No results are archived for this session.' }))).catch((e) => setRes({ error: String(e.message || e) })); return; }
     const sess = sessions.find((x) => x.session_name === cur);
     if (!sess) { setRes({ note: 'This session is not in the schedule data.' }); return; }
     sessionClassification(sess.session_key).then((v) => setRes({ timing: v })).catch((e) => setRes({ error: String(e.message || e) }));
-  }, [cur, sessions.length]);
+  }, [cur, sessions.length, retry]);
   // Race grid = qualifying order, with grid penalties applied in the order they were announced.
   const gridRows = isGrid && cur === 'Race' && res.v ? (() => {
     const list = res.v.map((r) => ({ ...r, quali: r.position })); const out = [...list];

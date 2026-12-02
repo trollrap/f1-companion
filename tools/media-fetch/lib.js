@@ -35,7 +35,7 @@ function scoreDriver(ent, want) {
   if (!nameOk) return 0;
   const human = claimIds(ent.claims, 'P31').includes('Q5');
   if (!human) return 0;
-  const racing = claimIds(ent.claims, 'P106').includes('Q378622') || /racing driver|formula (one|1)|motorsport|grand prix|driver/.test(desc);
+  const racing = want.moto ? /motorcycle|motorbike|motogp|moto2|moto3|superbike|grand prix|speedway/.test(desc) : (claimIds(ent.claims, 'P106').includes('Q378622') || /racing driver|formula (one|1)|motorsport|grand prix|driver/.test(desc));
   const dm = dobMatches(ent.claims, want.dob);
   let sc = 0;
   if (dm === true) sc += 6; else if (dm === false) return 0;
@@ -53,14 +53,14 @@ const SYN = {
 function scoreTeam(ent, want) {
   const label = fold(ent.labels && ent.labels.en && ent.labels.en.value), desc = fold(ent.descriptions && ent.descriptions.en && ent.descriptions.en.value);
   const alias = ((ent.aliases && ent.aliases.en) || []).map((a) => fold(a.value));
-  const clean = (x) => fold(x).replace(/\b(f1|formula (one|1)|team|racing|scuderia|automobiles?)\b/g, '').replace(/\s+/g, ' ').trim();
-  const n = clean(want.name), names = [n, ...(SYN[fold(want.name)] || []).map(clean)].filter(Boolean);
+  const clean = (x) => fold(x).replace(/\b(f1|formula (one|1)|team|racing|scuderia|automobiles?|motogp|moto gp|corse|factory|pro)\b/g, '').replace(/\s+/g, ' ').trim();
+  const n = clean(want.name), names = [n, ...(want.syn || SYN[fold(want.name)] || []).map(clean)].filter(Boolean);
   const lc = clean(label), ac = alias.map(clean);
   if (!names.some((x) => lc.includes(x) || (lc && x.includes(lc)) || ac.some((a) => a === x || a.includes(x)))) return 0;
   if (!pickFile(ent.claims, 'P154')) return 0;
   let sc = 1;
   if (/formula (one|1)/.test(desc)) sc += 6;
-  else if (/racing|motorsport|constructor|grand prix/.test(desc)) sc += 3;
+  else if (/racing|motorsport|constructor|grand prix|motorcycle|motorbike|motogp/.test(desc)) sc += 3;
   if (/driver|footballer|person|album|film|video game|season/.test(desc)) return 0;
   if (label === fold(want.name)) sc += 1;
   return sc;
@@ -128,6 +128,17 @@ function fadeBottom(raw, size) {
   for (let y = top; y <= last; y++) { const t = (last - y) / Math.max(1, last - top), a = t * t * (3 - 2 * t); for (let x = 0; x < size; x++) raw[(y * size + x) * 4 + 3] = Math.round(raw[(y * size + x) * 4 + 3] * a); }
   return true;
 }
+// Small avatar boxes (result rows, chips) show the head only: a square around the head of an already framed 500x500 picture, shown 1:1 by the app (no zoom).
+async function headCrop(raw, size, out = 192) {
+  let t = -1; const need = Math.max(3, Math.round(size * 0.01));
+  for (let y = 0; y < size && t < 0; y++) { let c = 0; for (let x = 0; x < size; x++) if (raw[(y * size + x) * 4 + 3] > 40) c++; if (c >= need) t = y; }
+  if (t < 0) t = 0;
+  let sx = 0, n = 0; for (let y = t; y < Math.min(size, t + Math.round(size * 0.35)); y++) for (let x = 0; x < size; x++) if (raw[(y * size + x) * 4 + 3] > 40) { sx += x; n++; }
+  const cx = n ? sx / n : size / 2, S = Math.round(size * 0.64);
+  const left = clamp(Math.round(cx - S / 2), 0, size - S), top = clamp(t - Math.round(size * 0.05), 0, size - S);
+  return sharp(raw, { raw: { width: size, height: size, channels: 4 } }).extract({ left, top, width: S, height: S }).resize(out, out).png({ compressionLevel: 9 }).toBuffer();
+}
+async function faceFromPng(png, out = 192) { const { data, info } = await sharp(png).ensureAlpha().resize(500, 500, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).raw().toBuffer({ resolveWithObject: true }); return headCrop(data, 500, out); }
 // The same framing for every driver: head about 40 % of the picture width, a little air above it, chest-up, one person only.
 // `face` (optional) is the face box in the cut-out's pixels: { cx, cy, w, h }. Returns { ok, buf, flags[], reasons[], ... }.
 async function frameDriver(cutPng, face, size = 500) {
@@ -170,8 +181,9 @@ async function frameDriver(cutPng, face, size = 500) {
   const { data: sm } = await sharp(big).resize(size, size).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); // sharp resizes before it composites, so resize in a second step
   const faded = fadeBottom(sm, size); if (faded) flags.push('faded below the neck');
   const out = await sharp(sm, { raw: { width: size, height: size, channels: 4 } }).png({ compressionLevel: 9 }).toBuffer();
+  const faceBuf = await headCrop(sm, size);
   let op = 0; for (let i = 3; i < sm.length; i += 4) if (sm[i] > 40) op++;
-  return { ok: true, buf: out, flags, reasons, ratio: op / (size * size), face: !!face, faceW: face ? face.w : 0, side, topCut: a.y0 <= 1 && a.topWidth > w * 0.06 };
+  return { ok: true, buf: out, faceBuf, flags, reasons, ratio: op / (size * size), face: !!face, faceW: face ? face.w : 0, side, topCut: a.y0 <= 1 && a.topWidth > w * 0.06 };
 }
 // Older name, still used by the self test.
 async function squareCrop(png, size = 500) { const r = await frameDriver(png, null, size); return r.ok ? { buf: r.buf, ratio: r.ratio } : null; }
@@ -217,4 +229,4 @@ async function squareLogo(png, size = 512) {
   }
   return { buf: canvas, whitened, cleared: cl.cleared, aspect, ratio: n / (info.width * info.height) };
 }
-module.exports = { fold, dobMatches, claimIds, pickFile, scoreDriver, scoreTeam, SYN, pickLogoFile, frameDriver, squareCrop, squareLogo, clearWhiteBackground };
+module.exports = { fold, dobMatches, claimIds, pickFile, scoreDriver, scoreTeam, SYN, pickLogoFile, frameDriver, faceFromPng, squareCrop, squareLogo, clearWhiteBackground };

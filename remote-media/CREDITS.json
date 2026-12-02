@@ -2848,5 +2848,700 @@
   "source": "https://commons.wikimedia.org/wiki/File:Wolf_Logo.svg",
   "license": "Public domain",
   "author": "Unknown authorUnknown author"
+ },
+ "drivers/crossley": {
+  "source": "https://commons.wikimedia.org/wiki/File:Crossley%2C_Mark.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Jonesy702"
+ },
+ "drivers/de_vries": {
+  "source": "https://commons.wikimedia.org/wiki/File:Nyck_de_Vries_2012.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Henry Mineur"
+ },
+ "drivers/ericsson": {
+  "source": "https://commons.wikimedia.org/wiki/File:Marcus_Ericsson_GP2_2013.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "GlitterEvelina"
+ },
+ "drivers/fry": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fry%2C_L.F.%2C_St._Joe_LCCN2007675807.jpg",
+  "license": "Public domain",
+  "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress"
+ },
+ "drivers/gerard": {
+  "source": "https://commons.wikimedia.org/wiki/File:Tom_Keane%2C_Bob_Shaw%2C_Gerard_Cowhig_and_Jim_Hardy_1950.jpg",
+  "license": "Public domain",
+  "author": "Unknown"
+ },
+ "drivers/kelly": {
+  "source": "https://commons.wikimedia.org/wiki/File:Joe_Kelly_(55412180714).jpg",
+  "license": "CC BY 4.0",
+  "author": "Maryland GovPics"
+ },
+ "drivers/lindblad": {
+  "source": "https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_(028A7832).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Yu Chu Chin"
+ },
+ "drivers/moto-ai-ogura": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ai_Ogura_2024_(1).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "NickeldimeC"
+ },
+ "drivers/moto-alex-marquez": {
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%81lex_M%C3%A1rquez_at_the_grid_before_the_start_of_2025_Dutch_TT_(cropped).jpg",
+  "license": "Public domain",
+  "author": "TeamEG00"
+ },
+ "drivers/moto-alex-rins": {
+  "source": "https://commons.wikimedia.org/wiki/File:Alex_Rins_42.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-augusto-fernandez": {
+  "source": "https://commons.wikimedia.org/wiki/File:Augusto_Fernandez_2018.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-brad-binder": {
+  "source": "https://commons.wikimedia.org/wiki/File:Brad_Binder_2016.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-cal-crutchlow": {
+  "source": "https://commons.wikimedia.org/wiki/File:Cal_Crutchlow_MotoGP-2015.JPG",
+  "license": "CC BY 3.0",
+  "author": "Alberto-g-rovi"
+ },
+ "drivers/moto-diogo-moreira": {
+  "source": "https://commons.wikimedia.org/wiki/File:Diogo_Moreira_at_the_2025_Italian_motorcycle_Grand_Prix_(cropped).jpg",
+  "license": "Public domain",
+  "author": "TeamEG00"
+ },
+ "drivers/moto-enea-bastianini": {
+  "source": "https://commons.wikimedia.org/wiki/File:Bastianini_in_Qatar_2022_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Original:  Box Repsol / Derivative work:  Danyele"
+ },
+ "drivers/moto-fabio-di-giannantonio": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fabio_Di_Giannantonio_2018.jpg",
+  "license": "CC BY 2.0",
+  "author": ""
+ },
+ "drivers/moto-fabio-quartararo": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fabio_Quartararo_2015.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-fermin-aldeguer": {
+  "source": "https://commons.wikimedia.org/wiki/File:Fermin_Aldeguer_Mengual.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Alexabel1296"
+ },
+ "drivers/moto-francesco-bagnaia": {
+  "source": "https://commons.wikimedia.org/wiki/File:Celebration_of_the_2022_MotoGP_World_Championship_victory_at_the_Quirinal_Palace_2_(cropped).jpg",
+  "license": "Attribution",
+  "author": "Quirinale"
+ },
+ "drivers/moto-franco-morbidelli": {
+  "source": "https://commons.wikimedia.org/wiki/File:Franco_morbidelli_2023_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "René Pierotti"
+ },
+ "drivers/moto-iker-lecuona": {
+  "source": "https://commons.wikimedia.org/wiki/File:Iker_Lecuona_2023_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-jack-miller": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jack_Miller_2021.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Simon Patterson"
+ },
+ "drivers/moto-jake-dixon": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jake_Dixon_2017.jpg",
+  "license": "CC0",
+  "author": "Darren Garlick"
+ },
+ "drivers/moto-joan-mir": {
+  "source": "https://commons.wikimedia.org/wiki/File:Joan_Mir_2023_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-johann-zarco": {
+  "source": "https://commons.wikimedia.org/wiki/File:Johann_Zarco_at_the_2022_San_Marino_Grand_Prix_at_Misano.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Simon Patterson"
+ },
+ "drivers/moto-jonas-folger": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jonas_Folger_2017.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Rhysgedwards23"
+ },
+ "drivers/moto-jorge-martin": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jorge_Martin_2017.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-lorenzo-savadori": {
+  "source": "https://commons.wikimedia.org/wiki/File:Lorenzo_Savadori.jpg",
+  "license": "CC BY 2.0",
+  "author": "Daly3d"
+ },
+ "drivers/moto-luca-marini": {
+  "source": "https://commons.wikimedia.org/wiki/File:Luca_Marini_2015.jpg",
+  "license": "CC BY 2.0",
+  "author": "Original:  Box Repsol\nDerivative work:  Engr. Smitty"
+ },
+ "drivers/moto-marc-marquez": {
+  "source": "https://commons.wikimedia.org/wiki/File:Marc_Marquez_at_the_2026_Spanish_Grand_Prix_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Denkmit"
+ },
+ "drivers/moto-marco-bezzecchi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Marco_Bezzecchi_2018.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-maverick-vinales": {
+  "source": "https://commons.wikimedia.org/wiki/File:MotoGP_-_Sachsenring_2018_(29025181077)_-_Maverick_Vi%C3%B1ales_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Original:  Neuwieser from Germany\nDerivative work:  Danyele"
+ },
+ "drivers/moto-miguel-oliveira": {
+  "source": "https://commons.wikimedia.org/wiki/File:Miguel_Oliveira%2C_Entrevista_Lusa_Mar%C3%A7o2021_(cropped).png",
+  "license": "CC BY 3.0",
+  "author": "Agência Lusa"
+ },
+ "drivers/moto-pedro-acosta": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pedro_Acosta.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Deportivo la guaira"
+ },
+ "drivers/moto-pol-espargaro": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pol_Espargar%C3%B3_portrait_2022_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-raul-fernandez": {
+  "source": "https://commons.wikimedia.org/wiki/File:Raul_Fernandez_2021.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Simon Patterson"
+ },
+ "drivers/moto-somkiat-chantra": {
+  "source": "https://commons.wikimedia.org/wiki/File:Somkiat_Chantra.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Makemyday121"
+ },
+ "drivers/moto-takaaki-nakagami": {
+  "source": "https://commons.wikimedia.org/wiki/File:Takaaki_Nakagami_at_the_2023_Japanese_motorcycle_Grand_Prix.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Simon Patterson"
+ },
+ "drivers/moto-toprak-razgatlioglu": {
+  "source": "https://commons.wikimedia.org/wiki/File:Toprak_Razgatlioglu%2C_2022.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/murray": {
+  "source": "https://commons.wikimedia.org/wiki/File:David_Murray_1.jpg",
+  "license": "CC BY 3.0",
+  "author": "Dietmar Liste - http://www.jazzimage.de"
+ },
+ "drivers/peter_walker": {
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Walker_in_Man_with_a_Camera_(Another_Barrier).jpg",
+  "license": "Public domain",
+  "author": "ABC"
+ },
+ "drivers/moto-aleix-espargaro": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aleix_Espargaro_in_2014.JPG",
+  "license": "CC BY-SA 2.0",
+  "author": "Steve from Austin, TX, USA"
+ },
+ "drivers/moto-alex-de-angelis": {
+  "source": "https://commons.wikimedia.org/wiki/File:Alex_De_Angelis_2010_Phillip_Island.jpg",
+  "license": "CC BY 3.0",
+  "author": "motoracereports"
+ },
+ "drivers/moto-alex-lowes": {
+  "source": "https://commons.wikimedia.org/wiki/File:2024_WSBK_Donington_-_Alex_Lowes.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-alvaro-bautista": {
+  "source": "https://commons.wikimedia.org/wiki/File:Alvaro_Bautista%2C_2022.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jared Earle"
+ },
+ "drivers/moto-andrea-dovizioso": {
+  "source": "https://commons.wikimedia.org/wiki/File:Andrea_Dovizioso_talks_to_media.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Simon Patterson"
+ },
+ "drivers/moto-andrea-iannone": {
+  "source": "https://commons.wikimedia.org/wiki/File:Andrea_Iannone%2C_2024.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-ben-spies": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ben_Spies_2010_Qatar.jpg",
+  "license": "CC BY 3.0",
+  "author": "motoracereports"
+ },
+ "drivers/moto-bradley-smith": {
+  "source": "https://commons.wikimedia.org/wiki/File:Bradley_Smith_2009_Donington_1.jpg",
+  "license": "CC BY 2.0",
+  "author": "Mark from Coventry, West Midlands"
+ },
+ "drivers/moto-broc-parkes": {
+  "source": "https://commons.wikimedia.org/wiki/File:Broc_Parkes_2014.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Steve from Austin, Texas, original from Flickr"
+ },
+ "drivers/moto-bryan-staring": {
+  "source": "https://commons.wikimedia.org/wiki/File:2022-ASBK-Rnd1--RbMotoLens-DSC_2331-.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "DAM18T"
+ },
+ "drivers/moto-carlos-checa": {
+  "source": "https://commons.wikimedia.org/wiki/File:Carlos_Checa%2C_2012.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Jared Earle"
+ },
+ "drivers/moto-casey-stoner": {
+  "source": "https://commons.wikimedia.org/wiki/File:Casey_Stoner_photo_2011.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-christophe-ponsson": {
+  "source": "https://commons.wikimedia.org/wiki/File:Bimota_BB3_Christophe_Ponsson.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "https://www.flickr.com/photos/markwalker"
+ },
+ "drivers/moto-claudio-corti": {
+  "source": "https://commons.wikimedia.org/wiki/File:Claudio_Corti_2011_Estoril.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Jorge Meneses"
+ },
+ "drivers/moto-colin-edwards": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pilotos_Austin_2014_-_Colin_Edwards_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Original:  Box Repsol / Derivative work:  Danyele"
+ },
+ "drivers/moto-daniel-pedrosa": {
+  "source": "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_2018.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-danilo-petrucci": {
+  "source": "https://commons.wikimedia.org/wiki/File:Danilo_Petrucci%2C_Donington_SBK_2023.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-darryn-binder": {
+  "source": "https://commons.wikimedia.org/wiki/File:Darryn_Binder_2019.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-david-salom": {
+  "source": "https://commons.wikimedia.org/wiki/File:Salom%C3%A9_avec_la_t%C3%AAte_de_saint_Jean-Baptiste_-_estampe_-_L._da_Vinci_p._%3B_J._Troyen_f._-_btv1b53267498v.jpg",
+  "license": "Public domain",
+  "author": "Troyen, Jan van. Graveur\n\nLéonard de Vinci (1452-1519). Dessinateur du modèle"
+ },
+ "drivers/moto-eugene-laverty": {
+  "source": "https://commons.wikimedia.org/wiki/File:Eugene_Laverty_2016.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-garrett-gerloff": {
+  "source": "https://commons.wikimedia.org/wiki/File:Garrett_Gerloff%2C_2024.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-hafizh-syahrin": {
+  "source": "https://commons.wikimedia.org/wiki/File:Hafizh_Syahrin_CEV_Albacete_2017.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-hector-barbera": {
+  "source": "https://commons.wikimedia.org/wiki/File:Hector_Barbera_Argentina_2015.jpg",
+  "license": "CC BY 2.0",
+  "author": "Original:  Box Repsol\nDerivative work:  Engr. Smitty"
+ },
+ "drivers/moto-hiroshi-aoyama": {
+  "source": "https://commons.wikimedia.org/wiki/File:Hiroshi_Aoyama_2011_Assen_2.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-ivan-silva": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ivan_Scolfaro_da_Silva_at_TNT_-_Fortuna_Meeting_in_Kladno_15June2010_138.jpg",
+  "license": "Public domain",
+  "author": "User:Miaow Miaow"
+ },
+ "drivers/moto-james-ellison": {
+  "source": "https://commons.wikimedia.org/wiki/File:BSB_Assen_%26_James_Ellison_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "4SR - For Street Racing"
+ },
+ "drivers/moto-john-hopkins": {
+  "source": "https://commons.wikimedia.org/wiki/File:2005_0319_John_Hopkins.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": ""
+ },
+ "drivers/moto-jonathan-rea": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Rea%2C_Donington_2016_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-jordi-torres": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jordi_Torres_i_Fern%C3%A1ndez.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "driver Photographer"
+ },
+ "drivers/moto-jorge-lorenzo": {
+  "source": "https://commons.wikimedia.org/wiki/File:Jorge_Lorenzo_2019_(cropped).jpg",
+  "license": "Public domain",
+  "author": "#TeamEG00"
+ },
+ "drivers/moto-josh-hayes": {
+  "source": "https://commons.wikimedia.org/wiki/File:Josh_Hayes_at_Infineon_Raceway_2011.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "John F. Larsen"
+ },
+ "drivers/moto-karel-abraham": {
+  "source": "https://commons.wikimedia.org/wiki/File:Karel_Abraham_Motoracereports.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Jearle at English Wikipedia"
+ },
+ "drivers/moto-katsuyuki-nakasuga": {
+  "source": "https://commons.wikimedia.org/wiki/File:Katsuyuki_Nakasuga_JSB1000_Motegi_2016.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Norio NAKAYAMA from saitama, japan"
+ },
+ "drivers/moto-kazuki-watanabe": {
+  "source": "https://commons.wikimedia.org/wiki/File:%E5%86%99%E7%9C%9F_2017-07-03_13_55_10_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "MOTORism"
+ },
+ "drivers/moto-kousuke-akiyoshi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Kousuke_Akiyoshi_2010_Assen_01.jpg",
+  "license": "CC BY 2.0",
+  "author": "Jerko from Netherlands"
+ },
+ "drivers/moto-leon-camier": {
+  "source": "https://commons.wikimedia.org/wiki/File:Leon_Camier_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Almdudler16"
+ },
+ "drivers/moto-loris-baz": {
+  "source": "https://commons.wikimedia.org/wiki/File:Loris_Baz_at_the_2015_MotoGP_Opening_Ceremony.jpeg",
+  "license": "CC BY 2.0",
+  "author": "JaimeOlivaresGGPP2015"
+ },
+ "drivers/moto-loris-capirossi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Loris_Capirossi_-_2005.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Photo by Aconcagua (with permission from pitwalk.info)\nCropped by Danyele"
+ },
+ "drivers/moto-marco-melandri": {
+  "source": "https://commons.wikimedia.org/wiki/File:Marco_Melandri_2005.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "User:Aconcagua"
+ },
+ "drivers/moto-marco-simoncelli": {
+  "source": "https://commons.wikimedia.org/wiki/File:Marco_Simoncelli_2009_Valencia_(cropped).jpg",
+  "license": "CC BY 3.0",
+  "author": "motoracereports"
+ },
+ "drivers/moto-mattia-pasini": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mattia_Pasini_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "thomasrdotorg"
+ },
+ "drivers/moto-michael-laverty": {
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Laverty.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Craig Morey"
+ },
+ "drivers/moto-michael-van-der-mark": {
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_van_der_Mark_-_Suzuka_8_hours_Yamaha.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "RM-Imagestudio"
+ },
+ "drivers/moto-michele-pirro": {
+  "source": "https://commons.wikimedia.org/wiki/File:Michele_Pirro_at_the_2025_Malaysian_Grand_Prix.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Denkmit"
+ },
+ "drivers/moto-mika-kallio": {
+  "source": "https://commons.wikimedia.org/wiki/File:H%C3%A9ctor_Barber%C3%A1_and_Mika_Kallio_2010_TT_Assen.jpg",
+  "license": "CC BY 2.0",
+  "author": "Jerko Scholten"
+ },
+ "drivers/moto-mike-di-meglio": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mike_Di_Meglio_2013.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "HubertduMaine"
+ },
+ "drivers/moto-mike-jones": {
+  "source": "https://commons.wikimedia.org/wiki/File:Mike_Jones_2009.jpg",
+  "license": "CC BY 2.0",
+  "author": "Australian Superbikes"
+ },
+ "drivers/moto-nicky-hayden": {
+  "source": "https://commons.wikimedia.org/wiki/File:Hayden_2016_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-nicolo-bulega": {
+  "source": "https://commons.wikimedia.org/wiki/File:Nicolo_Bulega_2024.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jearle"
+ },
+ "drivers/moto-randy-de-puniet": {
+  "source": "https://commons.wikimedia.org/wiki/File:2005_0430_Randy_de_Puniet.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": ""
+ },
+ "drivers/moto-remy-gardner": {
+  "source": "https://commons.wikimedia.org/wiki/File:Gardner._FIM_CEV_Repsol_2016._Barcelona_(headshot).jpg",
+  "license": "CC BY 2.0",
+  "author": "Original:  Box Repsol / Derivative work:  Danyele"
+ },
+ "drivers/moto-roger-lee-hayden": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roger_Lee_Hayden_2010_Misano.jpg",
+  "license": "CC BY 3.0",
+  "author": "motoracereports"
+ },
+ "drivers/moto-sam-lowes": {
+  "source": "https://commons.wikimedia.org/wiki/File:Sam_Lowes_(5024363458).jpg",
+  "license": "CC BY 2.0",
+  "author": "Mick Brooks"
+ },
+ "drivers/moto-scott-redding": {
+  "source": "https://commons.wikimedia.org/wiki/File:Scott_Redding_2013_(cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "HubertduMaine"
+ },
+ "drivers/moto-shinichi-ito": {
+  "source": "https://commons.wikimedia.org/wiki/File:2008_Shinichi_Itoh.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Ngchikit"
+ },
+ "drivers/moto-stefan-bradl": {
+  "source": "https://commons.wikimedia.org/wiki/File:Stefan_Bradl_2022_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-sylvain-guintoli": {
+  "source": "https://commons.wikimedia.org/wiki/File:Sylvain_Guintoli.png",
+  "license": "CC BY-SA 4.0",
+  "author": "Syl2023"
+ },
+ "drivers/moto-takuya-tsuda": {
+  "source": "https://commons.wikimedia.org/wiki/File:Motorcycle_racer_Takuya_Tsuda_2017_01_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Rainmaker47"
+ },
+ "drivers/moto-tetsuta-nagashima": {
+  "source": "https://commons.wikimedia.org/wiki/File:Tetsuta_Nagashima_CEV_Valencia_II_2016.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-thomas-luthi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Thomas_Luthi_2018.jpg",
+  "license": "Public domain",
+  "author": "#TeamEG00"
+ },
+ "drivers/moto-tito-rabat": {
+  "source": "https://commons.wikimedia.org/wiki/File:Tito_Rabat%2C_Marc_M%C3%A1rquez_and_%C3%81lex_M%C3%A1rquez_2014_Catalunya_(cropped).jpeg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "drivers/moto-toni-elias": {
+  "source": "https://commons.wikimedia.org/wiki/File:Toni_Elias.jpg",
+  "license": "CC BY 3.0",
+  "author": "Jureff"
+ },
+ "drivers/moto-valentino-rossi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Valentino_Rossi_2016.jpg",
+  "license": "CC0",
+  "author": "Diego Felix"
+ },
+ "drivers/moto-xavier-simeon": {
+  "source": "https://commons.wikimedia.org/wiki/File:Xavier_Simeon_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Hugues Baudouin"
+ },
+ "drivers/moto-yonny-hernandez": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yonny_Hernandez_2015.jpg",
+  "license": "CC BY 2.0",
+  "author": "Box Repsol"
+ },
+ "logos/moto-bike-aprilia": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aprilia-logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/moto-bike-art": {
+  "source": "https://commons.wikimedia.org/wiki/File:Toledo_Museum_of_Art_Logo_2024.svg",
+  "license": "Public domain",
+  "author": "Semi:Formal / Scorpion Rose Studio"
+ },
+ "logos/moto-bike-ducati": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ducati_red_logo.svg",
+  "license": "Public domain",
+  "author": "Original by Ducati Motor HoldingVectorized by ReneeWrites"
+ },
+ "logos/moto-bike-honda": {
+  "source": "https://commons.wikimedia.org/wiki/File:Honda_logo.svg",
+  "license": "Public domain",
+  "author": "TTTNIS"
+ },
+ "logos/moto-bike-ktm": {
+  "source": "https://commons.wikimedia.org/wiki/File:KTM-Logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/moto-bike-pbm": {
+  "source": "https://commons.wikimedia.org/wiki/File:PBM_interim_logo.png",
+  "license": "Public domain",
+  "author": "Parti Bangsa Malaysia"
+ },
+ "logos/moto-bike-suzuki": {
+  "source": "https://commons.wikimedia.org/wiki/File:Suzuki_logo_2025.svg",
+  "license": "Public domain",
+  "author": "Suzuki Motor Corporation"
+ },
+ "logos/moto-bike-yamaha-forward": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Motor_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "Yamaha Motor Racing"
+ },
+ "logos/moto-bike-yamaha": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Motor_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "Yamaha Motor Racing"
+ },
+ "logos/moto-team-aprilia-racing-team-gresini": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aprilia_Racing_Logo.svg",
+  "license": "Public domain",
+  "author": "APRILIA RACING S.R.L. / Piaggio &amp; C. S.p.A.\n\nUpload:  Giov.c"
+ },
+ "logos/moto-team-aprilia-racing": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aprilia_Racing_Logo.svg",
+  "license": "Public domain",
+  "author": "APRILIA RACING S.R.L. / Piaggio &amp; C. S.p.A.\n\nUpload:  Giov.c"
+ },
+ "logos/moto-team-ducati-lenovo-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ducati_red_logo.svg",
+  "license": "Public domain",
+  "author": "Original by Ducati Motor HoldingVectorized by ReneeWrites"
+ },
+ "logos/moto-team-ducati-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ducati_red_logo.svg",
+  "license": "Public domain",
+  "author": "Original by Ducati Motor HoldingVectorized by ReneeWrites"
+ },
+ "logos/moto-team-gresini-racing-motogp": {
+  "source": "https://commons.wikimedia.org/wiki/File:Gresini_Racing_-_blue_wordmark_-_ca._2010s.png",
+  "license": "Public domain",
+  "author": "Gresini Racing S.r.l. – Faenza, Italy"
+ },
+ "logos/moto-team-honda-hrc-castrol": {
+  "source": "https://commons.wikimedia.org/wiki/File:Honda_HRC_Castrol_logo_(4).png",
+  "license": "CC BY-SA 4.0",
+  "author": "Robertay2536"
+ },
+ "logos/moto-team-honda-hrc-test-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Honda_Racing_logo_(2022).svg",
+  "license": "Public domain",
+  "author": "™/®Honda Motor Company"
+ },
+ "logos/moto-team-ktm-factory-racing": {
+  "source": "https://commons.wikimedia.org/wiki/File:KTM-Logo.svg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author"
+ },
+ "logos/moto-team-monster-energy-yamaha-motogp": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Motor_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "Yamaha Motor Racing"
+ },
+ "logos/moto-team-mooney-vr46-racing-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pertamina_Enduro_VR46_Racing_Team_-_logo.jpg",
+  "license": "Public domain",
+  "author": "VR46 RACING APPAREL S.R.L. Soc. Unipersonale / PT Pertamina (Persero)"
+ },
+ "logos/moto-team-movistar-yamaha-motogp": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Motor_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "Yamaha Motor Racing"
+ },
+ "logos/moto-team-octo-pramac-yakhnich": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pramac_Racing-Logo.png",
+  "license": "Public domain",
+  "author": "Pramac Racing Limited"
+ },
+ "logos/moto-team-pertamina-enduro-vr46-racing-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pertamina_Enduro_VR46_Racing_Team_-_logo.jpg",
+  "license": "Public domain",
+  "author": "VR46 RACING APPAREL S.R.L. Soc. Unipersonale / PT Pertamina (Persero)"
+ },
+ "logos/moto-team-pramac-racing": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pramac_Racing-Logo.png",
+  "license": "Public domain",
+  "author": "Pramac Racing Limited"
+ },
+ "logos/moto-team-prima-pramac-racing": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pramac_Racing-Logo.png",
+  "license": "Public domain",
+  "author": "Pramac Racing Limited"
+ },
+ "logos/moto-team-repsol-honda-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Honda_HRC_Castrol_logo_(4).png",
+  "license": "CC BY-SA 4.0",
+  "author": "Robertay2536"
+ },
+ "logos/moto-team-yamaha-factory-racing-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Motor_Racing_logo.svg",
+  "license": "Public domain",
+  "author": "Yamaha Motor Racing"
+ },
+ "drivers/brundle": {
+  "source": "https://commons.wikimedia.org/wiki/File:Alex-Brundle-01.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "United Autosports"
+ },
+ "drivers/fisichella": {
+  "source": "https://commons.wikimedia.org/wiki/File:Giancarlo_Fisichella_2012_WEC_Fuji.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Morio"
+ },
+ "drivers/kiesa": {
+  "source": "https://commons.wikimedia.org/wiki/File:Nicolas_kiesa_lemans2006.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Sh0dan at English Wikipedia"
+ },
+ "drivers/montoya": {
+  "source": "https://commons.wikimedia.org/wiki/File:Juan_pablo_montoya.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Zach Catanzareti Photo"
+ },
+ "drivers/rosset": {
+  "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Rosset_Donington.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "NotNatsC"
+ },
+ "drivers/zanardi": {
+  "source": "https://commons.wikimedia.org/wiki/File:Alex_Zanardi_(cropped).JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Brunhild Media"
+ },
+ "logos/moto-team-aprilia-racing-team": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aprilia_Racing_Logo.svg",
+  "license": "Public domain",
+  "author": "APRILIA RACING S.R.L. / Piaggio &amp; C. S.p.A.\n\nUpload:  Giov.c"
  }
 }

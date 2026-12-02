@@ -37,3 +37,32 @@ The phone can also share a list: Settings > About and data > Missing pictures (o
 
 ## After a tool update
 When the picture rules change (`RULES` in fetch.js) the first run redoes every picture once. Publishing then also takes down pictures that are now rejected or unusable.
+
+## More places to look (1.77.1)
+For every driver the tool tries, in this order, until it has a photo with one clear face: the Wikidata picture, the person's Commons category, the images of their Wikipedia article, a Commons name search, **Openverse** (openly licensed photos from Flickr and others), and optionally **Google**. Everything that is not the Wikidata picture is marked orange ("found by ..., check it is the right person") because it is matched by name only.
+Google: its image search API (Custom Search JSON API) is closed to new users and ends on 1 January 2027, so it cannot be set up on a new account. Scraping Google pages is blocked and against their rules, so the tool does not do that. If you already have an old key the tool still uses it (`GOOGLE_API_KEY` and `GOOGLE_CX`), otherwise ignore it: Wikipedia, Commons and Openverse need nothing from you.
+
+## Brave image search (optional, for the drivers nothing else finds)
+Brave gives $5 of free search credit every month, about 1000 searches. The tool uses one search per missing driver and stops at 950 a month. A credit card is needed to sign up, but you are only charged if you buy credit yourself.
+1. Go to https://api-dashboard.search.brave.com/register and create an account (email + password, confirm the email).
+2. Add a card when it asks (anti-abuse check). In the dashboard choose the **Search** plan (the $5 free monthly credit is included).
+3. Open "API Keys", create a key and copy it (a long text).
+4. In `tools/media-fetch/` create a plain text file named `brave-key.txt` (not .txt.txt) and paste the key in it, nothing else. This file is ignored by git so the key never goes to GitHub.
+5. Run `npm run media:remote`. Drivers that nothing else found now get a Brave search; the pictures it finds are orange in the review page ("found by Brave image search, check it is the right person").
+Pictures from a web search belong to whoever took them: fine for a private app, check before sharing it publicly.
+
+## Adding a missing picture by hand (easy steps)
+1. Open `tools/media-fetch/out/missing.md`. Each entry shows a name, an id and a file path.
+2. Click the "look on Commons" link, or search the name on Google Images yourself. Pick a photo where the face is clear and nobody else is in it.
+3. Save it (any size, jpg or png) and rename it to the id from the list, for example `farina.png`. Put it in `tools/media-fetch/manual/drivers/`. Team logos go in `manual/logos/`.
+4. Run `npm run media:remote` (it cuts out the background and frames it) and look at `out/review.html`.
+5. Run `npm run media:publish`, then `git add -A`, `git commit -m "media"`, `git push`.
+
+## Head crops
+Next to each `out/drivers/<id>.png` the tool makes `out/faces/<id>.png` (192x192, head only). `npm run media:publish` uploads both. Small boxes in the app show the head crop as it is; big places show the full picture as it is.
+
+## Speed
+The tool now looks up 4 drivers at once and does the newest drivers first, so you can stop it (Ctrl+C) whenever the ones you care about are done and run it again later to continue. `npm run media:quick` only does drivers who raced since 2010 (a few dozen minutes at most). Options: `--jobs 6` (more at once, default 4), `--workers 2` (cut-out engines, default depends on your CPU).
+
+## MotoGP riders
+The tool now also looks up every MotoGP/500cc rider since 1949 (list read from the MotoGP timing service, saved under id `moto-<name>`). `--f1-only` skips them, `--moto-only` does only them. Missing riders appear in out/missing.md as `(MotoGP)`; put your own photo at `manual/drivers/moto-<name>.png` (name without accents, lower case, words joined with -, e.g. moto-marc-marquez.png).

@@ -31,6 +31,7 @@ export async function ensurePermission() {
   const n = mod(); if (!n) return false;
   try {
     if (Platform.OS === 'android') await n.setNotificationChannelAsync('sessions', { name: tr('Session alerts'), importance: n.AndroidImportance.HIGH }).catch(() => {});
+    if (Platform.OS === 'android') await n.setNotificationChannelAsync('push', { name: tr('Live alerts from the server'), importance: n.AndroidImportance.HIGH }).catch(() => {});
     const cur = await n.getPermissionsAsync();
     if (cur.granted) return true;
     return (await n.requestPermissionsAsync()).granted;

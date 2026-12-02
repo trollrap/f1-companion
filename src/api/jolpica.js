@@ -6,6 +6,7 @@ import { cachedJSON, memo, MIN, HOUR, DAY } from '../lib/cache';
 import { YEAR } from './openf1';
 import { driverChampionYears, constructorChampionYears } from '../data/champions';
 import * as LH from './history';
+import { fallbackRows, newerRace } from './resultsFallback';
 const BASE = 'https://api.jolpi.ca/ergast/f1';
 // Finished seasons never change, so they are kept (almost) for good: the second visit is instant.
 const PAST = 58 * DAY, ttlFor = (year, ttl) => (Number(year) < YEAR ? PAST : ttl);
@@ -28,13 +29,30 @@ const mapRow = (r) => (LH.learn(r.Driver.driverId, r.Driver.givenName, r.Driver.
   driverId: r.Driver.driverId, team: r.Constructor?.name, teamId: r.Constructor?.constructorId, grid: N(r.grid, -1),
   time: r.Time?.time ?? r.status, points: N(r.points, 0), fastest: r.FastestLap?.rank === '1', status: r.status,
 });
-export async function lastRace(year) {
-  const d = await get(`/${year}/last/results.json`, ttlFor(year, 3 * MIN));
+async function jolpicaLast(year) {
+  const d = await get(`/${year}/last/results.json`, ttlFor(year, 90e3));
   const race = d.RaceTable.Races[0];
   return race && { round: Number(race.round), date: race.date, name: race.raceName, rows: race.Results.map(mapRow) };
 }
+// Jolpica can be hours late. When the next race has finished but Jolpica still names the one before, the newer race is built from OpenF1 / ESPN.
+export async function lastRace(year) {
+  let base = null, err = null;
+  try { base = await jolpicaLast(year); } catch (e) { err = e; }
+  if (Number(year) === YEAR) {
+    try { const ids = await driverStandings(YEAR).catch(() => []); const n = await newerRace(base ? base.round : 0, ids); if (n) return n; } catch {}
+  }
+  if (err && !base) throw err;
+  return base;
+}
 export async function sessionResults(year, round, kind /* results | qualifying | sprint */) {
-  const d = await get(`/${year}/${round}/${kind}.json`, ttlFor(year, 5 * MIN));
+  let rows = null, err = null;
+  try { rows = await jolpicaSession(year, round, kind); } catch (e) { err = e; }
+  if (rows && rows.length) return rows;
+  if (Number(year) === YEAR) { const ids = await driverStandings(YEAR).catch(() => []); const fb = await fallbackRows(year, round, kind, ids).catch(() => null); if (fb && fb.length) return fb; }
+  if (err) throw err; return rows;
+}
+async function jolpicaSession(year, round, kind) {
+  const d = await get(`/${year}/${round}/${kind}.json`, ttlFor(year, 90e3));
   const race = d.RaceTable.Races[0];
   if (!race) return null;
   if (kind === 'qualifying') return race.QualifyingResults.map((r) => (LH.learn(r.Driver.driverId, r.Driver.givenName, r.Driver.familyName), {
@@ -339,6 +357,22 @@ export async function raceLaps(year, round) {
   const idx = Object.fromEntries(cars.map((c, i) => [c.id, i]));
   Object.keys(by).forEach((k) => by[k].forEach((t) => { const i = idx[t.driverId]; if (i !== undefined) cars[i].pos[Number(k) - 1] = Number(t.position); }));
   return { laps: n, cars };
+}
+
+// Race timing for the track replay: every car's running time at the end of each lap (seconds since lights out), plus the laps it pitted on.
+// Built from the same lap timing request as raceLaps (shared cache), so it costs nothing extra when the lap chart was opened.
+const lapSecs = (t) => { const m = /^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(String(t || '').trim()); return m ? (m[1] ? Number(m[1]) * 60 : 0) + Number(m[2]) : null; };
+export async function raceTiming(year, round) {
+  const base = await raceLaps(year, round); if (!base) return null;
+  const rows = await pageAll(`/${year}/${round}/laps.json`, (d) => (d.RaceTable.Races[0] ? d.RaceTable.Races[0].Laps : []), ttlFor(year, HOUR), 20);
+  const tm = {}; rows.forEach((l) => l.Timings.forEach((t) => { (tm[t.driverId] = tm[t.driverId] || {})[Number(l.number)] = lapSecs(t.time); }));
+  let pits = []; try { pits = await pageAll(`/${year}/${round}/pitstops.json`, (d) => (d.RaceTable.Races[0] ? d.RaceTable.Races[0].PitStops : []), ttlFor(year, HOUR), 4); } catch {}
+  const cars = base.cars.map((c) => {
+    const by = tm[c.id] || {}; const cum = []; let t = 0;
+    for (let k = 1; k <= base.laps; k++) { const v = by[k]; if (v == null) break; t += v; cum.push(t); }
+    return { id: c.id, code: c.code, name: c.name, teamId: c.teamId, grid: c.grid, finish: c.finish, status: c.status, cum, pit: pits.filter((x) => x.driverId === c.id).map((x) => Number(x.lap)) };
+  }).filter((c) => c.cum.length);
+  return cars.length ? { laps: base.laps, cars } : null;
 }
 
 // Team-mate battles for a season: for every team, the two drivers who raced most for it, and who was ahead in qualifying and in the race at each round.

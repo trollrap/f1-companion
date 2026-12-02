@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Switch, Pressable, StyleSheet, Linking, TextInput, LayoutAnimation, Animated, Easing, Share } from 'react-native';
+import { View, Switch, Pressable, StyleSheet, Linking, TextInput, LayoutAnimation, Animated, Easing, Share, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text } from '../components/Text';
@@ -31,6 +31,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { colors, alpha, teamColors } from '../theme';
 import { CHANGELOG, LATEST } from '../data/changelog';
 import { kvGet, kvSet } from '../lib/kv';
+import { pinWidget, refreshWidgets } from '../widgets/handler';
+import { pushToken } from '../lib/push';
 import { useFavs } from '../hooks/useFavs';
 import { localDriverInfo } from '../api/history';
 
@@ -100,6 +102,7 @@ const HOURS = Array.from({ length: 24 }, (_, h) => { const t = `${String(h).padS
 const TEAM_NAMES = { red_bull: 'Red Bull', rb: 'Racing Bulls', aston_martin: 'Aston Martin', alpine: 'Alpine', haas: 'Haas', mclaren: 'McLaren', mercedes: 'Mercedes', ferrari: 'Ferrari', williams: 'Williams', sauber: 'Sauber', audi: 'Audi', cadillac: 'Cadillac' };
 export default function SettingsScreen() {
   const { prefs, toggle, toggleResults, setOpt, setOpts } = usePrefs(); const o = prefs.opts;
+  const [pushTok, setPushTok] = useState('');
   const [results, setResults] = useState([]); const [running, setRunning] = useState(false); const [msg, setMsg] = useState(''); const [upd, setUpd] = useState('');
   const [find, setFind] = useState(''); FIND = find; const [msgT, setMsgT] = useState(''); const [bk, setBk] = useState('');
   // Secret: five quick taps on About, then the code, open the developer menu.
@@ -229,6 +232,19 @@ export default function SettingsScreen() {
         <Btn onPress={async () => { const r = await sendTestNotification(); setMsg(r === 'ok' ? 'A test alert arrives in 5 seconds.' : r === 'denied' ? 'Notifications are not allowed for this app. Enable them in system settings.' : 'Alerts only work in the installed app.'); }}>Send a test alert</Btn>
         {msg ? <Note>{msg}</Note> : null}
       </Section>
+      {Platform.OS === 'android' ? (
+        <Section icon="cloud-upload-outline" title="Push alerts (app closed)" summary="free server, news and results">
+          <Note>Android often stops background checks to save battery. Push alerts come from a free GitHub job instead, so new stories and finished sessions reach you even when the app is closed. Set it up once with PUSH_SETUP.md (inside the project): it needs this phone's token.</Note>
+          <Btn icon="key-outline" onPress={async () => { setMsg('Getting the token…'); const r = await pushToken(); if (r.token) { setPushTok(r.token); setMsg('Token ready. Share it to yourself and save it as the GitHub secret EXPO_PUSH_TOKENS.'); } else setMsg(r.error); }}>Get this phone's push token</Btn>
+          {pushTok ? (<><Note>{pushTok}</Note><Btn icon="share-outline" onPress={() => Share.share({ message: pushTok }).catch(() => {})}>Share or copy the token</Btn></>) : null}
+        </Section>) : null}
+      {Platform.OS === 'android' ? (
+        <Section icon="apps-outline" title="Home screen widgets" summary="Next race, podium, standings, MotoGP">
+          <Note>Widgets show the next race with a countdown, the last podium, the top five drivers and the next MotoGP weekend. They refresh when you open the app and about every 30 minutes by themselves. You can also add them by holding an empty spot on your home screen and choosing F1 Companion.</Note>
+          {[['NextRace', 'Next race'], ['LastResult', 'Last race podium'], ['Standings', 'Driver standings'], ['MotoNext', 'Next MotoGP']].map(([k, l]) => (
+            <Btn key={k} icon="add-circle-outline" onPress={async () => { const ok = await pinWidget(k); setMsg(ok ? `Confirm "${l}" on your home screen.` : 'Your launcher cannot add widgets from here. Hold an empty spot on the home screen and pick F1 Companion.'); }}>{`Add "${l}"`}</Btn>))}
+          <Btn icon="refresh" onPress={async () => { const ok = await refreshWidgets(); setMsg(ok ? 'Widgets refreshed.' : 'No widget is on the home screen yet, or widgets are not in this build.'); }}>Refresh widgets now</Btn>
+        </Section>) : null}
       <Section icon="newspaper-outline" title="News alerts" summary={`${SOURCES.filter((x) => (o.newsAlerts || {})[x.id]).length} sources on`}>
         <Note>Get a notification when a source you pick publishes a new story. Android decides when the background check runs, so alerts can be late, and some phones only run it when the app is allowed to use the battery freely (button below). Tapping an alert opens the story in the app. Off by default.</Note>
         {SOURCES.map((x) => <Sw key={x.id} label={x.name} value={(o.newsAlerts || {})[x.id]} onChange={async (v) => { if (v) await ensurePermission(); setOpt('newsAlerts', { ...(o.newsAlerts || {}), [x.id]: v }); }} />)}

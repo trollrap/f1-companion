@@ -5,8 +5,8 @@ import { UPDATE_REPO } from '../config';
 // Pictures that are not bundled in the app are listed in remote-media/index.json in the GitHub repo (made by tools/media-fetch) and downloaded the first time they are shown.
 // The list is kept on the phone, so it is there instantly on the next start; the app refreshes it in the background.
 const BASE = `https://raw.githubusercontent.com/${UPDATE_REPO}/main/remote-media`;
-let R = { v: 0, drivers: new Set(), logos: new Set(), override: new Set(), wide: new Set() };
-const take = (j) => { try { R = { v: j.v || 0, drivers: new Set(j.drivers || []), logos: new Set(j.logos || []), override: new Set(j.override || []), wide: new Set(j.wide || []) }; } catch {} };
+let R = { v: 0, drivers: new Set(), logos: new Set(), override: new Set(), wide: new Set(), faces: new Set() };
+const take = (j) => { try { R = { v: j.v || 0, drivers: new Set(j.drivers || []), logos: new Set(j.logos || []), override: new Set(j.override || []), wide: new Set(j.wide || []), faces: new Set(j.faces || []) }; } catch {} };
 const pull = async (ms) => {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = ctl ? setTimeout(() => ctl.abort(), ms) : null;
   try { const r = await fetch(`${BASE}/index.json?t=${Date.now()}`, ctl ? { signal: ctl.signal } : undefined); if (!r.ok) return; const j = await r.json(); take(j); AsyncStorage.setItem('media:idx', JSON.stringify(j)).catch(() => {}); } catch {} finally { if (t) clearTimeout(t); }
@@ -26,14 +26,22 @@ const memo = new Map(); let memoV = -1;
 const MISS = { drivers: new Set(), logos: new Set() };
 const miss = (k, id) => { if (typeof id === 'string' && id && MISS[k].size < 600) MISS[k].add(id); return null; };
 export const missingPictures = () => ({ drivers: [...MISS.drivers].sort(), logos: [...MISS.logos].sort() });
-export const driverPhoto = (driverId) => {
-  const hit = pick(driverId); if (hit || !driverId) return hit;
+// The id a driver's picture is saved under (the app's own id, or one of their other names).
+const photoKey = (driverId) => {
+  if (!driverId) return null;
+  if (pick(driverId)) return driverId;
   if (memoV !== R.v) { memo.clear(); memoV = R.v; }
-  if (memo.has(driverId)) { const k = memo.get(driverId); return k ? pick(k) : miss('drivers', driverId); }
+  if (memo.has(driverId)) return memo.get(driverId);
   let found = null;
   try { const { driverAliases } = require('../api/history'); for (const a of driverAliases(driverId)) { if (a !== driverId && pick(a)) { found = a; break; } } } catch {}
-  memo.set(driverId, found); return found ? pick(found) : miss('drivers', driverId);
+  memo.set(driverId, found); return found;
 };
+export const driverPhoto = (driverId) => { const k = photoKey(driverId); return k ? pick(k) : miss('drivers', driverId); };
+// Downloaded photos are framed the same way for everyone (head about a third of the width), so screens must not zoom into them like they do for your own tight photos.
+const isDownloaded = (k) => !!k && !devPhoto('drivers', k) && !(M.drivers || {})[k] && R.drivers.has(k);
+export const photoIsDownloaded = (driverId) => isDownloaded(photoKey(driverId));
+// Small boxes (result rows, chips): a ready-made head-only picture, shown as it is. Null when there is none.
+export const driverFace = (driverId) => { const k = photoKey(driverId); return isDownloaded(k) && R.faces.has(k) ? remote('faces', k) : null; };
 export const teamCar = (teamId) => devPhoto('cars', teamId) || (M.cars || {})[teamId] || null;
 // Which logo is used: your own file in the app, or the downloaded one (only when it is marked to replace yours, or you have none).
 const logoPick = (teamId) => {

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Skeleton from '../components/Skeleton';
 import { Text } from '../components/Text';
+import { PuTeamCard } from './Licence';
 import Screen, { ErrorNote, Card, Eyebrow, Note } from '../components/Screen';
 import { StatGrid, ExpandStats, StarButton, DriverBox, TeamBadge } from '../components/Shared';
 import Grad, { Scrim } from '../components/Grad';
@@ -103,6 +104,7 @@ export default function TeamScreen({ route, navigation }) {
           <Ionicons name="git-compare" size={18} color={color} /><Text style={{ color: colors.fg, fontWeight: '700', fontSize: 16 }}>Compare with another team</Text>
         </View>
       </Press>
+      {isCur ? <PuTeamCard teamId={teamId} navigation={navigation} /> : null}
       <Card>
         <Eyebrow>{`${year} season`}</Eyebrow>
         {(season.loading || stand.loading) && <Skeleton />}

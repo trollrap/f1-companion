@@ -59,7 +59,7 @@ async function checkMotoResults(prefs, force) {
   let seen = null; try { seen = JSON.parse(await AsyncStorage.getItem('motoResultsSeen')); } catch {}
   const baseline = !Array.isArray(seen); const done = new Set(baseline ? [] : seen); let sent = 0;
   try {
-    const s = await currentSeason(); const r = s ? await lastRace(s.id, s.year) : null; if (!r) return 0;
+    const s = await currentSeason(); const r = s ? await lastRace(s.id, s.year) : null; if (!r || !r.rows.length) return 0;
     const id = `${s.year}-${r.event.id}`;
     if (!done.has(id)) { done.add(id); await AsyncStorage.setItem('motoResultsSeen', JSON.stringify([...done].slice(-60))).catch(() => {}); if ((!baseline || force) && prefs.types?.Race !== false) { const w = r.rows[0]; if (await notifyNow(`${r.event.short || r.event.name} · ${tr('Race result')}`, w ? `${w.name} won. ${tr('Results are available.')}` : tr('Results are available.'))) sent++; } }
   } catch {}

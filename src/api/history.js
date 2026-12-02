@@ -60,6 +60,8 @@ const rowsOf = (i) => {
 };
 const rowCache = {};
 const driverRows = (i) => rowCache[i] || (rowCache[i] = rowsOf(i));
+// The built-in history also holds some rounds of the season that is still running; the live season is added on top by the callers, so career TOTALS must only count finished seasons (otherwise those rounds are counted twice).
+const finishedRows = (i) => driverRows(i).filter((x) => x.year <= H.upTo);
 const seasonRowOf = (rc, row) => ({
   round: rc[0], race: rc[1], country: rc[2], date: rc[3], grid: row[2], position: row[3], positionText: row[4], points: row[5], status: row[6], fastest: row[7] === 1,
   teamId: H.t[row[1]][0], team: H.t[row[1]][1],
@@ -87,17 +89,17 @@ export function localSeasonQuali(year, id) {
   return { poles, q3: q3 || (H.q[y] ? 0 : null) };
 }
 export function localCareer(id) {
-  const i = dIdx(id); if (i < 0) return null; const rows = driverRows(i);
+  const i = dIdx(id); if (i < 0) return null; const rows = finishedRows(i);
   let wins = 0, p = 0, fast = 0, pts = 0;
   rows.forEach(({ row }) => { if (row[4] === '1') wins++; if (['1', '2', '3'].includes(row[4])) p++; if (row[7] === 1) fast++; pts += row[5]; });
-  Object.keys(H.sp).forEach((y) => { pts += H.sp[y][String(i)] || 0; });
-  let poles = 0; Object.keys(H.r).forEach((y) => H.r[y].forEach((rc) => { if (rc[5] && rc[5][0] === i) poles++; }));
+  Object.keys(H.sp).forEach((y) => { if (+y <= H.upTo) pts += H.sp[y][String(i)] || 0; });
+  let poles = 0; Object.keys(H.r).filter((y) => +y <= H.upTo).forEach((y) => H.r[y].forEach((rc) => { if (rc[5] && rc[5][0] === i) poles++; }));
   const years = [...new Set(rows.map((x) => x.year))];
   return { races: rows.length, wins, podiums: p, poles, fastest: fast, points: Math.round(pts * 10) / 10, seasons: years.length, first: years.length ? Math.min(...years) : null, last: years.length ? Math.max(...years) : null };
 }
 export function localTeamsList(id) {
   const i = dIdx(id); if (i < 0) return null; const out = [];
-  [...driverRows(i)].sort((a, b) => a.year - b.year || a.rc[0] - b.rc[0]).forEach(({ year, row }) => {
+  [...finishedRows(i)].sort((a, b) => a.year - b.year || a.rc[0] - b.rc[0]).forEach(({ year, row }) => {
     const tid = H.t[row[1]][0], last = out[out.length - 1];
     if (last && last.teamId === tid) { last.to = year; last.races++; } else out.push({ teamId: tid, name: H.t[row[1]][1], from: year, to: year, races: 1 });
   });
@@ -136,7 +138,7 @@ export function localTeamSeasons(id) {
 }
 export function localTeamCareer(id) {
   const ti = tIdx(id); if (ti < 0) return null; let wins = 0, poles = 0; const ys = new Set();
-  Object.keys(H.r).forEach((y) => H.r[y].forEach((rc) => { if (rc[5] && rc[5][1] === ti) poles++; rc[4].forEach((row) => { if (row[1] === ti) { ys.add(+y); if (row[4] === '1') wins++; } }); }));
+  Object.keys(H.r).filter((y) => +y <= H.upTo).forEach((y) => H.r[y].forEach((rc) => { if (rc[5] && rc[5][1] === ti) poles++; rc[4].forEach((row) => { if (row[1] === ti) { ys.add(+y); if (row[4] === '1') wins++; } }); }));
   return { wins, poles, seasons: ys.size, first: ys.size ? Math.min(...ys) : null };
 }
 export function localTeamSeason(year, id) {

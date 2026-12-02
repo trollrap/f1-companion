@@ -45,6 +45,7 @@ function refresh(url, key, stale, signal, trackIt = true, low = false) {
       netOk(); // the server answered, so the device is online even if the answer is an error
       if (!r.ok) { if (stale) return stale; throw new Error(`HTTP ${r.status}`); } // serve stale data on error
       const v = await r.json();
+      ramPut(key, Date.now(), v);
       AsyncStorage.setItem(key, JSON.stringify({ t: Date.now(), v })).catch(() => {});
       return v;
     } catch (e) { if (stale) return stale; throw e; } finally { if (timer) clearTimeout(timer); }
@@ -55,13 +56,28 @@ function refresh(url, key, stale, signal, trackIt = true, low = false) {
 const MAX_STALE = 60 * DAY;
 // Stale-while-revalidate: old data is shown straight away and refreshed in the background (screens then update quietly).
 // Only a pull-to-refresh makes short-lived data wait for the network.
+// Instant start: answers already read once (or primed at start-up) are kept in memory, so a screen opens without waiting for storage.
+const ram = new Map();
+const ramPut = (key, t, v) => { if (ram.size > 400) ram.delete(ram.keys().next().value); ram.set(key, { t, v }); };
+export const dropRam = () => ram.clear();
+export async function primeCache() {
+  try {
+    const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith('c:http') && /standings|results|last|races|schedule|sessions|meetings|events|drivers|calendar/i.test(k)).slice(0, 120);
+    for (let i = 0; i < keys.length; i += 15) {
+      const rows = await AsyncStorage.multiGet(keys.slice(i, i + 15));
+      rows.forEach(([k, raw]) => { try { if (raw && raw.length < 400000 && !ram.has(k)) { const { t, v } = JSON.parse(raw); ramPut(k, t, v); } } catch {} });
+      await new Promise((r) => setTimeout(r, 30));
+    }
+  } catch {}
+}
 export async function cachedJSON(url, ttlMs, { signal, low } = {}) {
   const key = 'c:' + url;
   let stale = null, staleOk = false;
   try {
-    const raw = await AsyncStorage.getItem(key);
-    if (raw) {
-      const { t, v } = JSON.parse(raw); const busted = ttlMs <= HOUR && t < bustAt(), age = Date.now() - t;
+    let hit = ram.get(key); let raw = null;
+    if (!hit) { raw = await AsyncStorage.getItem(key); if (raw) { hit = JSON.parse(raw); ramPut(key, hit.t, hit.v); } }
+    if (hit) {
+      const { t, v } = hit; const busted = ttlMs <= HOUR && t < bustAt(), age = Date.now() - t;
       if (ui.offline) return v; // offline mode: whatever is saved, however old
       if (age < ttlMs && !busted) return v;
       stale = v; staleOk = !busted && age < MAX_STALE;
@@ -94,6 +110,7 @@ export async function memo(key, ttlMs, fn) {
 }
 export async function clearCache() {
   const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith('c:'));
+  ram.clear();
   if (keys.length) await AsyncStorage.multiRemove(keys);
   return keys.length;
 }

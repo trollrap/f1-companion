@@ -44,7 +44,7 @@ export async function fetchOutline(circuitKey) {
 const lapFmt = (t) => { const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(3).padStart(6, '0')}`; };
 const last = (v) => (Array.isArray(v) ? [...v].reverse().find((x) => x != null) : v);
 export async function sessionClassification(sessionKey) {
-  const [res, drv] = await Promise.all([get(`/session_result?session_key=${sessionKey}`, HOUR), get(`/drivers?session_key=${sessionKey}`, DAY)]);
+  const [res, drv] = await Promise.all([get(`/session_result?session_key=${sessionKey}`, 2 * 60e3), get(`/drivers?session_key=${sessionKey}`, DAY)]);
   return res.sort((a, b) => (a.position ?? 99) - (b.position ?? 99)).map((r) => {
     const d = drv.find((x) => x.driver_number === r.driver_number) || {}, best = last(r.duration), gap = last(r.gap_to_leader);
     const nm = d.last_name ? { first: nicePart(d.first_name), last: nicePart(d.last_name, true) } : splitName(d.full_name || `#${r.driver_number}`);
@@ -85,7 +85,7 @@ export async function racePace(sessionKey) {
 // Qualifying gaps. Each driver's gap is measured inside the last segment they reached (Q1, Q2 or Q3), against the quickest car of that segment,
 // so a Q1 exit is not compared with a Q3 pole lap. Team-mate gaps use the deepest segment both drivers reached.
 export async function qualiGaps(sessionKey) {
-  const [res, drv] = await Promise.all([get(`/session_result?session_key=${sessionKey}`, HOUR), get(`/drivers?session_key=${sessionKey}`, DAY)]);
+  const [res, drv] = await Promise.all([get(`/session_result?session_key=${sessionKey}`, 2 * 60e3), get(`/drivers?session_key=${sessionKey}`, DAY)]);
   if (!Array.isArray(res) || !res.length || !res.some((r) => Array.isArray(r.duration))) return { rows: [], mates: [] };
   const segs = (r) => (Array.isArray(r.duration) ? r.duration : []); const num = (x) => typeof x === 'number' && x > 0;
   const fastest = []; res.forEach((r) => segs(r).forEach((t, i) => { if (num(t) && (fastest[i] == null || t < fastest[i])) fastest[i] = t; }));
@@ -103,6 +103,25 @@ export async function findSessionKey(year, name, dateISO) {
   if (!Array.isArray(l)) return null;
   const t = Date.parse(dateISO), hit = l.map((x) => ({ x, d: Math.abs(Date.parse(x.date_start) - t) })).sort((a, b) => a.d - b.d)[0];
   return hit && hit.d < 4 * 86400e3 ? hit.x.session_key : null;
+}
+// The OpenF1 race of a Grand Prix by its date: gives the circuit key (for the track outline) and the session key. OpenF1 has sessions from 2023 on.
+export async function raceSessionAt(year, dateISO) {
+  if (Number(year) < 2023) return null;
+  const l = await get(`/sessions?year=${year}&session_name=Race`, DAY); if (!Array.isArray(l)) return null;
+  const t = Date.parse(dateISO), hit = l.map((x) => ({ x, d: Math.abs(Date.parse(x.date_start) - t) })).sort((a, b) => a.d - b.d)[0];
+  return hit && hit.d < 4 * 86400e3 ? { sessionKey: hit.x.session_key, circuitKey: hit.x.circuit_key } : null;
+}
+// Safety car and virtual safety car periods of a race as lap ranges: [{ kind: 'SC' | 'VSC', from, to }].
+export async function raceNeutral(sessionKey) {
+  const msgs = (await sessionRaceControl(sessionKey)).filter((m) => m.lap != null); const out = []; let open = null;
+  msgs.forEach((m) => {
+    const t = m.text.toUpperCase();
+    if (/^VIRTUAL SAFETY CAR DEPLOYED/.test(t)) open = { kind: 'VSC', from: m.lap };
+    else if (/^SAFETY CAR DEPLOYED/.test(t)) open = { kind: 'SC', from: m.lap };
+    else if (open && (/VIRTUAL SAFETY CAR ENDING/.test(t) || /SAFETY CAR IN THIS LAP/.test(t) || /^(GREEN|CLEAR)/.test(t) || /^TRACK CLEAR/.test(t))) { out.push({ ...open, to: Math.max(open.from, m.lap) }); open = null; }
+  });
+  if (open) out.push({ ...open, to: open.from });
+  return out;
 }
 // Penalties the stewards announced, read from the race control messages: { number, kind, text, places, secs, date }.
 // kind: grid (places back), back (back of the grid), pit (pit lane start), time (seconds added), stopgo, drive, dsq. Messages saying a penalty was

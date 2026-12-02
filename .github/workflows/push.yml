@@ -1,0 +1,42 @@
+# Sends alerts to your phone even when the app is closed: new F1 / MotoGP stories and finished sessions (qualifying, sprint, race).
+# Free: it uses GitHub Actions and Expo's free push service. Needs the repository secret EXPO_PUSH_TOKENS, see PUSH_SETUP.md.
+# Race weekends (Friday to Sunday) it looks every 15 minutes, the rest of the week every 2 hours. GitHub can delay scheduled runs by a few minutes.
+name: Push alerts
+on:
+  schedule:
+    - cron: '*/15 * * * 5,6,0'
+    - cron: '7 */2 * * 1,2,3,4'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test push to my phone'
+        type: boolean
+        default: false
+concurrency:
+  group: push-alerts
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Restore what was already sent
+        uses: actions/cache/restore@v4
+        with:
+          path: .push-state
+          key: push-state-none
+          restore-keys: push-state-
+      - name: Look for news and results
+        env:
+          EXPO_PUSH_TOKENS: ${{ secrets.EXPO_PUSH_TOKENS }}
+          TEST_PUSH: ${{ inputs.test && '1' || '0' }}
+        run: node scripts/push-check.js
+      - name: Remember what was sent
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .push-state
+          key: push-state-${{ github.run_id }}-${{ github.run_attempt }}

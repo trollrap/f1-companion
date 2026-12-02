@@ -24,6 +24,8 @@ import SpoilerGuard from '../components/SpoilerGuard';
 import { useSpoilerHidden } from '../lib/spoiler';
 import RaceRecap from '../components/RaceRecap';
 import RivalryCard from '../components/RivalryCard';
+import SeasonEnd from '../components/SeasonEnd';
+import { CALENDAR_2027 } from '../data/season2027';
 import ShareCard from '../components/ShareCard';
 import { statOfDay } from '../lib/statOfDay';
 import { today } from '../lib/kv';
@@ -99,7 +101,17 @@ export default function HomeScreen({ navigation }) {
             </View>
           </Grad>
         </Pressable>
-      ) : <Card><Text style={s.big}>Season complete</Text></Card>}
+      ) : (() => {
+        // No race left: a short season summary instead of the countdown.
+        const ch = rows[0], ru = rows[1], tch = (tstand.v || [])[0], n27 = CALENDAR_2027[0], d27 = n27 ? Math.ceil((Date.parse(`${n27.weekendStart}T00:00:00Z`) - now) / 86400000) : 0;
+        const nm = (r) => r && (r.name || `${r.first || ''} ${r.last || ''}`.trim());
+        return (
+          <SeasonEnd year={YEAR} title="WORLD CHAMPION" champion={ch ? { name: nm(ch), sub: [ch.team, `${ch.points} pts`].filter(Boolean).join(' · ') } : null}
+            tiles={ch ? [[Number(season.races?.length || total || 0) || '–', 'RACES'], [ch.wins ?? 0, 'WINS'], [ru ? `+${Math.round((ch.points - ru.points) * 10) / 10}` : '–', 'MARGIN']] : []}
+            second={tch ? { label: 'CONSTRUCTORS', text: `${tch.name} · ${tch.points} pts` } : null}
+            teaser={n27 && d27 > 0 ? `${YEAR + 1} opens in ${d27} ${d27 === 1 ? 'day' : 'days'} · ${n27.raceName}` : null}
+            buttons={[{ label: 'Final standings', primary: true, onPress: () => navigation.navigate('Standings') }, { label: 'Statistics', onPress: () => navigation.navigate('StatsHub') }]} />);
+      })()}
 
       </View>
     ),

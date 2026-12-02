@@ -23,7 +23,7 @@ process.on('message', async (m) => {
   try {
     if (m.type === 'faces') { process.send({ id: m.id, boxes: await faces(m) }); return; }
     if (!removeBackground) ({ removeBackground } = require('@imgly/background-removal-node'));
-    const blob = await removeBackground(new Blob([fs.readFileSync(m.inPath)], { type: m.mime || 'image/png' }), { model: 'medium', output: { format: 'image/png' } });
+    const blob = await removeBackground(new Blob([fs.readFileSync(m.inPath)], { type: m.mime || 'image/png' }), { model: m.model === 'small' ? 'small' : 'medium', output: { format: 'image/png' } });
     fs.writeFileSync(m.outPath, Buffer.from(await blob.arrayBuffer()));
     process.send({ id: m.id, ok: true });
   } catch (e) { process.send({ id: m.id, error: String((e && e.message) || e) }); }

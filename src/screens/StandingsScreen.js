@@ -21,7 +21,7 @@ import Grad from '../components/Grad';
 import CountUp from '../components/CountUp';
 import Reveal from '../components/Reveal';
 import { Image } from 'react-native';
-import { driverPhoto } from '../lib/media';
+import { driverPhoto, photoIsDownloaded } from '../lib/media';
 import { PERM_NUMBERS } from '../api/paddock';
 import { localDriverInfo } from '../api/history';
 import { HeadShot, TeamBadge } from '../components/Shared';
@@ -106,7 +106,7 @@ export default function StandingsScreen({ navigation }) {
                   style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: teams ? 10 : 0, paddingLeft: 12, paddingRight: 14, minHeight: 76, overflow: 'hidden', borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderLeftWidth: 4, borderLeftColor: c }, fav && { borderRightWidth: 4, borderRightColor: colors.gold }, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }]}>
                   <Text style={{ width: 24, color: colors.muted, fontWeight: '800', fontSize: 15 }}>{r.position}</Text>
                   {teams ? <TeamBadge teamId={r.teamId} name={r.name} size={38} /> : <View style={{ width: 74, height: 74, overflow: 'hidden', alignItems: 'center', alignSelf: 'flex-end' }}>
-                    {r.driverId && driverPhoto(r.driverId) ? <Image source={driverPhoto(r.driverId)} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={{ width: 92, height: 92, marginTop: -6 }} /> : <View style={{ flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c, fontFamily: 'display', fontStyle: 'italic', fontWeight: '900', fontSize: numOf(r) ? 34 : 24, includeFontPadding: false }} numberOfLines={1}>{numOf(r) || (r.code || r.last || '').slice(0, 3).toUpperCase()}</Text></View>}
+                    {r.driverId && driverPhoto(r.driverId) ? <Image source={driverPhoto(r.driverId)} resizeMode="cover" resizeMethod="resize" fadeDuration={0} style={photoIsDownloaded(r.driverId) ? { width: 80, height: 80, marginTop: -2 } : { width: 92, height: 92, marginTop: -6 }} /> : <View style={{ flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c, fontFamily: 'display', fontStyle: 'italic', fontWeight: '900', fontSize: numOf(r) ? 34 : 24, includeFontPadding: false }} numberOfLines={1}>{numOf(r) || (r.code || r.last || '').slice(0, 3).toUpperCase()}</Text></View>}
                   </View>}
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: colors.fg, fontWeight: '700', fontSize: 16 }} numberOfLines={1}>{teams ? r.name : `${r.first} ${r.last}`}</Text>

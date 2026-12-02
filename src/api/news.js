@@ -13,6 +13,16 @@ export const SOURCES = [
   { id: 'crash', name: 'Crash.net', url: 'https://www.crash.net/rss/f1' },
   { id: 'mweek', name: 'Motorsport Week', url: 'https://www.motorsportweek.com/feed/' },
 ];
+// MotoGP feeds for the MotoGP News tab.
+export const MOTO_SOURCES = [
+  { id: 'mg-bbc', name: 'BBC Sport', url: 'https://feeds.bbci.co.uk/sport/motorsport/rss.xml' },
+  { id: 'mg-motorsport', name: 'Motorsport.com', url: 'https://www.motorsport.com/rss/motogp/news/' },
+  { id: 'mg-autosport', name: 'Autosport', url: 'https://www.autosport.com/rss/feed/motogp' },
+  { id: 'mg-crash', name: 'Crash.net', url: 'https://www.crash.net/rss/motogp' },
+  { id: 'mg-gp', name: 'GPone', url: 'https://www.gpone.com/en/rss.xml' },
+  { id: 'mg-mweek', name: 'Motorsport Week', url: 'https://www.motorsportweek.com/category/motogp/feed/' },
+  { id: 'mg-speedweek', name: 'Speedweek', url: 'https://www.speedweek.com/rss/motogp.xml' },
+];
 const TTL = 10 * 60e3, UA = { 'User-Agent': 'Mozilla/5.0 (Android) F1Companion/1.8', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' };
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
@@ -56,8 +66,8 @@ export async function fetchFeed(source, { fresh = false } = {}) {
   } catch (e) { if (saved) return saved.items; throw e; }
 }
 // Every chosen source at once, newest first, the same story from two sources only once. `failed` lists the sources that could not be read.
-export async function fetchNews(ids, opts) {
-  const list = SOURCES.filter((s) => !ids || ids.includes(s.id));
+export async function fetchNews(ids, opts, pool = SOURCES) {
+  const list = pool.filter((s) => !ids || ids.includes(s.id));
   const res = await Promise.allSettled(list.map((s) => fetchFeed(s, opts)));
   const failed = list.filter((_, i) => res[i].status === 'rejected').map((s) => s.name);
   const seen = new Set(); const items = [];
