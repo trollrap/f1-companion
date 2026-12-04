@@ -3,7 +3,7 @@
 // so every screen shows them without knowing where they came from. Anything missing is left out, never invented.
 import { cachedJSON, MIN } from '../lib/cache';
 import { OPENF1, openf1Season, fetchSessions, YEAR } from './openf1';
-import { nicePart, splitName } from '../lib/names';
+import { nicePart, splitName, norm } from '../lib/names';
 
 const NAME = { results: 'Race', qualifying: 'Qualifying', sprint: 'Sprint' };
 const PTS = { results: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], sprint: [8, 7, 6, 5, 4, 3, 2, 1] };
@@ -11,6 +11,16 @@ const pad = (n, w = 2) => String(n).padStart(w, '0');
 const lap = (t) => { const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(3).padStart(6, '0')}`; };
 const total = (t) => { const h = Math.floor(t / 3600), m = Math.floor((t - h * 3600) / 60), s = t - h * 3600 - m * 60; return `${h}:${pad(m)}:${s.toFixed(3).padStart(6, '0')}`; };
 const who = (ids, number, last) => ids.find((x) => String(x.permNumber) === String(number)) || ids.find((x) => x.last && last && String(x.last).toLowerCase() === String(last).toLowerCase()) || null;
+
+// A driver who is not in this season's standings yet (a reserve or replacement, a rookie) still needs a profile: his id is his surname the way Jolpica writes it,
+// and his team is matched to a team already known from the standings, then to the usual names, so the badge, colour and team page are the right ones.
+const TEAM_NAMES = [[/racing bulls|visa cash|\brb\b|alphatauri|toro rosso/i, 'rb'], [/red bull/i, 'red_bull'], [/mercedes/i, 'mercedes'], [/ferrari/i, 'ferrari'], [/mclaren/i, 'mclaren'], [/aston/i, 'aston_martin'], [/alpine/i, 'alpine'], [/williams/i, 'williams'], [/haas/i, 'haas'], [/audi/i, 'audi'], [/sauber/i, 'sauber'], [/cadillac/i, 'cadillac']];
+const idOfName = (last) => norm(last).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || undefined;
+function teamIdOfName(ids, name) {
+  const n = norm(name); if (!n) return undefined;
+  const known = ids.find((x) => x.teamId && x.team && (norm(x.team) === n || norm(x.team).includes(n) || n.includes(norm(x.team)))); if (known) return known.teamId;
+  const hit = TEAM_NAMES.find(([re]) => re.test(name)); return hit ? hit[1] : undefined;
+}
 const fresh = (endMs) => (Date.now() - endMs < 12 * 3600e3 ? 45e3 : 10 * MIN); // a session that just ended is looked at again within the minute
 
 async function meetingOf(year, round) {
@@ -32,7 +42,7 @@ async function viaOpenF1(m, kind, ids) {
   return list.map((r, i) => {
     const d = (drv || []).find((x) => x.driver_number === r.driver_number) || {};
     const nm = d.last_name ? { first: nicePart(d.first_name), last: nicePart(d.last_name, true) } : splitName(d.full_name || `#${r.driver_number}`);
-    const k = who(ids, r.driver_number, nm.last); const base = { driver: `${nm.first} ${nm.last}`.trim(), first: k?.first || nm.first, last: k?.last || nm.last, driverId: k?.driverId, team: k?.team || d.team_name, teamId: k?.teamId, code: k?.code || d.name_acronym };
+    const k = who(ids, r.driver_number, nm.last); const base = { driver: `${nm.first} ${nm.last}`.trim(), first: k?.first || nm.first, last: k?.last || nm.last, driverId: k?.driverId || idOfName(nm.last), team: k?.team || d.team_name, teamId: k?.teamId || teamIdOfName(ids, d.team_name), code: k?.code || d.name_acronym };
     const pos = r.position ?? null; const position = pos ?? i + 1;
     if (kind === 'qualifying') { const q = Array.isArray(r.duration) ? r.duration : []; return { position, ...base, q1: typeof q[0] === 'number' ? lap(q[0]) : undefined, q2: typeof q[1] === 'number' ? lap(q[1]) : undefined, q3: typeof q[2] === 'number' ? lap(q[2]) : undefined }; }
     const out = r.dsq || r.dns || r.dnf; const gap = Array.isArray(r.gap_to_leader) ? r.gap_to_leader.at(-1) : r.gap_to_leader; const dur = Array.isArray(r.duration) ? r.duration.at(-1) : r.duration;
