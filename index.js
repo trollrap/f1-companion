@@ -2,6 +2,8 @@ import React from 'react';
 import { registerRootComponent } from 'expo';
 import { Platform } from 'react-native';
 
+// Home screen widgets (Android only). They are registered FIRST: a widget can start the JavaScript without the app screen, and
+// nothing in the app itself may stop the widget code from loading. If the widget code cannot load, the widget shows the reason instead of staying blank.
 if (Platform.OS === 'android') {
   try {
     const W = require('react-native-android-widget');
