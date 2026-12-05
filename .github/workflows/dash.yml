@@ -1,0 +1,33 @@
+name: Dashboard data
+on:
+  schedule:
+    - cron: '41 */6 * * *' # four times a day; each page is read once per run
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Read both pages
+        id: plain
+        continue-on-error: true
+        run: |
+          node scripts/scrape-dash.js destructors
+          node scripts/scrape-dash.js pitstops
+      - name: Read with a browser (only if the plain read failed)
+        if: steps.plain.outcome == 'failure'
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/scrape-dash.js destructors --browser
+          node scripts/scrape-dash.js pitstops --browser
+      - name: Save when something changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add remote-data/destructors.json remote-data/pitstops.json
+          git diff --cached --quiet && echo "nothing to save" || (git commit -m "Dashboard data" && git push)

@@ -341,7 +341,7 @@ export async function gridData(year) {
   const [qr, rr] = await Promise.all([qp, rp]);
   return {
     quali: qr.map(({ race, r }) => ({ round: Number(race.round), driverId: r.Driver.driverId, first: r.Driver.givenName, last: r.Driver.familyName, team: r.Constructor.name, teamId: r.Constructor.constructorId, pos: Number(r.position) })),
-    results: rr.map(({ race, r }) => ({ round: Number(race.round), race: race.raceName, driverId: r.Driver.driverId, grid: Number(r.grid) })),
+    results: rr.map(({ race, r }) => ({ round: Number(race.round), race: race.raceName, driverId: r.Driver.driverId, grid: Number(r.grid), first: r.Driver.givenName, last: r.Driver.familyName, team: r.Constructor.name, teamId: r.Constructor.constructorId, fin: Number(r.position), classified: /^\d+$/.test(String(r.positionText)), status: r.status, points: Number(r.points) || 0 })),
   };
 }
 

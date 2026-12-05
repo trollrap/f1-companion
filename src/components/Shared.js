@@ -94,7 +94,7 @@ function SegmentedBar({ items, value, onChange }) {
     <View style={s.seg} onLayout={(e) => setW(e.nativeEvent.layout.width)} {...pan.panHandlers}>
       {seg > 0 && <Animated.View style={[s.segInd, { width: seg, transform: [{ translateX: x }] }]} />}
       {items.map(([v, l]) => (
-        <Pressable key={v} onPress={() => onChange(v)} style={s.segBtn}><Text style={{ color: value === v ? colors.fg : colors.muted, fontWeight: '600', fontSize: 15 }}>{l}</Text></Pressable>
+        <Pressable key={v} onPress={() => onChange(v)} style={s.segBtn}><Text style={{ color: value === v ? colors.onAccent : colors.muted, fontWeight: '600', fontSize: 15 }}>{l}</Text></Pressable>
       ))}
     </View>
   );

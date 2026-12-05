@@ -134,7 +134,7 @@ export function FootTeam({ route }) {
   const shown = (g) => pl.filter((p) => (known(p) || 'Other') === g);
   const dt = (iso) => { const d = new Date(iso); return `${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`; };
   const line = (g) => (<View key={g.id} style={s.ev}><Text style={[s.sub, { width: 74 }]}>{dt(g.date)}</Text><Crest uri={g.oppLogo} size={22} /><View style={{ flex: 1 }}><Text style={s.td2} numberOfLines={1}>{`${g.home ? 'vs' : '@'} ${g.opp}`}</Text></View>
-    {g.state === 'post' ? <><Text style={s.td2}>{`${g.mine ?? '–'} - ${g.theirs ?? '–'}`}</Text><View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: g.winner === 'W' ? colors.good : g.winner === 'L' ? colors.accent : colors.muted }}><Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{g.winner}</Text></View></> : <Text style={s.when}>{hm(Date.parse(g.date), null)}</Text>}</View>);
+    {g.state === 'post' ? <><Text style={s.td2}>{`${g.mine ?? '–'} - ${g.theirs ?? '–'}`}</Text><View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: g.winner === 'W' ? colors.good : g.winner === 'L' ? colors.accent : colors.muted }}><Text style={{ color: g.winner === 'L' ? colors.onAccent : '#fff', fontWeight: '800', fontSize: 12 }}>{g.winner}</Text></View></> : <Text style={s.when}>{hm(Date.parse(g.date), null)}</Text>}</View>);
   return (
     <Screen header={false}>
       <Grad color={col} from={0.55} to={0.05} border={0.45} style={{ padding: 16 }}>
@@ -150,7 +150,7 @@ export function FootTeam({ route }) {
         <Card>
           <Eyebrow>Season so far</Eyebrow>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>{stat.map(([k, v]) => <View key={k} style={{ width: '31.5%', backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.line, borderRadius: 12, padding: 10 }}><Text style={{ color: colors.muted, fontFamily: 'label', fontSize: 9, letterSpacing: 1.2 }}>{k.toUpperCase()}</Text><Text style={{ color: colors.fg, fontSize: 22, fontWeight: '800', marginTop: 2 }}>{String(v)}</Text></View>)}</View>
-          {form.length > 0 ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 }}><Text style={s.sub}>Form</Text>{form.map((g) => <View key={g.id} style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: g.winner === 'W' ? colors.good : g.winner === 'L' ? colors.accent : colors.muted }}><Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{g.winner}</Text></View>)}</View> : null}
+          {form.length > 0 ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 }}><Text style={s.sub}>Form</Text>{form.map((g) => <View key={g.id} style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: g.winner === 'W' ? colors.good : g.winner === 'L' ? colors.accent : colors.muted }}><Text style={{ color: g.winner === 'L' ? colors.onAccent : '#fff', fontWeight: '800', fontSize: 12 }}>{g.winner}</Text></View>)}</View> : null}
           <Note>Counted from the matches in this competition's schedule.</Note>
         </Card>)}
       {next.length > 0 && Date.parse(next[0].date) > Date.now() ? (() => { const ms = Date.parse(next[0].date) - Date.now(), d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), m = Math.floor((ms % 3600000) / 60000);

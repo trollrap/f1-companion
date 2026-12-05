@@ -1,5 +1,14 @@
 // Newest first. Plain language, one line per change.
 export const CHANGELOG = [
+  { v: '1.79.1', items: [
+    'Fixed: MotoGP standings, teams, constructors and every rider page work again (the MotoGP service moved its standings; rider names and sessions follow its new format).',
+    'Fixed: buttons and tabs with a white or light accent colour now have readable text (Standings tabs, filters, game buttons).',
+    'Fixed: drivers who are not in the standings yet (reserves, replacements) now get their own profile with the right team badge and colour.',
+    'New: the Power unit tracker reads the newest numbers from formula1dashboard.com a few times a day (used / allowed per season). The old snapshot stays as a backup.',
+    'New: your own icon, adaptive icon, splash screen and notification icon (with the COMPANION text). Widgets show the reason if they cannot draw.',
+    'Hidden the wrong Pedro Acosta picture until a better one is added.',
+    'New: Consistency rankings (steadiest finishers, points rate, finish rate for any season), Destructors Championship (crash costs by driver, part and biggest crash) and Fastest pit stops (top 20 and team averages). Find them in Statistics > Records and rankings.',
+  ] },
   { v: '1.79.0', items: [
     'New: home screen widgets: Next race (countdown and next session), Last race podium, Driver standings and Next MotoGP. Add them from Settings > Home screen widgets or by holding an empty spot on your home screen. They refresh when you open the app and about every 30 minutes.',
     'New: Push alerts when the app is closed, from a free GitHub job (new stories, qualifying, sprint and race results). One time setup in PUSH_SETUP.md; the token comes from Settings > Push alerts. The old background check stays as a backup.',

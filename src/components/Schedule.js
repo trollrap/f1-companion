@@ -51,7 +51,7 @@ export default function Schedule({ sessions, now, off, onOpen, selected }) {
 const s = StyleSheet.create({
   day: { color: colors.onSoft, fontSize: 12, letterSpacing: 1.8, fontWeight: '800', marginTop: 14, marginBottom: 4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingLeft: 12, paddingRight: 6, borderRadius: 16, overflow: 'hidden', marginVertical: 4, borderWidth: 1, borderColor: 'transparent' },
-  livePill: { backgroundColor: colors.accent, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 }, liveTxt: { color: colors.fg, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
+  livePill: { backgroundColor: colors.accent, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 }, liveTxt: { color: colors.onAccent, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.line, borderWidth: 2, borderColor: colors.surface }, name: { flexShrink: 1, color: colors.fg, fontSize: 18, fontWeight: '600' },
   time: { color: colors.fg, fontSize: 18, fontVariant: ['tabular-nums'] }, bell: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
 });

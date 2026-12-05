@@ -100,7 +100,7 @@ export default function LiveRace({ visible, race, laps, drivers, sc, wet, shower
   const outs = model ? model.drv.filter((d) => d.out && d.lap <= lap && lap > 0).sort((a, b) => b.lap - a.lap) : [];
   const pitNow = new Set(model ? model.drv.filter((d) => d.stopLaps.includes(lap) && (!d.out || d.lap > lap)).map((d) => d.id) : []);
   const lead = order[0]?.t || 0;
-  const Speed = ({ v }) => (<Pressable onPress={() => setSpeed(v)} style={{ paddingHorizontal: 14, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: speed === v ? colors.accent : 'rgba(255,255,255,0.10)' }}><Text style={{ color: '#fff', fontWeight: '800', fontSize: 14 }}>{`${v}x`}</Text></Pressable>);
+  const Speed = ({ v }) => (<Pressable onPress={() => setSpeed(v)} style={{ paddingHorizontal: 14, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: speed === v ? colors.accent : 'rgba(255,255,255,0.10)' }}><Text style={{ color: speed === v ? colors.onAccent : '#fff', fontWeight: '800', fontSize: 14 }}>{`${v}x`}</Text></Pressable>);
   return (
     <Modal visible={!!visible} animationType="fade" transparent={false} onRequestClose={() => onClose(calls, stew)}>
       <StatusBar barStyle="light-content" backgroundColor={colors.deep} />

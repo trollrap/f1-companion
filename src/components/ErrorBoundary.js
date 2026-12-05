@@ -27,7 +27,7 @@ class Guard extends React.Component {
   render() {
     if (!this.state.error) return this.props.children;
     const nav = this.props.navigation; const msg = String(this.state.error?.message || this.state.error).slice(0, 400);
-    const Btn = ({ label, onPress, solid }) => (<Pressable accessibilityRole="button" onPress={onPress} style={{ paddingVertical: 12, paddingHorizontal: 18, borderRadius: 14, backgroundColor: solid ? colors.accent : colors.card, borderWidth: 1, borderColor: solid ? colors.accent : colors.line }}><Text style={{ color: colors.fg, fontWeight: '800' }}>{label}</Text></Pressable>);
+    const Btn = ({ label, onPress, solid }) => (<Pressable accessibilityRole="button" onPress={onPress} style={{ paddingVertical: 12, paddingHorizontal: 18, borderRadius: 14, backgroundColor: solid ? colors.accent : colors.card, borderWidth: 1, borderColor: solid ? colors.accent : colors.line }}><Text style={{ color: solid ? colors.onAccent : colors.fg, fontWeight: '800' }}>{label}</Text></Pressable>);
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, padding: 20, justifyContent: 'center', gap: 14 }}>
         <Text style={{ color: colors.fg, fontSize: 22, fontWeight: '800' }}>This screen hit a problem</Text>

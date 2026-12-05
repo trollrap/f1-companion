@@ -30,8 +30,8 @@ async function motoChecks(push) {
     if (!season) throw new Error('no season to test with');
     const c = need(await liveJSON(`${MG}/results/categories?seasonUuid=${season.id}`), 'categories').json;
     if (!Array.isArray(c) || !c.length) throw new Error('no categories');
-    const r = need(await liveJSON(`${MG}/results/standings?seasonUuid=${season.id}&categoryUuid=${c[0].id}`), 'standings').json;
-    const l = Array.isArray(r) ? r : r?.classification; if (!Array.isArray(l)) throw new Error('unexpected shape'); return `${l.length} riders in ${c[0].name}`;
+    const r = need(await liveJSON(`${MG.replace('/v1', '/v2')}/results/world-standings?seasonUuid=${season.id}&category=${c[0].id}&type=rider`), 'standings').json;
+    const l = Array.isArray(r) ? r : (r?.classification?.rider || r?.classification); if (!Array.isArray(l)) throw new Error('unexpected shape'); return `${l.length} riders in ${c[0].name}`;
   }));
 }
 async function footChecks(push) {

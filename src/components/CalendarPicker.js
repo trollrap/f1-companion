@@ -29,7 +29,7 @@ export default function CalendarPicker({ visible, onClose, onDone }) {
           </ScrollView>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
             <Pressable onPress={onClose} style={{ flex: 1, minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line }}><Text style={{ color: colors.muted, fontWeight: '700', fontSize: 16 }}>Cancel</Text></Pressable>
-            <Pressable disabled={!types.length} onPress={() => onDone({ types, next })} style={{ flex: 1, minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: types.length ? colors.accent : colors.line }}><Text style={{ color: '#fff', fontWeight: '800', fontSize: 16 }}>Add</Text></Pressable>
+            <Pressable disabled={!types.length} onPress={() => onDone({ types, next })} style={{ flex: 1, minHeight: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: types.length ? colors.accent : colors.line }}><Text style={{ color: types.length ? colors.onAccent : '#fff', fontWeight: '800', fontSize: 16 }}>Add</Text></Pressable>
           </View>
         </View>
       </View>

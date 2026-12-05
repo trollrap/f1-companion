@@ -9,7 +9,8 @@ import Reveal from '../components/Reveal';
 import { Segmented, HeadShot } from '../components/Shared';
 import { StatHeader } from '../components/StatRows';
 import { POINTS, CLEAN, LICENCE_ASOF, LICENCE_SOURCE, LICENCE_LIMIT } from '../data/licence';
-import { PU_ROWS, PU_KEYS, PU_ALLOW, PU_ASOF, PU_SOURCE, PU_LATER, PU_LATER_SRC } from '../data/puUsage';
+import { PU_ROWS, PU_KEYS, PU_ALLOW, PU, PU_LATER, PU_LATER_SRC } from '../data/puUsage';
+import { usePuLive } from '../lib/puLive';
 import { colors, alpha, teamColor } from '../theme';
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -96,12 +97,13 @@ function Cells({ row, allow, compact }) {
         </View>); })}
     </View>);
 }
-const PuNote = () => <Note>{`Snapshot of the FIA list after ${PU_ASOF}, from: ${PU_SOURCE}. Races after that are not counted, so later engine changes and grid drops are not in these numbers. Red = over the allowance, gold = on the limit.`}</Note>;
+const PuNote = () => <Note>{PU.live ? `Numbers from ${PU.source}, ${PU.asOf}, used / allowed per season. Red = over the allowance, gold = on the limit.` : `Snapshot of the FIA list after ${PU.asOf}, from: ${PU.source}. Races after that are not counted, so later engine changes and grid drops are not in these numbers. Red = over the allowance, gold = on the limit.`}</Note>;
 export function PowerUnitScreen({ navigation }) {
+  usePuLive();
   const [yr, setYr] = useState(2026); const [team, setTeam] = useState('all'); const allow = PU_ALLOW[yr];
   const score = (r) => PU_KEYS.reduce((a, [k], i) => a + Math.max(0, r[4 + i] - allow[k]) * 3 + r[4 + i] / allow[k], 0);
-  const list = useMemo(() => PU_ROWS.filter((r) => team === 'all' || r[2] === team).sort((a, b) => score(b) - score(a)), [yr, team]);
-  const teams = [...new Set(PU_ROWS.map((r) => r[2]))];
+  const list = useMemo(() => PU_ROWS.filter((r) => team === 'all' || r[2] === team).sort((a, b) => score(b) - score(a)), [yr, team, PU.asOf, PU.live]);
+  const teams = [...new Set(PU_ROWS.map((r) => r[2]).filter(Boolean))];
   const nOver = PU_ROWS.reduce((n, r) => n + PU_KEYS.filter(([k], i) => r[4 + i] > allow[k]).length, 0);
   return (
     <Screen header={false}>
@@ -139,6 +141,7 @@ export function PowerUnitScreen({ navigation }) {
 }
 // Compact cards for the driver and team profiles.
 export function PuDriverCard({ driverId, navigation }) {
+  usePuLive();
   const r = puOf(driverId); const lic = licenceOf(driverId);
   if (!r && !lic) return null;
   return (
@@ -146,7 +149,7 @@ export function PuDriverCard({ driverId, navigation }) {
       {r ? (<>
         <Eyebrow>Power unit</Eyebrow>
         <View style={{ marginTop: 10 }}><Cells row={r} allow={PU_ALLOW[2026]} compact /></View>
-        <Text style={{ color: colors.muted, fontSize: 12, marginTop: 8 }}>{`2026 allowance · after ${PU_ASOF}`}</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, marginTop: 8 }}>{PU.live ? `2026 allowance · ${PU.asOf}` : `2026 allowance · after ${PU.asOf}`}</Text>
         <Press onPress={() => navigation.navigate('PowerUnits')}><Text style={{ color: colors.accentText, fontWeight: '700', marginTop: 8 }}>All power unit usage</Text></Press>
       </>) : null}
       {lic ? (<View style={{ marginTop: r ? 16 : 0, gap: 8 }}>
@@ -158,6 +161,7 @@ export function PuDriverCard({ driverId, navigation }) {
     </Card>);
 }
 export function PuTeamCard({ teamId, navigation }) {
+  usePuLive();
   const rows = PU_ROWS.filter((r) => r[2] === teamId); if (!rows.length) return null;
   const allow = PU_ALLOW[2026]; const sum = PU_KEYS.map(([k], i) => ({ k, used: rows.reduce((a, r) => a + r[4 + i], 0), cap: allow[k] * rows.length }));
   return (
@@ -172,7 +176,7 @@ export function PuTeamCard({ teamId, navigation }) {
           </View>); })}
       </View>
       {rows.map((r) => (<Press key={r[0]} onPress={() => navigation.navigate('Driver', driverParams(r[0], r[1], r[2]))}><Text style={{ color: colors.fg, fontSize: 14, marginTop: 8 }}>{`${r[1]}: engine ${r[4]}, turbo ${r[5]}, MGU-K ${r[7]}, energy store ${r[8]}, electronics ${r[9]}`}</Text></Press>))}
-      <Text style={{ color: colors.muted, fontSize: 12, marginTop: 8 }}>{`After ${PU_ASOF}`}</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, marginTop: 8 }}>{PU.live ? `Numbers ${PU.asOf}` : `After ${PU.asOf}`}</Text>
       <Press onPress={() => navigation.navigate('PowerUnits')}><Text style={{ color: colors.accentText, fontWeight: '700', marginTop: 8 }}>All power unit usage</Text></Press>
     </Card>);
 }

@@ -2,7 +2,9 @@
 // Flow: seasons -> events -> categories -> sessions -> classification; standings: season + category.
 // Every mapper reads fields defensively: a missing field becomes a dash, never a crash or an invented value.
 import { cachedJSON, MIN, HOUR, DAY } from '../lib/cache';
+import { splitName } from '../lib/names';
 export const MG = 'https://api.motogp.pulselive.com/motogp/v1';
+const MG2 = 'https://api.motogp.pulselive.com/motogp/v2'; // the standings moved here (the old standings address now answers HTTP 410)
 const get = (path, ttl) => cachedJSON(`${MG}${path}`, ttl);
 const arr = (x) => (Array.isArray(x) ? x : Array.isArray(x?.classification) ? x.classification : []);
 const clean = (s) => String(s || '').replace(/[™®]/g, '').trim();
@@ -42,18 +44,23 @@ const TYPE = { RAC: 'Race', SPR: 'Sprint', Q1: 'Qualifying 1', Q2: 'Qualifying 2
 export async function sessions(eventId, categoryId) {
   const l = arr(await get(`/results/sessions?eventUuid=${eventId}&categoryUuid=${categoryId}`, 3 * MIN));
   const order = (t) => ['FP1', 'PR', 'FP2', 'Q1', 'Q2', 'NQ', 'SPR', 'WUP', 'RAC'].indexOf(t);
-  return l.map((s) => ({ id: s.id, type: s.type, name: TYPE[s.type] || s.name || s.type || 'Session', date: s.date, status: s.status || '', number: s.number }))
+  return l.map((s) => ({ ...s, type: (s.type === 'FP' || s.type === 'Q') && s.number ? `${s.type}${s.number}` : s.type })).map((s) => ({ id: s.id, type: s.type, name: TYPE[s.type] || s.name || s.type || 'Session', date: s.date, status: s.status || '', number: s.number }))
     .filter((s) => s.id).sort((a, b) => (order(a.type) - order(b.type)) || (Date.parse(a.date) - Date.parse(b.date)));
 }
 const caseFix = (t) => { const x = String(t || '').trim(); return x && x === x.toUpperCase() && /[A-Z]/.test(x) ? x.toLowerCase().replace(/(^|[\s'’-])(\S)/g, (m, a, c) => a + c.toUpperCase()) : x; };
-const person = (r) => ({ riderId: r.rider?.id || r.rider?.legacy_id, name: r.rider?.full_name || `${r.rider?.name || ''} ${r.rider?.surname || ''}`.trim(), first: caseFix(r.rider?.name), last: caseFix(r.rider?.surname), number: r.rider?.number ?? null, iso: r.rider?.country?.iso || '', team: clean(r.team?.name), bike: clean(r.constructor?.name) });
+const nameOf = (rd) => { // the service now sends one full_name; older answers had name and surname
+  if (rd?.name && rd?.surname) return { first: caseFix(rd.name), last: caseFix(rd.surname) };
+  const sp = splitName(rd?.full_name || ''); return { first: caseFix(sp.first), last: caseFix(sp.last) };
+};
+const person = (r) => { const nm = nameOf(r.rider); return ({ riderId: r.rider?.id || r.rider?.legacy_id, name: `${nm.first} ${nm.last}`.trim() || r.rider?.full_name || '', first: nm.first, last: nm.last, number: r.rider?.number ?? null, iso: r.rider?.country?.iso || '', team: clean(r.team?.name || r.team_name), bike: clean(r.constructor?.name) }); };
 export async function classification(sessionId, year) {
   const d = await get(`/results/session/${sessionId}/classification?seasonYear=${year}&test=false`, Number(year) < new Date().getFullYear() ? 30 * DAY : 2 * MIN);
   return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: r.points ?? null, time: r.time || r.best_lap?.time || '', lap: r.best_lap?.time || '', gap: r.gap?.first ?? '', laps: r.total_laps ?? null, speed: r.top_speed ?? null, status: r.status || '' }));
 }
 export async function standings(seasonId, categoryId, long) {
-  const d = await get(`/results/standings?seasonUuid=${seasonId}&categoryUuid=${categoryId}`, long ? 30 * DAY : 10 * MIN);
-  return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: Number(r.points ?? 0) })).filter((r) => r.name);
+  const d = await cachedJSON(`${MG2}/results/world-standings?seasonUuid=${seasonId}&category=${categoryId}&type=rider`, long ? 30 * DAY : 10 * MIN);
+  const rows = Array.isArray(d?.classification?.rider) ? d.classification.rider : arr(d);
+  return rows.map((r) => ({ ...person(r), position: r.position ?? null, points: Number(r.points ?? 0) })).filter((r) => r.name);
 }
 // Race of the most recent finished event, for the Home card.
 export async function lastRace(seasonId, year) {

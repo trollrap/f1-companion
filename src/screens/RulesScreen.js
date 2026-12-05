@@ -21,7 +21,7 @@ export default function RulesScreen() {
         {RULES.map((r) => { const on = r.key === key; return (
           <Press key={r.key} onPress={() => { hap.tap(); setKey(r.key); }} accessibilityLabel={r.title}>
             <View style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 99, backgroundColor: on ? colors.accent : colors.card, borderWidth: 1, borderColor: on ? colors.accent : colors.line }}>
-              <Text style={{ color: on ? '#fff' : colors.fg, fontWeight: '700', fontSize: 14 }}>{r.title}</Text>
+              <Text style={{ color: on ? colors.onAccent : colors.fg, fontWeight: '700', fontSize: 14 }}>{r.title}</Text>
             </View>
           </Press>); })}
       </ScrollView>

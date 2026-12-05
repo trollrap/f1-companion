@@ -53,7 +53,7 @@ export function Answer({ label, sub, letter, state = '', onPress, disabled }) {
     <Animated.View style={{ transform: [{ translateX: tx }, { scale: sc }] }}>
       <Press onPress={onPress} disabled={disabled} scale={0.98}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, borderWidth: 1.5, borderColor: tone, backgroundColor: right ? alpha(colors.good, 0.16) : wrong ? alpha(colors.accent, 0.16) : colors.card }}>
-          {letter ? <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: right ? colors.good : wrong ? colors.accent : alpha(colors.fg, 0.1) }}><Text style={{ color: right || wrong ? '#fff' : colors.onSoft, fontWeight: '800', fontSize: 13 }}>{letter}</Text></View> : null}
+          {letter ? <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: right ? colors.good : wrong ? colors.accent : alpha(colors.fg, 0.1) }}><Text style={{ color: right ? '#fff' : wrong ? colors.onAccent : colors.onSoft, fontWeight: '800', fontSize: 13 }}>{letter}</Text></View> : null}
           <View style={{ flex: 1 }}><Text style={{ color: colors.fg, fontSize: 16, fontWeight: '700' }}>{label}</Text>{sub ? <Text style={{ color: colors.muted, fontSize: 12, marginTop: 1 }}>{sub}</Text> : null}</View>
           {right ? <Ionicons name="checkmark-circle" size={22} color={colors.good} /> : wrong ? <Ionicons name="close-circle" size={22} color={colors.accentText} /> : null}
         </View>

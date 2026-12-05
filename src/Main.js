@@ -175,6 +175,9 @@ function Shell() {
               <Stack.Screen name="DriverMarket" getComponent={() => guardScreen(require('./screens/DriverMarket').default, 'default')} options={{ title: 'Driver market' }} />
               <Stack.Screen name="CornerGuide" getComponent={() => guardScreen(require('./screens/CornerGuide').default, 'default')} options={{ title: 'Corner guide' }} />
               <Stack.Screen name="CircuitSlide" getComponent={() => guardScreen(require('./screens/CircuitSlide').default, 'default')} options={{ title: 'Circuit slide' }} />
+              <Stack.Screen name="Consistency" getComponent={() => guardScreen(require('./screens/Consistency').default, 'default')} options={{ title: 'Consistency rankings' }} />
+              <Stack.Screen name="Destructors" getComponent={() => guardScreen(require('./screens/Destructors').default, 'default')} options={{ title: 'Destructors Championship' }} />
+              <Stack.Screen name="PitStops" getComponent={() => guardScreen(require('./screens/PitStops').default, 'default')} options={{ title: 'Fastest pit stops' }} />
               <Stack.Screen name="GridDrops" getComponent={() => guardScreen(require('./screens/GridDropsScreen').default, 'default')} options={{ title: 'Grid penalties' }} />
               <Stack.Screen name="RadioGame" getComponent={() => guardScreen(require('./screens/RadioGame').RadioGameScreen, 'RadioGameScreen')} options={{ title: 'Team radio' }} />
               <Stack.Screen name="PitStop" getComponent={() => guardScreen(require('./screens/MoreGames').PitStopScreen, 'PitStopScreen')} options={{ title: 'Pit stop timer' }} />

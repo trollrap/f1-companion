@@ -16,10 +16,12 @@ export async function loadRemoteMedia() {
   if (cached) { take(cached); pull(8000); return; } // known list: use it now, refresh quietly
   await pull(4000); // first start: wait briefly for the list
 }
+// Downloaded pictures known to be wrong (a rider shown with his mechanic, say): they are not used until a better file replaces them. Add an id here to hide a bad one.
+const BAD = new Set(['moto-pedro-acosta']);
 const remote = (kind, id) => ({ uri: `${BASE}/${kind}/${id}.png?v=${R.v}` });
 // Photos are optional: every screen has a designed fallback (team gradient + big number / initials) when a file is missing.
 // Looked up through the whole module so an older generated index (before principals, engineers, numbers) still works until `npm run media` is run again.
-const pick = (id) => devPhoto('drivers', id) || (M.drivers || {})[id] || (R.drivers.has(id) ? remote('drivers', id) : null);
+const pick = (id) => devPhoto('drivers', id) || (M.drivers || {})[id] || (R.drivers.has(id) && !BAD.has(id) ? remote('drivers', id) : null);
 // A photo may be saved under another id than the one a screen has (past seasons use the history file's ids): try the driver's other names too, remembering misses.
 const memo = new Map(); let memoV = -1;
 // Ids that were asked for but have no picture (kept while the app runs, listed in Settings > Missing pictures).
@@ -41,7 +43,7 @@ export const driverPhoto = (driverId) => { const k = photoKey(driverId); return 
 const isDownloaded = (k) => !!k && !devPhoto('drivers', k) && !(M.drivers || {})[k] && R.drivers.has(k);
 export const photoIsDownloaded = (driverId) => isDownloaded(photoKey(driverId));
 // Small boxes (result rows, chips): a ready-made head-only picture, shown as it is. Null when there is none.
-export const driverFace = (driverId) => { const k = photoKey(driverId); return isDownloaded(k) && R.faces.has(k) ? remote('faces', k) : null; };
+export const driverFace = (driverId) => { const k = photoKey(driverId); return isDownloaded(k) && R.faces.has(k) && !BAD.has(k) ? remote('faces', k) : null; };
 export const teamCar = (teamId) => devPhoto('cars', teamId) || (M.cars || {})[teamId] || null;
 // Which logo is used: your own file in the app, or the downloaded one (only when it is marked to replace yours, or you have none).
 const logoPick = (teamId) => {

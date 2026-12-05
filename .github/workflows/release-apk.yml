@@ -1,7 +1,14 @@
+# Push a tag such as v1.16.0 (git tag v1.16.0 && git push --tags): EAS builds the APK and it is attached to a new GitHub release.
+# Needs the repository secret EXPO_TOKEN. Use it only when a new APK is needed (new native package or permission).
 name: Release APK
 on:
   push:
     tags: ['v*']
+  workflow_dispatch: # Actions > Release APK > Run workflow > type a version such as v1.80.0 (works from the phone)
+    inputs:
+      tag:
+        description: 'Version tag, for example v1.80.0'
+        required: true
 permissions:
   contents: write
 jobs:
@@ -9,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,5 +29,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           URL=$(node -e "const b=JSON.parse(require('fs').readFileSync('build.json','utf8'));const x=Array.isArray(b)?b[0]:b;console.log(x.artifacts.buildUrl)")
-          curl -L "$URL" -o "f1-companion-${GITHUB_REF_NAME#v}.apk"
-          gh release create "$GITHUB_REF_NAME" "f1-companion-${GITHUB_REF_NAME#v}.apk" --title "$GITHUB_REF_NAME" --generate-notes
+          curl -L "$URL" -o "f1-companion-${TAG#v}.apk"
+          gh release create "$TAG" "f1-companion-${TAG#v}.apk" --title "$TAG" --generate-notes

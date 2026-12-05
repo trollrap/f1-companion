@@ -675,3 +675,17 @@ media-fetch speed: run() does --jobs N (default 4) drivers at once, worker pool 
 - ABI trim: expo-build-properties buildArchs arm64-v8a + armeabi-v7a. blockedPermissions RECORD_AUDIO, SYSTEM_ALERT_WINDOW.
 - Push: scripts/push-check.js (Node 20, tested with a mock fetch), .github/workflows/push.yml (cron + cache for state), push-config.json, PUSH_SETUP.md, src/lib/push.js, channel 'push' in notifications.js, app.config.js uses ./google-services.json only if it exists. News push data carries data.item so AlertScheduler opens the Article screen on tap.
 - NOT compiled here (no Android SDK in the sandbox): only `expo export` and `expo prebuild` (plugins generate receivers/xml correctly) were run.
+
+## 1.79.1 (NATIVE: icons, notification icon, versionCode 17711)
+- MotoGP: standings moved to /motogp/v2/results/world-standings?seasonUuid&category&type=rider (v1 standings = HTTP 410). Rider names come as full_name only (nameOf/splitName); session types FP/Q now carry a number (sessions() makes FP1/FP2/Q1/Q2 again).
+- Accent contrast: use colors.onAccent for any text/icon on a solid colors.accent surface (fixed ~15 places; scan with the regex in the session if more show up).
+- resultsFallback.js: drivers missing from the standings get driverId = surname slug and teamId from the known teams or TEAM_NAMES.
+- Icons: assets/app/{icon,adaptive-icon,adaptive-bg,splash,notification-icon}.png from the user's own artwork (adaptive logo scaled into the safe zone).
+- Power units: scripts/scrape-pu.js + .github/workflows/pu.yml write remote-data/pu.json (4x/day, plain fetch, Chromium fallback); src/lib/puLive.js applies it over the static snapshot. Parser tested only on fake HTML, NOT on the live site: if the Action fails, read its log (it prints the columns and row count).
+- media.js BAD set hides downloaded pictures that are wrong (moto-pedro-acosta).
+- IMPORTANT for zips: never overwrite src/data/mediaIndex.js (generated from the user's own assets by `npm run media`); the zip leaves it out.
+
+### 1.79.1 additions (JS only)
+- `src/screens/Consistency.js` + `src/lib/consistency.js`: computed from `gridData(year).results` (extended with fin/classified/status/points/team).
+- `scripts/scrape-dash.js destructors|pitstops` -> `remote-data/destructors.json`, `pitstops.json`; workflow `.github/workflows/dash.yml` (cron 4x/day, browser fallback). Screens `Destructors.js`, `PitStops.js` read them via `src/lib/remoteData.js`. Parsers are token-based and were only tested on fake HTML: after the first run, check the Actions log (prints counts, or the first lines of the page on failure) and adjust.
+- WARNING: never include `src/data/mediaIndex.js` in zips (it is generated from the user's own assets).

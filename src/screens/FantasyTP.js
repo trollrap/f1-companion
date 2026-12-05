@@ -93,7 +93,7 @@ export function TeamPrincipal({ f, id, fun, reveal = 0 }) {
               <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: colors.line }}>
                 <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: alpha(team.color, 0.22), alignItems: 'center', justifyContent: 'center' }}><Ionicons name={u.icon} size={19} color={colors.fg} /></View>
                 <View style={{ flex: 1 }}><Text style={{ color: colors.fg, fontSize: 17, fontWeight: '700' }}>{u.label}</Text><Text style={{ color: colors.muted, fontSize: 13 }}>{`${u.blurb} Now ${Math.round(val * 10) / 10}${tp.levels[k] ? ` · ${tp.levels[k]} upgrade${tp.levels[k] > 1 ? 's' : ''}` : ''}`}</Text></View>
-                <Pressable onPress={() => doBuy(k)} style={({ pressed }) => [{ paddingHorizontal: 14, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: can ? colors.accent : 'rgba(255,255,255,0.08)' }, pressed && { opacity: 0.7 }]}><Text style={{ color: can ? '#fff' : colors.muted, fontWeight: '800' }}>{cost}</Text></Pressable>
+                <Pressable onPress={() => doBuy(k)} style={({ pressed }) => [{ paddingHorizontal: 14, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: can ? colors.accent : 'rgba(255,255,255,0.08)' }, pressed && { opacity: 0.7 }]}><Text style={{ color: can ? colors.onAccent : colors.muted, fontWeight: '800' }}>{cost}</Text></Pressable>
               </View>); })}
           <Note>Each upgrade costs more every time you buy it. Pick safe or a bold gamble. Budget comes from prize money after every race.</Note>
         </Card>

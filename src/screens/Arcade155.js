@@ -108,7 +108,7 @@ export function SweeperScreen() {
 function Segmented2({ value, onChange }) {
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
-      {[[false, 'Clear', 'hand-left'], [true, 'Flag', 'flag']].map(([v, l, ic]) => (<Pressable key={l} accessibilityRole="button" onPress={() => onChange(v)} style={{ flex: 1, flexDirection: 'row', gap: 8, padding: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: value === v ? colors.accent : colors.card, borderWidth: 1, borderColor: value === v ? colors.accent : colors.line }}><Ionicons name={ic} size={16} color={value === v ? '#fff' : colors.muted} /><Text style={{ color: value === v ? '#fff' : colors.fg, fontWeight: '800' }}>{l}</Text></Pressable>))}
+      {[[false, 'Clear', 'hand-left'], [true, 'Flag', 'flag']].map(([v, l, ic]) => (<Pressable key={l} accessibilityRole="button" onPress={() => onChange(v)} style={{ flex: 1, flexDirection: 'row', gap: 8, padding: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: value === v ? colors.accent : colors.card, borderWidth: 1, borderColor: value === v ? colors.accent : colors.line }}><Ionicons name={ic} size={16} color={value === v ? colors.onAccent : colors.muted} /><Text style={{ color: value === v ? colors.onAccent : colors.fg, fontWeight: '800' }}>{l}</Text></Pressable>))}
     </View>);
 }
 

@@ -2,20 +2,21 @@
   "expo": {
     "name": "F1 Companion",
     "slug": "f1-companion",
-    "version": "1.79.0",
+    "version": "1.79.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0A0506",
+    "backgroundColor": "#7A0707",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.f1companion.app"
     },
     "android": {
       "package": "com.f1companion.app",
-      "versionCode": 17710,
+      "versionCode": 17711,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app/adaptive-icon.png",
-        "backgroundColor": "#0A0506"
+        "backgroundImage": "./assets/app/adaptive-bg.png",
+        "backgroundColor": "#7A0707"
       },
       "permissions": [
         "SCHEDULE_EXACT_ALARM",
@@ -39,6 +40,7 @@
       [
         "expo-notifications",
         {
+          "icon": "./assets/app/notification-icon.png",
           "color": "#E10600"
         }
       ],
@@ -117,9 +119,9 @@
     ],
     "icon": "./assets/app/icon.png",
     "splash": {
-      "image": "./assets/app/icon.png",
+      "image": "./assets/app/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0A0506"
+      "backgroundColor": "#7A0707"
     },
     "web": {
       "bundler": "metro",

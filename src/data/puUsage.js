@@ -3,6 +3,8 @@
 // Allowed per driver and season: 2026 = ICE 4, TC 4, EXH 4, MGU-K 3, ES 3, CE 3 (each includes one bonus element). 2027 = 3, 3, 3, 2, 2, 2.
 export const PU_ASOF = 'Round 8, Austrian GP (27 Jun 2026)';
 export const PU_SOURCE = 'Formula 1, "How many power unit components has each driver used in 2026 so far?"';
+// What the screens show. puLive.js replaces these with the newest scraped numbers (remote-data/pu.json) when they are available.
+export const PU = { asOf: PU_ASOF, source: PU_SOURCE, live: false };
 export const PU_KEYS = [['ICE', 'Engine'], ['TC', 'Turbo'], ['EXH', 'Exhaust'], ['MGUK', 'MGU-K'], ['ES', 'Energy store'], ['CE', 'Control electronics']];
 export const PU_ALLOW = { 2026: { ICE: 4, TC: 4, EXH: 4, MGUK: 3, ES: 3, CE: 3 }, 2027: { ICE: 3, TC: 3, EXH: 3, MGUK: 2, ES: 2, CE: 2 } };
 // [driverId, name, teamId, power unit maker, ICE, TC, EXH, MGUK, ES, CE, ANC]
