@@ -2,6 +2,7 @@ import * as M from '../data/mediaIndex';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { devPhoto } from './dev';
 import { UPDATE_REPO } from '../config';
+import { colors } from '../theme';
 // Pictures that are not bundled in the app are listed in remote-media/index.json in the GitHub repo (made by tools/media-fetch) and downloaded the first time they are shown.
 // The list is kept on the phone, so it is there instantly on the next start; the app refreshes it in the background.
 const BASE = `https://raw.githubusercontent.com/${UPDATE_REPO}/main/remote-media`;
@@ -62,3 +63,6 @@ export const numberImage = (driverId) => devPhoto('numbers', driverId) || (M.num
 export const appLogo = M.appLogo || null;
 
 export const driverPhotoIds = () => Object.keys((M.drivers || {}));
+
+// Team logos are mostly white artwork, so on the light theme they are drawn black. Ferrari keeps its own colours.
+export const logoTint = (teamId) => (colors.isLight && teamId !== 'ferrari' ? { tintColor: '#000000' } : null);

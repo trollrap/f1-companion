@@ -2,7 +2,7 @@
   "expo": {
     "name": "F1 Companion",
     "slug": "f1-companion",
-    "version": "1.79.1",
+    "version": "1.79.2",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#7A0707",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.f1companion.app",
-      "versionCode": 17711,
+      "versionCode": 17712,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app/adaptive-icon.png",
         "backgroundImage": "./assets/app/adaptive-bg.png",

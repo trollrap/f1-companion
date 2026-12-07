@@ -218,7 +218,7 @@ const MotoBox = React.memo(function MotoBox({ r, fav, onPress, onStar, height = 
             <Text style={{ opacity: 0.65, fontFamily: 'display', fontWeight: '800', fontSize: 26, color: colors.fg }}>{photo ? r.number ?? '' : ''}</Text>
             {onStar ? <StarButton small on={fav} onPress={onStar} label={`Favourite ${r.name}`} /> : null}
           </View>
-          <DriverName first={nm.first} last={nm.last} size={20} />
+          <DriverName first={nm.first} last={nm.last} size={20} dark={!!photo} />
         </View>
       </Grad>
     </Pressable>

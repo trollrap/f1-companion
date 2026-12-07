@@ -689,3 +689,6 @@ media-fetch speed: run() does --jobs N (default 4) drivers at once, worker pool 
 - `src/screens/Consistency.js` + `src/lib/consistency.js`: computed from `gridData(year).results` (extended with fin/classified/status/points/team).
 - `scripts/scrape-dash.js destructors|pitstops` -> `remote-data/destructors.json`, `pitstops.json`; workflow `.github/workflows/dash.yml` (cron 4x/day, browser fallback). Screens `Destructors.js`, `PitStops.js` read them via `src/lib/remoteData.js`. Parsers are token-based and were only tested on fake HTML: after the first run, check the Actions log (prints counts, or the first lines of the page on failure) and adjust.
 - WARNING: never include `src/data/mediaIndex.js` in zips (it is generated from the user's own assets).
+- v2 MotoGP world-standings takes `season=<uuid>` (NOT seasonUuid, which silently returns the current season). OUTSTND = not classified -> shown as DNF.
+- Corner guide: analyseCorners(P, length, turns) now tunes sensitivity and trims weakest bends to equal the official turn count.
+- Screen header is a solid band + 16px fade (was a shadow gradient). `logoTint(teamId)` in lib/media.js blackens logos in light theme except Ferrari.

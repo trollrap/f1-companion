@@ -21,7 +21,6 @@ export const MOTO_SOURCES = [
   { id: 'mg-crash', name: 'Crash.net', url: 'https://www.crash.net/rss/motogp' },
   { id: 'mg-gp', name: 'GPone', url: 'https://www.gpone.com/en/rss.xml' },
   { id: 'mg-mweek', name: 'Motorsport Week', url: 'https://www.motorsportweek.com/category/motogp/feed/' },
-  { id: 'mg-speedweek', name: 'Speedweek', url: 'https://www.speedweek.com/rss/motogp.xml' },
 ];
 const TTL = 10 * 60e3, UA = { 'User-Agent': 'Mozilla/5.0 (Android) F1Companion/1.8', Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' };
 

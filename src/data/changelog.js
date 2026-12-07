@@ -1,12 +1,16 @@
 // Newest first. Plain language, one line per change.
 export const CHANGELOG = [
-  { v: '1.79.1', items: [
+  { v: '1.79.2', items: [
     'Fixed: MotoGP standings, teams, constructors and every rider page work again (the MotoGP service moved its standings; rider names and sessions follow its new format).',
     'Fixed: buttons and tabs with a white or light accent colour now have readable text (Standings tabs, filters, game buttons).',
     'Fixed: drivers who are not in the standings yet (reserves, replacements) now get their own profile with the right team badge and colour.',
     'New: the Power unit tracker reads the newest numbers from formula1dashboard.com a few times a day (used / allowed per season). The old snapshot stays as a backup.',
     'New: your own icon, adaptive icon, splash screen and notification icon (with the COMPANION text). Widgets show the reason if they cannot draw.',
     'Hidden the wrong Pedro Acosta picture until a better one is added.',
+    'Fixed: past MotoGP seasons showed the current riders, so old riders opened empty profiles. Standings now come from the season you pick.',
+    'Fixed: MotoGP results that said OUTSTND now say DNF. Removed Speedweek (German) from MotoGP news.',
+    'Fixed: the Corner guide now always shows the official number of turns for each circuit.',
+    'Light theme: the header stays solid while scrolling (no more text running into the logo), driver card names are readable, team logos are black (Ferrari keeps its colours), countdown tiles are cleaner.',
     'New: Consistency rankings (steadiest finishers, points rate, finish rate for any season), Destructors Championship (crash costs by driver, part and biggest crash) and Fastest pit stops (top 20 and team averages). Find them in Statistics > Records and rankings.',
   ] },
   { v: '1.79.0', items: [

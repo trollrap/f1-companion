@@ -22,7 +22,7 @@ export const circuitFacts = (c) => {
 export function CornerGuide({ pts, circuit }) {
   const { width } = useWindowDimensions(); const W = Math.min(width - 32, 520), H = Math.round(W * 0.72);
   const facts = circuitFacts(circuit);
-  const A = useMemo(() => { try { const f = fitOutline(pts, W, H, 22); const a = analyseCorners(f.P, facts.lengthM); return a ? { ...a, d: f.d, start: f.P[0] } : null; } catch { return null; } }, [pts, W, H, facts.lengthM]);
+  const A = useMemo(() => { try { const f = fitOutline(pts, W, H, 22); const a = analyseCorners(f.P, facts.lengthM, facts.turns); return a ? { ...a, d: f.d, start: f.P[0] } : null; } catch { return null; } }, [pts, W, H, facts.lengthM, facts.turns]);
   const [sel, setSel] = useState(null); useEffect(() => setSel(null), [pts]);
   if (!A) return <Card><Note>The corners could not be worked out from this outline.</Note></Card>;
   const c = A.corners.find((x) => x.n === sel); const match = facts.turns != null && facts.turns === A.corners.length;

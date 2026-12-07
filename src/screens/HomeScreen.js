@@ -89,7 +89,7 @@ export default function HomeScreen({ navigation }) {
             {(() => { let sec = Math.max(0, Math.floor((t.target - now) / 1000)); const dd = Math.floor(sec / 86400); sec %= 86400; const hh = Math.floor(sec / 3600); sec %= 3600; const mm = Math.floor(sec / 60); return (
               <View style={{ flexDirection: 'row', gap: 12, marginTop: 8 }} accessibilityRole="timer">
                 {[[dd, 'DAYS'], [hh, 'HOURS'], [mm, 'MIN']].map(([v, l]) => (
-                  <View key={l} style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.3)' }}>
+                  <View key={l} style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 16, backgroundColor: colors.isLight ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.3)', borderWidth: colors.isLight ? 1 : 0, borderColor: colors.line }}>
                     <Text style={{ color: colors.fg, fontSize: 30, fontWeight: '800', lineHeight: 34 }}>{String(v).padStart(2, '0')}</Text>
                     <Text style={{ color: colors.muted, fontSize: 10, letterSpacing: 1.5 }}>{l}</Text>
                   </View>))}
@@ -156,7 +156,7 @@ export default function HomeScreen({ navigation }) {
                 <Pressable key={r.teamId} onPress={() => navigation.navigate('Team', { teamId: r.teamId, name: r.name })} style={({ pressed }) => pressed && { opacity: 0.85 }}>
                   <Grad color={tc(r.teamId)} from={0.6} to={0.08} radius={16} style={{ width: 176, height: 150, overflow: 'hidden' }}>
                     <View style={{ flex: 1, padding: 12, justifyContent: 'space-between' }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ fontFamily: 'display', fontWeight: '800', fontSize: 30, color: colors.fg }}>P{r.position}</Text><TeamBadge teamId={r.teamId} name={r.name} size={44} /></View>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ fontFamily: 'display', fontWeight: '800', fontSize: 30, color: '#FFFFFF' }}>P{r.position}</Text><TeamBadge teamId={r.teamId} name={r.name} size={44} /></View>
                       <View><Text style={{ color: colors.fg, fontSize: 19, fontWeight: '700' }} numberOfLines={1}>{r.name}</Text><Text style={{ color: colors.onSoft, fontSize: 14 }}>{r.points} pts</Text></View>
                     </View>
                   </Grad>
@@ -173,9 +173,9 @@ export default function HomeScreen({ navigation }) {
                     <View style={{ flex: 1, padding: 12, justifyContent: 'space-between' }}>
                       <Text style={{ fontFamily: 'display', fontWeight: '800', fontSize: 30, color: colors.fg }}>P{r.position}</Text>
                       <View>
-                        <DriverName first={r.first} last={r.last} size={17} />
-                        <Text style={{ color: colors.onSoft, fontSize: 14 }}>{r.points} pts</Text>
-                        {x ? <Text style={{ color: colors.onSoft, fontSize: 11 }} numberOfLines={1}>{`Last: ${x.positionText && /^[A-Z]$/.test(x.positionText) ? (x.status || 'Out') : `P${x.position}`}`}</Text> : null}
+                        <DriverName first={r.first} last={r.last} size={17} dark />
+                        <Text style={{ color: 'rgba(255,255,255,0.82)', fontSize: 14 }}>{r.points} pts</Text>
+                        {x ? <Text style={{ color: 'rgba(255,255,255,0.82)', fontSize: 11 }} numberOfLines={1}>{`Last: ${x.positionText && /^[A-Z]$/.test(x.positionText) ? (x.status || 'Out') : `P${x.position}`}`}</Text> : null}
                       </View>
                     </View>
                   </Grad>

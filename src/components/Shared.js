@@ -13,7 +13,7 @@ import { Card, Eyebrow } from './Screen';
 import Grad, { Scrim } from './Grad';
 import { circuitFor } from '../data/circuits';
 import { flag } from '../lib/time';
-import { driverPhoto, driverFace, photoIsDownloaded, teamLogo, teamLogoWide, numberImage, principalPhoto } from '../lib/media';
+import { driverPhoto, driverFace, photoIsDownloaded, teamLogo, teamLogoWide, logoTint, numberImage, principalPhoto } from '../lib/media';
 import { principalsOf } from '../data/principals';
 import { useNavigation } from '@react-navigation/native';
 import { YEAR } from '../api/openf1';
@@ -100,13 +100,14 @@ function SegmentedBar({ items, value, onChange }) {
   );
 }
 // Two-line driver name: small first name over a bold surname.
-export function DriverName({ first, last, size = 18, align }) {
+export function DriverName({ first, last, size = 18, align, dark }) {
+  const fg = dark ? '#FFFFFF' : colors.fg, mu = dark ? 'rgba(255,255,255,0.78)' : colors.muted; // dark: sits on a photo with a dark fade, so always light text
   const { prefs } = usePrefs(); const mode = prefs.opts.nameStyle || 'full';
-  if (mode !== 'full' && last) return (<Text style={{ color: colors.fg, fontSize: size, fontWeight: '700', lineHeight: size * 1.1 }} numberOfLines={1}>{mode === 'code' ? codeOf(first, last) : last}</Text>);
+  if (mode !== 'full' && last) return (<Text style={{ color: fg, fontSize: size, fontWeight: '700', lineHeight: size * 1.1 }} numberOfLines={1}>{mode === 'code' ? codeOf(first, last) : last}</Text>);
   return (
     <View style={{ alignItems: align === 'right' ? 'flex-end' : 'flex-start' }}>
-      {first ? <Text style={{ color: colors.muted, fontSize: Math.max(11, size * 0.62), lineHeight: Math.max(13, size * 0.72) }} numberOfLines={1}>{first}</Text> : null}
-      <Text style={{ color: colors.fg, fontSize: size, fontWeight: '700', lineHeight: size * 1.1 }} numberOfLines={1}>{last}</Text>
+      {first ? <Text style={{ color: mu, fontSize: Math.max(11, size * 0.62), lineHeight: Math.max(13, size * 0.72) }} numberOfLines={1}>{first}</Text> : null}
+      <Text style={{ color: fg, fontSize: size, fontWeight: '700', lineHeight: size * 1.1 }} numberOfLines={1}>{last}</Text>
     </View>
   );
 }
@@ -137,7 +138,7 @@ export const ResultLine = React.memo(function ResultLine({ pos, first, last, col
   const gold = pos === 1 || champion; const wm = logoSrc || (logoId ? teamLogo(logoId) : null), mid = midLogoId ? teamLogo(midLogoId) : null;
   const body = (
     <View ref={rowRef} collapsable={false}><Grad color={color || colors.muted} from={champion ? 0.42 : 0.26} to={0.03} dir="h" radius={14} border={gold ? 0.7 : 0.22} style={[{ marginTop: 6 }, gold && { borderColor: alpha(colors.gold, champion ? 0.95 : 0.55), borderWidth: champion ? 1.5 : 1 }, style]}>
-      {wm ? <Image source={wm} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={s.wm} /> : null}
+      {wm ? <Image source={wm} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={[s.wm, logoTint(logoId)]} /> : null}
       <View style={s.line}>
         <View style={[s.posBox, { backgroundColor: alpha(gold ? colors.gold : color || colors.muted, gold ? 0.22 : 0.28) }, fav && !(photos && (photoSrc || photoId)) && { borderWidth: 2, borderColor: colors.gold }]}><Text style={[s.pos, gold && { color: colors.gold }]}>{pos ?? '–'}</Text></View>
         <View style={{ flex: 1 }}>
@@ -146,8 +147,8 @@ export const ResultLine = React.memo(function ResultLine({ pos, first, last, col
           {tags && tags.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>{tags.map((g) => <View key={g.text} style={{ borderRadius: 7, paddingHorizontal: 6, paddingVertical: 2, backgroundColor: alpha(g.bad === false ? colors.good : colors.gold, 0.18), borderWidth: 1, borderColor: alpha(g.bad === false ? colors.good : colors.gold, 0.55) }}><Text style={{ color: g.bad === false ? colors.good : colors.gold, fontSize: 11, fontWeight: '700' }}>{g.text}</Text></View>)}</View> : null}
         </View>
         {photoSrc && photos ? <View style={[{ width: 46, height: 46, borderRadius: 13, overflow: 'hidden', backgroundColor: alpha(color || colors.muted, 0.2) }, fav && FAVRING]}><Image source={photoSrc} resizeMode="cover" style={{ width: 46, height: 46 }} /></View> : photoId && photos ? <View style={fav ? [FAVRING, { borderRadius: 15 }] : null}><HeadShot id={photoId} size={46} color={color} /></View> : null}
-        {slot ? <Image source={slot} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={{ width: 44, height: 44, opacity: 0.95 }} /> : null}
-        {mid ? <Image source={mid} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={{ width: 44, height: 44, opacity: 0.4 }} /> : null}
+        {slot ? <Image source={slot} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={[{ width: 44, height: 44, opacity: 0.95 }, logoTint(slotLogoId)]} /> : null}
+        {mid ? <Image source={mid} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={[{ width: 44, height: 44, opacity: 0.4 }, logoTint(midLogoId)]} /> : null}
         <View style={{ alignItems: 'flex-end', minWidth: 64 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>{fastest ? <Ionicons name="flash" size={14} color={colors.purple} /> : null}<Text style={s.time}>{right}</Text></View>
           {sub ? <Text style={[s.sub, { textAlign: 'right' }]}>{sub}</Text> : null}
@@ -252,7 +253,7 @@ export const DriverBox = React.memo(function DriverBox({ d, fav, onPress, onStar
             {numImg ? <Image source={numImg} resizeMode="contain" resizeMethod="resize" fadeDuration={0} style={{ width: 52, height: 28, opacity: 0.65 }} /> : <Text style={{ opacity: 0.65, fontFamily: 'display', fontWeight: '800', fontSize: 26, color: colors.fg }}>{photo ? d.number ?? '' : ''}</Text>}
             {onStar ? <StarButton small on={fav} onPress={onStar} label={`Favourite ${d.first} ${d.last}`} /> : null}
           </View>
-          <DriverName first={d.first} last={d.last} size={20} />
+          <DriverName first={d.first} last={d.last} size={20} dark={!!photo} />
         </View>
       </Grad>
     </Pressable>
@@ -262,8 +263,8 @@ export function TeamBadge({ teamId, name, size = 40 }) {
   const tc = useTeamColor(); const logo = teamLogo(teamId), wide = logo ? teamLogoWide(teamId) : false;
   // wide wordmark logos: a wider slot that spills a little sideways when there is room, a round badge when the badge is tiny
   if (logo && !(wide && size < 30)) return wide
-    ? <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}><Image source={logo} resizeMode="contain" resizeMethod="resize" style={{ width: size * 1.6, height: size }} /></View>
-    : <Image source={logo} resizeMode="contain" resizeMethod="resize" style={{ width: size, height: size }} />;
+    ? <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}><Image source={logo} resizeMode="contain" resizeMethod="resize" style={[{ width: size * 1.6, height: size }, logoTint(teamId)]} /></View>
+    : <Image source={logo} resizeMode="contain" resizeMethod="resize" style={[{ width: size, height: size }, logoTint(teamId)]} />;
   return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: alpha(tc(teamId), 0.3), borderWidth: 1, borderColor: alpha(tc(teamId), 0.7), alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: colors.fg, fontFamily: 'label', fontWeight: '700', fontSize: size * 0.38 }}>{String(name || '?').slice(0, 2).toUpperCase()}</Text></View>;
 }
 // Team card for the Paddock: driver numbers and names on the left, team name and points below, big faded logo on the right.

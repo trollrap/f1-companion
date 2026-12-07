@@ -48,6 +48,8 @@ export async function sessions(eventId, categoryId) {
     .filter((s) => s.id).sort((a, b) => (order(a.type) - order(b.type)) || (Date.parse(a.date) - Date.parse(b.date)));
 }
 const caseFix = (t) => { const x = String(t || '').trim(); return x && x === x.toUpperCase() && /[A-Z]/.test(x) ? x.toLowerCase().replace(/(^|[\s'’-])(\S)/g, (m, a, c) => a + c.toUpperCase()) : x; };
+// Pulselive classification codes: INSTND = classified, OUTSTND = not classified (retired or did not start)
+const niceStatus = (x) => { const t = String(x || '').trim().toUpperCase(); return t === 'OUTSTND' ? 'DNF' : t === 'INSTND' ? '' : (x || ''); };
 const nameOf = (rd) => { // the service now sends one full_name; older answers had name and surname
   if (rd?.name && rd?.surname) return { first: caseFix(rd.name), last: caseFix(rd.surname) };
   const sp = splitName(rd?.full_name || ''); return { first: caseFix(sp.first), last: caseFix(sp.last) };
@@ -55,10 +57,10 @@ const nameOf = (rd) => { // the service now sends one full_name; older answers h
 const person = (r) => { const nm = nameOf(r.rider); return ({ riderId: r.rider?.id || r.rider?.legacy_id, name: `${nm.first} ${nm.last}`.trim() || r.rider?.full_name || '', first: nm.first, last: nm.last, number: r.rider?.number ?? null, iso: r.rider?.country?.iso || '', team: clean(r.team?.name || r.team_name), bike: clean(r.constructor?.name) }); };
 export async function classification(sessionId, year) {
   const d = await get(`/results/session/${sessionId}/classification?seasonYear=${year}&test=false`, Number(year) < new Date().getFullYear() ? 30 * DAY : 2 * MIN);
-  return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: r.points ?? null, time: r.time || r.best_lap?.time || '', lap: r.best_lap?.time || '', gap: r.gap?.first ?? '', laps: r.total_laps ?? null, speed: r.top_speed ?? null, status: r.status || '' }));
+  return arr(d).map((r) => ({ ...person(r), position: r.position ?? null, points: r.points ?? null, time: r.time || r.best_lap?.time || '', lap: r.best_lap?.time || '', gap: r.gap?.first ?? '', laps: r.total_laps ?? null, speed: r.top_speed ?? null, status: niceStatus(r.status) }));
 }
 export async function standings(seasonId, categoryId, long) {
-  const d = await cachedJSON(`${MG2}/results/world-standings?seasonUuid=${seasonId}&category=${categoryId}&type=rider`, long ? 30 * DAY : 10 * MIN);
+  const d = await cachedJSON(`${MG2}/results/world-standings?season=${seasonId}&category=${categoryId}&type=rider`, long ? 30 * DAY : 10 * MIN);
   const rows = Array.isArray(d?.classification?.rider) ? d.classification.rider : arr(d);
   return rows.map((r) => ({ ...person(r), position: r.position ?? null, points: Number(r.points ?? 0) })).filter((r) => r.name);
 }

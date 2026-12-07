@@ -76,7 +76,8 @@ export default function Screen({ children, bleed = false, header = true, refresh
       )}
       </Animated.View>
       {header ? <>
-        <LinearGradient pointerEvents="none" colors={colors.isLight ? ['rgba(0,0,0,0.10)', 'rgba(0,0,0,0.04)', 'rgba(0,0,0,0)'] : ['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.26)', 'rgba(0,0,0,0)']} locations={[0, 0.55, 1]} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: insT + 64, zIndex: 4 }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: insT + 50, zIndex: 4, backgroundColor: colors.bg }} />
+        <LinearGradient pointerEvents="none" colors={[colors.bg, alpha(colors.bg, 0)]} style={{ position: 'absolute', left: 0, right: 0, top: insT + 50, height: 16, zIndex: 4 }} />
         <View style={{ position: 'absolute', left: 0, right: 0, top: insT, zIndex: 5 }}><Header /></View>
       </> : null}
       {ghosts.length ? <View pointerEvents="box-none" style={{ position: 'absolute', left: 16, right: 16, bottom: 92 + tabH }}>{ghosts.map((c, i) => <React.Fragment key={c.k || i}>{c.el}</React.Fragment>)}</View> : null}
