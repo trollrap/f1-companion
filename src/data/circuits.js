@@ -1195,6 +1195,20 @@ export const CIRCUITS = [
  ],
  "about": "Yas Marina Circuit on Yas Island hosted its first Grand Prix in 2009 as the season finale. The current layout, in use since 2021, is 5.281 km with 16 turns."
 },
+{
+ "key": "istanbul_park",
+ "match": new RegExp("istanbul|turkey|t\\u00fcrkiye", "i"),
+ "name": "Istanbul Park",
+ "place": "Istanbul, T\u00fcrkiye",
+ "stats": [["Lap length", "5.338 km"], ["Turns", "14"], ["Race laps", "58"], ["First Grand Prix", "2005"]],
+ "lapRecord": { "time": "1:24.770", "driver": "Juan Pablo Montoya", "team": "McLaren", "year": 2005 },
+ "facts": [
+  ["Turn 8", "The long, fast left-hander at Turn 8 has several apexes and is the best-known corner of the track."],
+  ["Anti-clockwise", "The lap is driven anti-clockwise, one of the few Formula One circuits that is."],
+  ["Designer", "The circuit was designed by Hermann Tilke and opened in 2005."]
+ ],
+ "about": "Istanbul Park lies on the Asian side of Istanbul and hosted the Turkish Grand Prix from 2005 to 2011 and again in 2020 and 2021. The lap is 5.338 km with 14 turns, and it returns to the calendar in 2027."
+},
 ];
 const norm = (s) => String(s || '').toLowerCase();
 // Looks the circuit up by circuit name, city and country, never by Grand Prix name (the 2026 "Bahrain GP" is run at Sepang).

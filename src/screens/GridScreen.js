@@ -9,14 +9,14 @@ import Screen, { ErrorNote, Card, Note } from '../components/Screen';
 import { DriverBox } from '../components/Shared';
 import { useAsync } from '../hooks/useAsync';
 import { entryList, lineups } from '../api/jolpica';
-import { YEAR } from '../api/openf1';
+import { YEAR, NEXT_YEAR } from '../api/openf1';
 import { PERM_NUMBERS } from '../api/paddock';
 import { colors } from '../theme';
 
 const ID_FIX = { lindblad: 'arvid_lindblad' }; // the live data knows him by the long id
 // Next season's grid. It reads the entry list straight from the data server, so it fills in by itself as teams and drivers are confirmed.
 export default function GridScreen() {
-  const navigation = useNavigation(); const favs = useFavs(); const next = YEAR + 1;
+  const navigation = useNavigation(); const favs = useFavs(); const next = NEXT_YEAR;
   const g = useAsync(() => entryList(next), []); const now = useAsync(() => lineups(YEAR), []);
   const numOf = { rafael_camara: 51 }; Object.values(now.v || {}).forEach((l) => l.forEach((d) => { if (d.number) numOf[d.driverId] = d.number; }));
   return (

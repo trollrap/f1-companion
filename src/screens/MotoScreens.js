@@ -104,7 +104,7 @@ export function MotoHome({ navigation }) {
           </Grad>
         </Pressable>)}
       {over && (
-        <SeasonEnd year={m.season.year} title={`${cats.v?.[0]?.name || 'MotoGP'} champion`} champion={champ ? { name: champ.name, sub: [champ.team, `${champ.points} pts`].filter(Boolean).join(' · ') } : null}
+        <SeasonEnd year={m.season.year} headId={champ && champ.name ? riderKey(champ.name) : null} headColor={champ ? bikeColor(champ.bike, champ.team, colors.accent) : null} title={`${cats.v?.[0]?.name || 'MotoGP'} champion`} champion={champ ? { name: champ.name, sub: [champ.team, `${champ.points} pts`].filter(Boolean).join(' · ') } : null}
           tiles={champ ? [[evs.v.length, 'RACES'], [winCount(champ) ?? '–', 'WINS'], [rows[1] ? `+${champ.points - rows[1].points}` : '–', 'MARGIN']] : []}
           second={teamC || bikeC ? { label: bikeC ? 'MANUFACTURER' : 'TEAM', text: `${(bikeC || teamC).name} · ${(bikeC || teamC).points} pts` } : null}
           teaser="See you at the first race of next season" buttons={[{ label: 'Final standings', primary: true, onPress: () => navigation.navigate('Standings') }, { label: 'Statistics', onPress: () => navigation.navigate('MotoStats') }]} />)}

@@ -1,5 +1,14 @@
 // Newest first. Plain language, one line per change.
 export const CHANGELOG = [
+  { v: '1.80.0', items: [
+    'New: a real in-app browser. Every story and link opens in it (any website, address bar, back/forward, reload, share), with a simple ad and tracker blocker. Articles are no longer shown inside the app.',
+    'New: your new logo and splash screen everywhere (app icon, adaptive icon, notifications).',
+    'New: Season complete shows the champion\'s full photo; MotoGP keeps the round rider photo. On 1 January every page switches to 2027 (same lineups and numbers, Norris back to 4, Antonelli 12, standings at zero in last season\'s order).',
+    'New: Istanbul Park (Turkey) has its track map, lap length, turns and facts, and every 2027 round now finds its map.',
+    'New: the bottom bar has the same soft shadow as the menus and can be dragged sideways to slide between tabs.',
+    'New: calendar mini track maps use a colour that stands out against the winner\'s team colour.',
+    'Fixed: favourites are saved right away; corner numbers follow the official turn counts; the keyboard no longer closes in About you; push alerts no longer repeat.',
+  ] },
   { v: '1.79.2', items: [
     'Fixed: MotoGP standings, teams, constructors and every rider page work again (the MotoGP service moved its standings; rider names and sessions follow its new format).',
     'Fixed: buttons and tabs with a white or light accent colour now have readable text (Standings tabs, filters, game buttons).',

@@ -17,7 +17,7 @@ export async function paddockMeta(year) {
     const drivers = {}, teamColors = {}, votes = {};
     standings.forEach((d) => {
       const hit = of.find((x) => norm(x.last_name) === norm(d.last)) || of.find((x) => norm(x.full_name).endsWith(norm(d.last)));
-      drivers[d.driverId] = { number: FIXED_NUMBERS[d.driverId] ?? hit?.driver_number ?? (d.permNumber ? Number(d.permNumber) : null), code: hit?.name_acronym || d.code || null };
+      drivers[d.driverId] = { number: (Number(year) >= 2027 ? { ...FIXED_NUMBERS, norris: 4, antonelli: 12 } : FIXED_NUMBERS)[d.driverId] ?? hit?.driver_number ?? (d.permNumber ? Number(d.permNumber) : null), code: hit?.name_acronym || d.code || null };
       // A team's colour is the one most of its drivers report (a test or reserve driver in another car cannot override it).
       if (hit?.team_colour && /^[0-9a-f]{6}$/i.test(hit.team_colour) && d.teamId) { const v = (votes[d.teamId] = votes[d.teamId] || {}); v[hit.team_colour] = (v[hit.team_colour] || 0) + 1; }
     });

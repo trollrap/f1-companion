@@ -9,14 +9,14 @@ import { HeadShot } from '../components/Shared';
 import { StatHeader } from '../components/StatRows';
 import { useAsync } from '../hooks/useAsync';
 import { entryList, lineups } from '../api/jolpica';
-import { YEAR } from '../api/openf1';
+import { YEAR, NEXT_YEAR } from '../api/openf1';
 import { colors, alpha, teamColor } from '../theme';
 
 const ID_FIX = { arvid_lindblad: 'lindblad' };
 const norm = (id) => ID_FIX[id] || id;
 // Who changes seat between this season and the next. Built from the real current line-ups and the next season's entry list, so it follows the data by itself.
 export default function DriverMarketScreen({ navigation }) {
-  const now = useAsync(() => lineups(YEAR), []); const next = useAsync(() => entryList(YEAR + 1), []);
+  const now = useAsync(() => lineups(YEAR), []); const next = useAsync(() => entryList(NEXT_YEAR), []);
   const M = useMemo(() => {
     if (!now.v || !next.v) return null;
     const cur = {}; Object.entries(now.v).forEach(([t, l]) => l.forEach((d) => { cur[norm(d.driverId)] = { ...d, driverId: norm(d.driverId), from: t, fromName: d.team || t }; }));
@@ -41,7 +41,7 @@ export default function DriverMarketScreen({ navigation }) {
     </Reveal>);
   return (
     <Screen header={false}>
-      <StatHeader title={`Driver market ${YEAR + 1}`} icon="swap-horizontal" color={colors.good} note={`Who moves, who arrives and who leaves between ${YEAR} and ${YEAR + 1}. It reads this season's real line-ups and the ${YEAR + 1} entry list, so it updates by itself as seats are confirmed.`} />
+      <StatHeader title={`Driver market ${NEXT_YEAR}`} icon="swap-horizontal" color={colors.good} note={`Who moves, who arrives and who leaves between ${YEAR} and ${NEXT_YEAR}. It reads this season's real line-ups and the ${NEXT_YEAR} entry list, so it updates by itself as seats are confirmed.`} />
       {(now.loading || next.loading) && <Skeleton rows={4} />}
       {now.error && <ErrorNote error={now.error} onRetry={now.reload} />}
       {next.error && <ErrorNote error={next.error} onRetry={next.reload} />}

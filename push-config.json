@@ -5,7 +5,7 @@
     "sources": ["autosport", "motorsport", "racefans", "therace", "f1", "bbc"],
     "motoSources": [],
     "onlyContaining": [],
-    "maxPerRun": 3
+    "maxPerRun": 2
   },
   "results": {
     "on": true,

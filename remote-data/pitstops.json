@@ -1,0 +1,149 @@
+{
+ "updated": "2026-12-08T12:26:26.000Z",
+ "source": "formula1dashboard.com",
+ "url": "https://app.formula1dashboard.com/pit-stops/",
+ "cards": [
+  {
+   "label": "Fastest pit stop",
+   "value": "1.91s · Lawson (RB)"
+  },
+  {
+   "label": "Fastest team on average",
+   "value": "2.86s · RB · 60 stops"
+  },
+  {
+   "label": "Most consistent team",
+   "value": "±0.86s · RB · 60 stops"
+  },
+  {
+   "label": "Average pit stop time",
+   "value": "3.99s · across 788 stops"
+  },
+  {
+   "label": "Cumulative pit stop time",
+   "value": "52m 22.28s · across 788 stops"
+  }
+ ],
+ "top20": [
+  {
+   "pos": 1,
+   "driver": "Lawson",
+   "gp": "Qatar",
+   "time": 1.91
+  },
+  {
+   "pos": 2,
+   "driver": "Albon",
+   "gp": "Abu Dhabi",
+   "time": 1.95
+  },
+  {
+   "pos": 3,
+   "driver": "Lindblad",
+   "gp": "Hungary",
+   "time": 1.99
+  },
+  {
+   "pos": 4,
+   "driver": "Hamilton",
+   "gp": "Japan",
+   "time": 2.0
+  },
+  {
+   "pos": 5,
+   "driver": "Lindblad",
+   "gp": "Austria",
+   "time": 2.03
+  },
+  {
+   "pos": 6,
+   "driver": "Hamilton",
+   "gp": "Austria",
+   "time": 2.05
+  },
+  {
+   "pos": 7,
+   "driver": "Lindblad",
+   "gp": "Miami",
+   "time": 2.08
+  },
+  {
+   "pos": 8,
+   "driver": "Antonelli",
+   "gp": "Hungary",
+   "time": 2.08
+  },
+  {
+   "pos": 9,
+   "driver": "Hamilton",
+   "gp": "Abu Dhabi",
+   "time": 2.08
+  },
+  {
+   "pos": 10,
+   "driver": "Verstappen",
+   "gp": "Bahrain",
+   "time": 2.09
+  },
+  {
+   "pos": 11,
+   "driver": "Lawson",
+   "gp": "Abu Dhabi",
+   "time": 2.09
+  },
+  {
+   "pos": 12,
+   "driver": "Piastri",
+   "gp": "United States",
+   "time": 2.11
+  },
+  {
+   "pos": 13,
+   "driver": "Albon",
+   "gp": "Mexico City",
+   "time": 2.11
+  },
+  {
+   "pos": 14,
+   "driver": "Leclerc",
+   "gp": "Abu Dhabi",
+   "time": 2.11
+  },
+  {
+   "pos": 15,
+   "driver": "Leclerc",
+   "gp": "Japan",
+   "time": 2.13
+  },
+  {
+   "pos": 16,
+   "driver": "Piastri",
+   "gp": "Barcelona-Catalunya",
+   "time": 2.13
+  },
+  {
+   "pos": 17,
+   "driver": "Verstappen",
+   "gp": "Austria",
+   "time": 2.13
+  },
+  {
+   "pos": 18,
+   "driver": "Colapinto",
+   "gp": "Bahrain",
+   "time": 2.13
+  },
+  {
+   "pos": 19,
+   "driver": "Verstappen",
+   "gp": "Bahrain",
+   "time": 2.13
+  },
+  {
+   "pos": 20,
+   "driver": "Bortoleto",
+   "gp": "São Paulo",
+   "time": 2.13
+  }
+ ]
+}

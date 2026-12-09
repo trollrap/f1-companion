@@ -1,0 +1,258 @@
+{
+ "updated": "2026-12-08T12:26:26.000Z",
+ "source": "formula1dashboard.com",
+ "url": "https://app.formula1dashboard.com/used-elements/",
+ "allowed": {
+  "ICE": 4,
+  "TC": 4,
+  "MGUK": 3,
+  "ES": 3,
+  "CE": 3,
+  "EXH": 4,
+  "ANC": 6
+ },
+ "rows": [
+  {
+   "name": "Stroll",
+   "maker": "Honda",
+   "ICE": 6,
+   "TC": 7,
+   "MGUK": 5,
+   "ES": 9,
+   "CE": 8,
+   "EXH": 3,
+   "ANC": 9
+  },
+  {
+   "name": "Alonso",
+   "maker": "Honda",
+   "ICE": 5,
+   "TC": 6,
+   "MGUK": 5,
+   "ES": 7,
+   "CE": 6,
+   "EXH": 4,
+   "ANC": 9
+  },
+  {
+   "name": "Hadjar",
+   "maker": "Red Bull Ford",
+   "ICE": 8,
+   "TC": 7,
+   "MGUK": 4,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 7,
+   "ANC": 8
+  },
+  {
+   "name": "Bortoleto",
+   "maker": "Audi",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 4,
+   "ES": 6,
+   "CE": 6,
+   "EXH": 5,
+   "ANC": 7
+  },
+  {
+   "name": "Hamilton",
+   "maker": "Ferrari",
+   "ICE": 6,
+   "TC": 5,
+   "MGUK": 4,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 5,
+   "ANC": 7
+  },
+  {
+   "name": "Russell",
+   "maker": "Mercedes",
+   "ICE": 6,
+   "TC": 5,
+   "MGUK": 4,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 5,
+   "ANC": 6
+  },
+  {
+   "name": "Bearman",
+   "maker": "Ferrari",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 5,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 5,
+   "ANC": 5
+  },
+  {
+   "name": "Lindblad",
+   "maker": "Red Bull Ford",
+   "ICE": 7,
+   "TC": 6,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 5,
+   "ANC": 6
+  },
+  {
+   "name": "Bottas",
+   "maker": "Ferrari",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 4,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 4,
+   "ANC": 5
+  },
+  {
+   "name": "Antonelli",
+   "maker": "Mercedes",
+   "ICE": 6,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 4,
+   "CE": 4,
+   "EXH": 4,
+   "ANC": 6
+  },
+  {
+   "name": "Lawson",
+   "maker": "Red Bull Ford",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 5,
+   "ANC": 7
+  },
+  {
+   "name": "Verstappen",
+   "maker": "Red Bull Ford",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 3,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 5,
+   "ANC": 6
+  },
+  {
+   "name": "Perez",
+   "maker": "Ferrari",
+   "ICE": 5,
+   "TC": 5,
+   "MGUK": 4,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 4,
+   "ANC": 5
+  },
+  {
+   "name": "Leclerc",
+   "maker": "Ferrari",
+   "ICE": 5,
+   "TC": 4,
+   "MGUK": 3,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 4,
+   "ANC": 6
+  },
+  {
+   "name": "Norris",
+   "maker": "Mercedes",
+   "ICE": 4,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 4,
+   "EXH": 4,
+   "ANC": 6
+  },
+  {
+   "name": "Sainz",
+   "maker": "Mercedes",
+   "ICE": 4,
+   "TC": 5,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 4,
+   "EXH": 4,
+   "ANC": 5
+  },
+  {
+   "name": "Albon",
+   "maker": "Mercedes",
+   "ICE": 5,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 4,
+   "EXH": 4,
+   "ANC": 5
+  },
+  {
+   "name": "Câmara",
+   "maker": "Ferrari",
+   "ICE": 4,
+   "TC": 4,
+   "MGUK": 3,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 4,
+   "ANC": 6
+  },
+  {
+   "name": "Piastri",
+   "maker": "Mercedes",
+   "ICE": 5,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 3,
+   "ANC": 6
+  },
+  {
+   "name": "Colapinto",
+   "maker": "Mercedes",
+   "ICE": 5,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 4,
+   "EXH": 3,
+   "ANC": 5
+  },
+  {
+   "name": "Hulkenberg",
+   "maker": "Audi",
+   "ICE": 4,
+   "TC": 4,
+   "MGUK": 3,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 4,
+   "ANC": 5
+  },
+  {
+   "name": "Gasly",
+   "maker": "Mercedes",
+   "ICE": 4,
+   "TC": 4,
+   "MGUK": 2,
+   "ES": 3,
+   "CE": 3,
+   "EXH": 4,
+   "ANC": 5
+  }
+ ]
+}

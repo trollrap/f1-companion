@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Text } from './Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTint } from '../lib/tint';
+import { YEAR } from '../api/openf1';
 import { colors, alpha } from '../theme';
 // The season shown in the middle. Tapping it opens a menu with every year, newest first.
 export default function SeasonSwitch({ year, onChange, min = 1950, max, years: list, caption, compact, pill }) {
@@ -36,12 +37,12 @@ export default function SeasonSwitch({ year, onChange, min = 1950, max, years: l
         <Animated.View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.72)', opacity: m, justifyContent: 'center', padding: 20 }}>
           <Pressable style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} onPress={() => close()} />
           <Animated.View style={{ maxHeight: '78%', borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: alpha(tint, 0.4), transform: [{ scale: m.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }, { translateY: m.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>
-            <LinearGradient pointerEvents="none" colors={[colors.cardA, colors.deep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
+            <LinearGradient pointerEvents="none" colors={colors.isLight ? [colors.card, colors.surface2] : [colors.cardA, colors.deep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
             <Text style={{ color: colors.muted, fontFamily: 'label', letterSpacing: 2.4, fontSize: 12, textAlign: 'center', paddingTop: 16 }}>CHOOSE A SEASON</Text>
             <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 14 }} showsVerticalScrollIndicator={false}>
               {years.map((y) => (
-                <Pressable key={y} onPress={() => close(y)} style={({ pressed }) => ({ width: '31.5%', alignItems: 'center', paddingVertical: 13, borderRadius: 14, borderWidth: 1, borderColor: y === year ? tint : colors.line, backgroundColor: y === year ? alpha(tint, 0.2) : 'rgba(255,255,255,0.03)', opacity: pressed ? 0.7 : 1 })}>
-                  <Text style={{ color: y === year ? colors.fg : '#D9CDD0', fontWeight: '800', fontSize: 19, fontVariant: ['tabular-nums'] }}>{y}</Text>
+                <Pressable key={y} onPress={() => close(y)} style={({ pressed }) => ({ width: '31.5%', alignItems: 'center', paddingVertical: 13, borderRadius: 14, borderWidth: 1, borderColor: y === year ? tint : colors.line, backgroundColor: y === year ? alpha(tint, 0.2) : alpha(colors.fg, 0.05), opacity: pressed ? 0.7 : 1 })}>
+                  <Text style={{ color: y === year ? colors.fg : colors.onSoft, fontWeight: '800', fontSize: 19, fontVariant: ['tabular-nums'] }}>{y}</Text>
                 </Pressable>))}
             </ScrollView>
           </Animated.View>
@@ -50,4 +51,4 @@ export default function SeasonSwitch({ year, onChange, min = 1950, max, years: l
     </>
   );
 }
-const YEAR_OF = (max) => (max >= 2027 ? 2026 : max); // "current" is the real current season, even when the picker goes one year further
+const YEAR_OF = (max) => Math.min(max, YEAR); // "current" is the real current season, even when the picker goes one year further

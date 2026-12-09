@@ -1,0 +1,389 @@
+{
+ "updated": "2026-12-08T12:26:26.000Z",
+ "source": "formula1dashboard.com",
+ "url": "https://app.formula1dashboard.com/destructors-championship/",
+ "drivers": [
+  {
+   "pos": 1,
+   "name": "Bearman",
+   "cost": 2443000
+  },
+  {
+   "pos": 2,
+   "name": "Gasly",
+   "cost": 2241000
+  },
+  {
+   "pos": 3,
+   "name": "Leclerc",
+   "cost": 2188000
+  },
+  {
+   "pos": 4,
+   "name": "Lindblad",
+   "cost": 2131000
+  },
+  {
+   "pos": 5,
+   "name": "Verstappen",
+   "cost": 1985000
+  },
+  {
+   "pos": 6,
+   "name": "Albon",
+   "cost": 1956000
+  },
+  {
+   "pos": 7,
+   "name": "Hadjar",
+   "cost": 1931000
+  },
+  {
+   "pos": 8,
+   "name": "Piastri",
+   "cost": 1686000
+  },
+  {
+   "pos": 9,
+   "name": "Perez",
+   "cost": 1585000
+  },
+  {
+   "pos": 10,
+   "name": "Antonelli",
+   "cost": 1382000
+  },
+  {
+   "pos": 11,
+   "name": "Russell",
+   "cost": 1375000
+  },
+  {
+   "pos": 12,
+   "name": "Bottas",
+   "cost": 1176000
+  },
+  {
+   "pos": 13,
+   "name": "Colapinto",
+   "cost": 1122000
+  },
+  {
+   "pos": 14,
+   "name": "Sainz",
+   "cost": 910000
+  },
+  {
+   "pos": 15,
+   "name": "Alonso",
+   "cost": 835000
+  },
+  {
+   "pos": 16,
+   "name": "Hamilton",
+   "cost": 826000
+  },
+  {
+   "pos": 17,
+   "name": "Bortoleto",
+   "cost": 761000
+  },
+  {
+   "pos": 18,
+   "name": "Lawson",
+   "cost": 625000
+  },
+  {
+   "pos": 19,
+   "name": "Ocon",
+   "cost": 620000
+  },
+  {
+   "pos": 20,
+   "name": "Stroll",
+   "cost": 600000
+  },
+  {
+   "pos": 21,
+   "name": "Câmara",
+   "cost": 575000
+  },
+  {
+   "pos": 22,
+   "name": "Hulkenberg",
+   "cost": 450000
+  },
+  {
+   "pos": 23,
+   "name": "Norris",
+   "cost": 396000
+  },
+  {
+   "pos": 24,
+   "name": "Tsunoda",
+   "cost": 60000
+  },
+  {
+   "pos": 25,
+   "name": "Hirakawa",
+   "cost": 0
+  }
+ ],
+ "parts": [
+  {
+   "name": "Front wing",
+   "price": 150000,
+   "qty": 67,
+   "total": 10050000
+  },
+  {
+   "name": "Floor",
+   "price": 200000,
+   "qty": 21,
+   "total": 4200000
+  },
+  {
+   "name": "Front suspension",
+   "price": 125000,
+   "qty": 32,
+   "total": 4000000
+  },
+  {
+   "name": "Rear suspension",
+   "price": 100000,
+   "qty": 35,
+   "total": 3500000
+  },
+  {
+   "name": "Floor/diffuser",
+   "price": 200000,
+   "qty": 14,
+   "total": 2800000
+  },
+  {
+   "name": "Bargeboard",
+   "price": 60000,
+   "qty": 33,
+   "total": 1980000
+  },
+  {
+   "name": "Rear wing",
+   "price": 86000,
+   "qty": 18,
+   "total": 1548000
+  },
+  {
+   "name": "Sidepod",
+   "price": 80000,
+   "qty": 16,
+   "total": 1280000
+  },
+  {
+   "name": "Additional Chassis",
+   "price": 275000,
+   "qty": 1,
+   "total": 275000
+  },
+  {
+   "name": "Electronics",
+   "price": 50000,
+   "qty": 3,
+   "total": 150000
+  },
+  {
+   "name": "Tyre",
+   "price": 3000,
+   "qty": 17,
+   "total": 51000
+  },
+  {
+   "name": "Brakes",
+   "price": 25000,
+   "qty": 1,
+   "total": 25000
+  }
+ ],
+ "crashes": [
+  {
+   "rank": 1,
+   "driver": "Gasly",
+   "gp": "Miami",
+   "cost": 960000
+  },
+  {
+   "rank": 2,
+   "driver": "Leclerc",
+   "gp": "Italy",
+   "cost": 910000
+  },
+  {
+   "rank": 3,
+   "driver": "Antonelli",
+   "gp": "Australia",
+   "cost": 907000
+  },
+  {
+   "rank": 4,
+   "driver": "Bearman",
+   "gp": "Japan",
+   "cost": 857000
+  },
+  {
+   "rank": 5,
+   "driver": "Albon",
+   "gp": "Canada",
+   "cost": 801000
+  },
+  {
+   "rank": 6,
+   "driver": "Bearman",
+   "gp": "Spain",
+   "cost": 790000
+  },
+  {
+   "rank": 7,
+   "driver": "Bottas",
+   "gp": "Mexico",
+   "cost": 751000
+  },
+  {
+   "rank": 8,
+   "driver": "Lindblad",
+   "gp": "Mexico",
+   "cost": 715000
+  },
+  {
+   "rank": 9,
+   "driver": "Verstappen",
+   "gp": "Netherlands",
+   "cost": 663000
+  },
+  {
+   "rank": 10,
+   "driver": "Piastri",
+   "gp": "Australia",
+   "cost": 641000
+  },
+  {
+   "rank": 11,
+   "driver": "Hadjar",
+   "gp": "Monaco",
+   "cost": 619000
+  },
+  {
+   "rank": 12,
+   "driver": "Lindblad",
+   "gp": "Spain",
+   "cost": 601000
+  },
+  {
+   "rank": 13,
+   "driver": "Hadjar",
+   "gp": "Barcelona Shakedown",
+   "cost": 514000
+  },
+  {
+   "rank": 14,
+   "driver": "Perez",
+   "gp": "Singapore",
+   "cost": 500000
+  },
+  {
+   "rank": 15,
+   "driver": "Gasly",
+   "gp": "Belgium",
+   "cost": 466000
+  },
+  {
+   "rank": 16,
+   "driver": "Hadjar",
+   "gp": "Miami",
+   "cost": 438000
+  },
+  {
+   "rank": 17,
+   "driver": "Câmara",
+   "gp": "São Paulo",
+   "cost": 425000
+  },
+  {
+   "rank": 18,
+   "driver": "Bearman",
+   "gp": "Monaco",
+   "cost": 386000
+  },
+  {
+   "rank": 19,
+   "driver": "Leclerc",
+   "gp": "Monaco",
+   "cost": 378000
+  },
+  {
+   "rank": 20,
+   "driver": "Russell",
+   "gp": "Singapore",
+   "cost": 375000
+  },
+  {
+   "rank": 21,
+   "driver": "Lindblad",
+   "gp": "Azerbaijan",
+   "cost": 365000
+  },
+  {
+   "rank": 22,
+   "driver": "Verstappen",
+   "gp": "Australia",
+   "cost": 350000
+  },
+  {
+   "rank": 23,
+   "driver": "Albon",
+   "gp": "Singapore",
+   "cost": 350000
+  },
+  {
+   "rank": 24,
+   "driver": "Lindblad",
+   "gp": "Qatar",
+   "cost": 350000
+  },
+  {
+   "rank": 25,
+   "driver": "Albon",
+   "gp": "Azerbaijan",
+   "cost": 335000
+  },
+  {
+   "rank": 26,
+   "driver": "Leclerc",
+   "gp": "Barcelona-Catalunya",
+   "cost": 325000
+  },
+  {
+   "rank": 27,
+   "driver": "Antonelli",
+   "gp": "Azerbaijan",
+   "cost": 325000
+  },
+  {
+   "rank": 28,
+   "driver": "Verstappen",
+   "gp": "Qatar",
+   "cost": 316000
+  },
+  {
+   "rank": 29,
+   "driver": "Hamilton",
+   "gp": "Miami",
+   "cost": 290000
+  },
+  {
+   "rank": 30,
+   "driver": "Alonso",
+   "gp": "Canada",
+   "cost": 275000
+  }
+ ],
+ "total": 29859000
+}

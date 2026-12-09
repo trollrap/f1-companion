@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { jolpicaSchedule, driverStandings, lastRace } from '../api/jolpica';
 import { currentSeason, events } from '../api/motogp';
-import { YEAR } from '../api/openf1';
+import { YEAR, NEXT_YEAR } from '../api/openf1';
 
 // Data for the home screen widgets. Every answer is saved, so a widget with no signal still shows the last real numbers (marked with the time they are from).
 const KEY = (k) => `widget:${k}`;
@@ -14,7 +14,7 @@ const startOf = (r) => Date.parse(`${r.date}T${r.time || '12:00:00Z'}`);
 const SESS = [['FirstPractice', 'Practice 1'], ['SecondPractice', 'Practice 2'], ['ThirdPractice', 'Practice 3'], ['SprintQualifying', 'Sprint qualifying'], ['SprintShootout', 'Sprint qualifying'], ['Sprint', 'Sprint'], ['Qualifying', 'Qualifying']];
 export const nextRace = () => snap('next', async () => {
   const now = Date.now();
-  for (const y of [YEAR, YEAR + 1]) {
+  for (const y of [YEAR, NEXT_YEAR]) {
     const list = await jolpicaSchedule(y).catch(() => null); if (!list) continue;
     const r = list.find((x) => startOf(x) + 3 * 3600e3 > now); if (!r) continue;
     const sessions = SESS.filter(([k]) => r[k] && r[k].date).map(([k, n]) => ({ name: n, ms: Date.parse(`${r[k].date}T${r[k].time || '12:00:00Z'}`) })).concat([{ name: 'Race', ms: startOf(r) }]).sort((a, b) => a.ms - b.ms);

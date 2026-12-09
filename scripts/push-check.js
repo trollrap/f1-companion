@@ -43,7 +43,9 @@ async function newsMessages(cfg, state, now) {
   for (const [id, url] of jobs) {
     let items; try { items = parseFeed(await getText(url)); } catch (e) { console.log(`news ${id}: ${e.message}`); continue; }
     const seen = new Set(state.news[id] || []); const first = !state.news[id];
-    const fresh = items.filter((x) => !seen.has(x.id));
+    const titles = new Set((state.titles || []).map(String)); const tk = (x) => String(x.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 90);
+    const fresh = items.filter((x) => !seen.has(x.id) && !titles.has(tk(x)));
+    state.titles = [...items.map(tk), ...(state.titles || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 400);
     if (!first) fresh.filter((x) => (!x.when || now - x.when < 6 * 3600e3) && (!words.length || words.some((w) => x.title.toLowerCase().includes(w))))
       .reverse().forEach((x) => out.push({ title: id.startsWith('mg-') ? 'MotoGP news' : 'F1 news', body: x.title, data: { type: 'news', item: { id: x.id, source: id, sourceName: NAMES[id] || id, title: x.title, link: x.link, date: x.when ? new Date(x.when).toISOString() : null } }, key: `${id}:${x.id}` }));
     state.news[id] = [...items.map((x) => x.id), ...(state.news[id] || [])].filter((v, i, a) => a.indexOf(v) === i).slice(0, 150);
@@ -92,8 +94,10 @@ async function main() {
   if (news.length > max) msgs.push({ title: 'F1 news', body: `${news.length - max} more new stories in the app`, data: { type: 'news' } });
   msgs.filter((m) => m.session).forEach((m) => state.sessions.push(m.session)); state.sessions = (state.sessions || []).slice(-60);
   console.log(`${msgs.length} message(s)`); msgs.forEach((m) => console.log(` - ${m.title}: ${m.body}`));
+  // What is about to be sent is remembered FIRST: if sending fails halfway, the next run must not send the same stories again (a missed alert is better than a repeated one).
+  if (!dry) saveState(state);
   if (!dry && msgs.length) await send(tokens, msgs);
-  if (dry) console.log('dry run: nothing sent, nothing remembered'); else saveState(state);
+  if (dry) console.log('dry run: nothing sent, nothing remembered');
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 module.exports = { parseFeed, decode, newsMessages, resultMessages };

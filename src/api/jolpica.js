@@ -41,6 +41,7 @@ export async function lastRace(year) {
   if (Number(year) === YEAR) {
     try { const ids = await driverStandings(YEAR).catch(() => []); const n = await newerRace(base ? base.round : 0, ids); if (n) return n; } catch {}
   }
+  if (Number(year) === 2027 && !base) { try { return await jolpicaLast(2026); } catch {} } // before the first race of 2027 the last race is still the 2026 finale
   if (err && !base) throw err;
   return base;
 }
@@ -59,6 +60,19 @@ async function jolpicaSession(year, round, kind) {
     position: Number(r.position), driver: `${r.Driver.givenName} ${r.Driver.familyName}`, first: r.Driver.givenName, last: r.Driver.familyName, driverId: r.Driver.driverId, team: r.Constructor.name, teamId: r.Constructor.constructorId, q1: r.Q1, q2: r.Q2, q3: r.Q3 }));
   return (race.SprintResults || race.Results).map(mapRow);
 }
+
+// 2027, before the first race: the server has no standings yet, so every driver and team starts on zero, in the order of the 2026 constructors' championship.
+async function order2026() { try { const l = await constructorStandings(2026); return l.map((x) => x.teamId); } catch { return GRID_2027.map((t) => t.teamId); } }
+const NUM_2027 = { norris: 4, antonelli: 12 }; // everyone keeps the 2026 number except Norris (back to 4); Antonelli stays 12
+async function zeroDrivers() {
+  const ord = await order2026(); const teams = [...GRID_2027].sort((a, b) => { const x = ord.indexOf(a.teamId), y = ord.indexOf(b.teamId); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+  const out = []; teams.forEach((t) => t.drivers.forEach((d) => { let code = ''; try { const i = LH.localDriverInfo(d.driverId); code = (i && i.code) || ''; } catch {} out.push({ position: out.length + 1, points: 0, wins: 0, driverId: d.driverId, name: d.name, first: d.first, last: d.last, code: code || d.last.slice(0, 3).toUpperCase(), permNumber: NUM_2027[d.driverId], teamId: t.teamId, team: t.name }); }));
+  return Object.assign(out, { round: 0 });
+}
+async function zeroTeams() {
+  const ord = await order2026(); const teams = [...GRID_2027].sort((a, b) => { const x = ord.indexOf(a.teamId), y = ord.indexOf(b.teamId); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+  return Object.assign(teams.map((t, i) => ({ position: i + 1, points: 0, wins: 0, teamId: t.teamId, name: t.name })), { round: 0 });
+}
 export async function driverStandings(year) {
   if (LH.localYear(year)) { const l = LH.localDriverStandings(year); if (l && l.length) return l; }
   let d;
@@ -68,6 +82,7 @@ export async function driverStandings(year) {
     throw e;
   }
   const list = d.StandingsTable.StandingsLists[0];
+  if (Number(year) === 2027 && !(list?.DriverStandings || []).length) return zeroDrivers();
   return Object.assign((list?.DriverStandings || []).map((s) => (LH.learn(s.Driver.driverId, s.Driver.givenName, s.Driver.familyName), {
     position: Number(s.position), points: Number(s.points), wins: Number(s.wins), driverId: s.Driver.driverId,
     name: `${s.Driver.givenName} ${s.Driver.familyName}`, first: s.Driver.givenName, last: s.Driver.familyName, code: s.Driver.code, permNumber: s.Driver.permanentNumber, teamId: s.Constructors?.at(-1)?.constructorId, team: s.Constructors?.at(-1)?.name })), { round: Number(list?.round) });
@@ -76,6 +91,7 @@ export async function constructorStandings(year) {
   if (LH.localYear(year)) { const l = LH.localConstructorStandings(year); if (l && l.length) return l; }
   const d = await get(`/${year}/constructorstandings.json`, ttlFor(year, 10 * MIN));
   const list = d.StandingsTable.StandingsLists[0];
+  if (Number(year) === 2027 && !(list?.ConstructorStandings || []).length) return zeroTeams();
   return Object.assign((list?.ConstructorStandings || []).map((s) => ({
     position: Number(s.position), points: Number(s.points), wins: Number(s.wins), teamId: s.Constructor.constructorId, name: s.Constructor.name })), { round: Number(list?.round) });
 }

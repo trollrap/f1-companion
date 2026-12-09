@@ -26,12 +26,13 @@ import RaceRecap from '../components/RaceRecap';
 import RivalryCard from '../components/RivalryCard';
 import SeasonEnd from '../components/SeasonEnd';
 import { CALENDAR_2027 } from '../data/season2027';
+import { FULL_PHOTOS } from '../data/fullPhotos';
 import ShareCard from '../components/ShareCard';
 import { statOfDay } from '../lib/statOfDay';
 import { today } from '../lib/kv';
 import LastSession from '../components/LastSession';
-import { YEAR } from '../api/openf1';
-import { colors, alpha } from '../theme';
+import { YEAR, NEXT_YEAR } from '../api/openf1';
+import { colors, alpha, teamColor } from '../theme';
 import { useTeamColor } from '../hooks/useTeams';
 import { ScrollView, Image } from 'react-native';
 import { driverPhoto } from '../lib/media';
@@ -106,10 +107,10 @@ export default function HomeScreen({ navigation }) {
         const ch = rows[0], ru = rows[1], tch = (tstand.v || [])[0], n27 = CALENDAR_2027[0], d27 = n27 ? Math.ceil((Date.parse(`${n27.weekendStart}T00:00:00Z`) - now) / 86400000) : 0;
         const nm = (r) => r && (r.name || `${r.first || ''} ${r.last || ''}`.trim());
         return (
-          <SeasonEnd year={YEAR} title="WORLD CHAMPION" champion={ch ? { name: nm(ch), sub: [ch.team, `${ch.points} pts`].filter(Boolean).join(' · ') } : null}
+          <SeasonEnd year={YEAR} title="WORLD CHAMPION" fullPhoto={ch ? FULL_PHOTOS[ch.driverId] : null} headId={ch ? ch.driverId : null} headColor={ch ? teamColor(ch.teamId) : null} champion={ch ? { name: nm(ch), sub: [ch.team, `${ch.points} pts`].filter(Boolean).join(' · ') } : null}
             tiles={ch ? [[Number(season.races?.length || total || 0) || '–', 'RACES'], [ch.wins ?? 0, 'WINS'], [ru ? `+${Math.round((ch.points - ru.points) * 10) / 10}` : '–', 'MARGIN']] : []}
             second={tch ? { label: 'CONSTRUCTORS', text: `${tch.name} · ${tch.points} pts` } : null}
-            teaser={n27 && d27 > 0 ? `${YEAR + 1} opens in ${d27} ${d27 === 1 ? 'day' : 'days'} · ${n27.raceName}` : null}
+            teaser={NEXT_YEAR > YEAR && n27 && d27 > 0 ? `${NEXT_YEAR} opens in ${d27} ${d27 === 1 ? 'day' : 'days'} · ${n27.raceName}` : null}
             buttons={[{ label: 'Final standings', primary: true, onPress: () => navigation.navigate('Standings') }, { label: 'Statistics', onPress: () => navigation.navigate('StatsHub') }]} />);
       })()}
 

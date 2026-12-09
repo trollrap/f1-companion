@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text } from '../components/Text';
 import Screen, { Card, Note } from '../components/Screen';
-import { Avatar, useProfile } from '../components/Avatar';
+import { Avatar, useProfile, ProfileBg } from '../components/Avatar';
 import { NotifPrefs } from '../components/Shared';
 import Dropdown from '../components/Dropdown';
 import { usePrefs, SESSION_TYPES, OPTS } from '../hooks/usePrefs';
@@ -68,9 +68,13 @@ let OPEN = ''; // a section named by the screen that opened Settings (the Alerts
 let SCROLL = null; // the page's scroll view, so the opened section can be scrolled into view
 let FIND = ''; // set on every render of the screen, so sections can stay direct children of it (keeps the page spacing)
 const textOf = (n) => { if (n == null || typeof n === 'boolean') return ''; if (typeof n === 'string' || typeof n === 'number') return String(n); if (Array.isArray(n)) return n.map(textOf).join(' '); const p = n.props || {}; return [p.label, p.hint, p.title, p.placeholder, textOf(p.children)].filter(Boolean).join(' '); };
-const Group = ({ children }) => (FIND.trim() ? null : <Text style={s.group}>{children}</Text>);
+// Headings are folders: tapping one opens or closes the sections under it, so the page stays short. "You" is always open. A search or the Alerts bell opens everything.
+let GOPEN = {}; let GTOG = () => {}; let CURG = '';
+const groupShown = () => CURG === 'You' || !!FIND.trim() || !!OPEN || !!GOPEN[CURG];
+const Group = ({ children }) => { CURG = children; if (FIND.trim()) return null; if (children === 'You') return <Text style={s.group}>{children}</Text>; const open = !!OPEN || !!GOPEN[children];
+  return (<Pressable onPress={() => GTOG(children)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, marginTop: 4 }, pressed && { opacity: 0.8 }]}><Text style={[s.group, { margin: 0, padding: 0 }]}>{children}</Text><Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={colors.muted} /></Pressable>); };
 function Section({ icon, title, summary, children, start = false }) {
-  const q = FIND.trim().toLowerCase();
+  const q = FIND.trim().toLowerCase(); if (!groupShown()) return null;
   if (q && !`${title} ${summary || ''} ${textOf(children)}`.toLowerCase().includes(q)) return null;
   return <SectionBody icon={icon} title={title} summary={summary} start={start || !!q || (!!OPEN && title === OPEN)} forceOpen={!!q}>{children}</SectionBody>;
 }
@@ -104,7 +108,7 @@ export default function SettingsScreen() {
   const { prefs, toggle, toggleResults, setOpt, setOpts } = usePrefs(); const o = prefs.opts;
   const [pushTok, setPushTok] = useState('');
   const [results, setResults] = useState([]); const [running, setRunning] = useState(false); const [msg, setMsg] = useState(''); const [upd, setUpd] = useState('');
-  const [find, setFind] = useState(''); FIND = find; const [msgT, setMsgT] = useState(''); const [bk, setBk] = useState('');
+  const [find, setFind] = useState(''); FIND = find; const [gopen, setGopen] = useState({}); GOPEN = gopen; GTOG = (g) => { LayoutAnimation.configureNext(LayoutAnimation.create(200, 'easeInEaseOut', 'opacity')); setGopen((x) => ({ ...x, [g]: !x[g] })); }; const [msgT, setMsgT] = useState(''); const [bk, setBk] = useState('');
   // Secret: five quick taps on About, then the code, open the developer menu.
   const nav = useNavigation(); const [prof] = useProfile(); const route = useRoute(); OPEN = route?.params?.open || ''; const scrollRef = useRef(null); SCROLL = scrollRef; const taps = useRef({ n: 0, t: 0 }); const [codeOpen, setCodeOpen] = useState(false);
   const aboutTap = () => { const now = Date.now(); const k = taps.current; k.n = now - k.t < 1500 ? k.n + 1 : 1; k.t = now; if (k.n >= 5) { k.n = 0; setCodeOpen(true); } };
@@ -129,7 +133,8 @@ export default function SettingsScreen() {
       </View>
       <Group>You</Group>
       <Pressable onPress={() => nav.navigate('Profile')} accessibilityRole="button" accessibilityLabel="My profile" style={({ pressed }) => [{ marginBottom: 0, opacity: pressed ? 0.7 : 1 }]}>
-        <LinearGradient colors={[colors.accent + '55', colors.accent + '0D']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: colors.accent + '66' }}>
+        <LinearGradient colors={[colors.accent + '55', colors.accent + '0D']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, overflow: 'hidden', borderRadius: 16, borderWidth: 1, borderColor: colors.accent + '66' }}>
+          <ProfileBg p={prof} />
           {prof.photo ? <Avatar p={prof} size={48} /> : <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.accent + '44', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="person" size={22} color={colors.fg} /></View>}
           <View style={{ flex: 1 }}><Text style={{ color: colors.fg, fontSize: 17, fontWeight: '800' }}>{(prefs.opts.profile && prefs.opts.profile.name) || 'Create your profile'}</Text><Text style={{ color: colors.onSoft, fontSize: 13 }}>Name, photo, favourites and number</Text></View>
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />
@@ -312,7 +317,7 @@ export default function SettingsScreen() {
         {msg ? <Note>{msg}</Note> : null}
       </Section>
       <Group>About</Group>
-      <Changelog />
+      {groupShown() ? <Changelog /> : null}
       <Section icon="information-circle-outline" title="About and data" summary={`F1 Companion v${currentVersion()}`}>
         <Btn icon="server-outline" onPress={() => nav.navigate('Storage')}>Storage and data</Btn>
         <Btn icon="bug-outline" onPress={() => nav.navigate('CrashLog')}>Crash log</Btn>

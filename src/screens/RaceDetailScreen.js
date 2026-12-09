@@ -1,4 +1,5 @@
 import { saveWeekend } from '../lib/offlinePack';
+import { circuitKeyOf } from '../api/openf1';
 import { up } from '../lib/i18n';
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet } from 'react-native';
@@ -31,7 +32,7 @@ export default function RaceDetailScreen({ route, navigation }) {
   const [sessions, setSessions] = useState([]); const [picked, setPicked] = useState(null); const [mode, setMode] = useState(prefs.opts.trackTime ? 'track' : 'device');
   const track = parseOffset(meeting.gmt_offset), off = mode === 'track' ? track : null;
   useEffect(() => { sessionsOf(meeting).then(setSessions).catch(() => {}); }, [meeting.meeting_key]);
-  const outline = useOutline(meeting.circuit_key); const circ = circuitFor(meeting); const season = useSeason();
+  const outline = useOutline(circuitKeyOf(meeting)); const circ = circuitFor(meeting); const season = useSeason();
   useEffect(() => { navigation.setOptions({ title: `ROUND ${meeting.round} OF ${season.total || ''}`.trim() }); }, [season.total]);
   const t = sessions.length ? targetOf(meeting, sessions, now) : null;
   const done = sessions.filter((x) => Date.parse(x.date_end) < now); const shown = (picked && done.find((x) => x.session_name === picked)) || done.at(-1);

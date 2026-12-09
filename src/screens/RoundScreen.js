@@ -25,7 +25,7 @@ import { forecastFor } from '../lib/forecast';
 import { sessionResults, driverStandings } from '../api/jolpica';
 import { norm } from '../lib/names';
 import { useAsync } from '../hooks/useAsync';
-import { sessionClassification, findSessionKey, racePenalties, YEAR } from '../api/openf1';
+import { sessionClassification, findSessionKey, racePenalties, YEAR, circuitKeyOf } from '../api/openf1';
 import { sessionsOf } from '../api/season';
 import { useNow } from '../hooks/useSeason';
 import { useTeamColor, usePaddockMeta } from '../hooks/useTeams';
@@ -35,7 +35,7 @@ import { dateRange, shortName, flag } from '../lib/time';
 
 const KIND = { Race: 'results', Qualifying: 'qualifying', Sprint: 'sprint' };
 export default function RoundScreen({ route, navigation }) {
-  const { meeting } = route.params; const now = useNow(60000); const outline = useOutline(meeting.circuit_key); const { prefs, setOpt } = usePrefs(); const [gapMode, setGapMode] = useState(prefs.opts.gap === 'ahead' ? 'ahead' : 'leader'); const tc = useTeamColor(); const favs = useFavs(); const meta = usePaddockMeta();
+  const { meeting } = route.params; const now = useNow(60000); const outline = useOutline(circuitKeyOf(meeting)); const { prefs, setOpt } = usePrefs(); const [gapMode, setGapMode] = useState(prefs.opts.gap === 'ahead' ? 'ahead' : 'leader'); const tc = useTeamColor(); const favs = useFavs(); const meta = usePaddockMeta();
   const year = meeting.year || YEAR; const stand = useAsync(() => driverStandings(year), [year]);
   // Practice rows come from OpenF1 (no Jolpica id). Match them to the standings by car number, then surname.
   // A reserve driver is not in the standings: open a profile from the name alone (it shows what exists for that driver).

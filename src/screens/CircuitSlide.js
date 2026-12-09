@@ -11,7 +11,7 @@ import * as hap from '../lib/haptics';
 import { kvGet, kvSet } from '../lib/kv';
 import { useGameSave, useLeaveGuard } from '../lib/gameSave';
 import { useAsync } from '../hooks/useAsync';
-import { openf1Season } from '../api/openf1';
+import { openf1Season, circuitKeyOf } from '../api/openf1';
 import { useOutline } from '../lib/outlines';
 import { fitOutline } from '../lib/corners';
 import { circuitFor } from '../data/circuits';
@@ -37,8 +37,8 @@ export default function CircuitSlideScreen() {
   const season = useAsync(() => openf1Season(), []); const races = season.v || [];
   useEffect(() => { kvGet('slide:best', {}).then((b) => setBest(b || {})); }, []);
   // The track: the one saved with the game, or a random one from this season's calendar.
-  const key = g && g.key; useEffect(() => { if (g && !g.key && races.length) upd({ key: races[Math.floor(Math.random() * races.length)].circuit_key }); }, [g && g.key, races.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pts = useOutline(key || null); const meeting = races.find((r) => r.circuit_key === key); const circuit = meeting ? circuitFor(meeting) : null;
+  const key = g && g.key; useEffect(() => { if (g && !g.key && races.length) upd({ key: circuitKeyOf(races[Math.floor(Math.random() * races.length)]) }); }, [g && g.key, races.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pts = useOutline(key || null); const meeting = races.find((r) => circuitKeyOf(r) === key); const circuit = meeting ? circuitFor(meeting) : null;
   useEffect(() => { if (!g || g.state !== 'play' || !g.start) return undefined; const id = setInterval(() => tk((x) => x + 1), 1000); return () => clearInterval(id); }, [g && g.start, g && g.state]); // eslint-disable-line react-hooks/exhaustive-deps
   const playing = !!g && g.state === 'play' && g.moves > 0; useLeaveGuard(playing);
   const S = Math.min(width - 32, 360); const n = (g && g.n) || 3; const T = S / n;
@@ -52,7 +52,7 @@ export default function CircuitSlideScreen() {
     const win = tiles.every((v, k) => v === k);
     if (win) { const end = Date.now(); hap.good(); upd({ tiles, moves, start, end, state: 'won', over: true }); const b = { ...best }; if (!b[bk] || moves < b[bk]) { b[bk] = moves; setBest(b); kvSet('slide:best', b); } } else upd({ tiles, moves, start });
   };
-  const again = () => { const rk = races.length ? races[Math.floor(Math.random() * races.length)].circuit_key : null; upd(fresh(n, rk)); };
+  const again = () => { const rk = races.length ? circuitKeyOf(races[Math.floor(Math.random() * races.length)]) : null; upd(fresh(n, rk)); };
   const resize = (m) => { if (m === n) return; upd({ ...fresh(m, g.key) }); };
   const done = g.state === 'won';
   return (

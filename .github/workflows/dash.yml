@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '41 */6 * * *' # four times a day; each page is read once per run
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/scrape-*.js', '.github/workflows/dash.yml']
 permissions:
   contents: write
 jobs:

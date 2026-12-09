@@ -40,6 +40,10 @@ export async function fetchSeason() {
   if (source === 'openf1' && sched) { // align round numbers with Jolpica by race date, so results always match the right race
     races.forEach((r) => { const hit = sched.find((s) => Math.abs(Date.parse(s.date) - Date.parse(r.date_end)) <= 36 * 3600e3); if (hit) r.round = hit.round; });
   }
+  if (YEAR === 2027 && sched && sched.length >= 20 && races.length < sched.length) { // a new season: weekends the timing service has published replace the announced ones, the rest stay on the schedule
+    const base = sched.map(scheduleToMeeting); const got = new Map(); races.forEach((r) => { const i = base.findIndex((b) => Math.abs(Date.parse(b.date_end) - Date.parse(r.date_end)) <= 48 * 3600e3); if (i >= 0) got.set(i, { ...r, round: base[i].round }); });
+    races = base.map((b, i) => got.get(i) || b);
+  }
   const next = races.find((m) => Date.parse(m.date_end) >= Date.now()) || null;
   let sessions = [];
   if (next) sessions = await sessionsOf(next).catch(() => []);

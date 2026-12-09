@@ -2,21 +2,21 @@
   "expo": {
     "name": "F1 Companion",
     "slug": "f1-companion",
-    "version": "1.79.2",
+    "version": "1.80.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#7A0707",
+    "backgroundColor": "#000000",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.f1companion.app"
     },
     "android": {
       "package": "com.f1companion.app",
-      "versionCode": 17712,
+      "versionCode": 18000,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app/adaptive-icon.png",
         "backgroundImage": "./assets/app/adaptive-bg.png",
-        "backgroundColor": "#7A0707"
+        "backgroundColor": "#000000"
       },
       "permissions": [
         "SCHEDULE_EXACT_ALARM",
@@ -121,7 +121,7 @@
     "splash": {
       "image": "./assets/app/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#7A0707"
+      "backgroundColor": "#000000"
     },
     "web": {
       "bundler": "metro",

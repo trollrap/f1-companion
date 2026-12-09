@@ -9,7 +9,7 @@ import Screen, { Card, Eyebrow, Note } from '../components/Screen';
 import Grad from '../components/Grad';
 import { circuitFor } from '../data/circuits';
 import { CornerGuide } from './CornerGuide';
-import { fetchOutline, YEAR } from '../api/openf1';
+import { fetchOutline, YEAR, circuitKeyOf } from '../api/openf1';
 import { raceHistory } from '../api/history';
 import { flag } from '../lib/time';
 import { colors } from '../theme';
@@ -27,7 +27,7 @@ export default function CircuitScreen({ route, navigation }) {
   const [miss, setMiss] = useState(''); const [all, setAll] = useState(false); const hist = React.useMemo(() => { try { return raceHistory(meeting.meeting_name); } catch { return null; } }, [meeting.meeting_name]);
   // Opens the race weekend of a given year at this circuit (optionally on a chosen session).
   const open = async (year, session) => { setMiss(''); try { const m = await weekendAt(c, Number(year)); if (m) navigation.push('Round', { meeting: m, session }); else setMiss(`No ${year} race weekend was found for this circuit.`); } catch { setMiss('Could not load that weekend. Check your connection.'); } };
-  useEffect(() => { navigation.setOptions({ title: c ? c.name : meeting.circuit_short_name }); fetchOutline(meeting.circuit_key).then((p) => (p ? setPts(p) : setFailed(true))).catch(() => setFailed(true)); }, []);
+  useEffect(() => { navigation.setOptions({ title: c ? c.name : meeting.circuit_short_name }); fetchOutline(circuitKeyOf(meeting)).then((p) => (p ? setPts(p) : setFailed(true))).catch(() => setFailed(true)); }, []);
   return (
     <Screen header={false}>
       <Grad color={colors.accent} from={0.2} to={0.02} style={{ padding: 14 }}>

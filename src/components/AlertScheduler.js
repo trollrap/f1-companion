@@ -10,6 +10,7 @@ import { useFavs } from '../hooks/useFavs';
 import { bdayItems } from '../lib/bdays';
 import { checkResults, syncResultTask } from '../lib/resultAlerts';
 import { checkNews } from '../lib/newsAlerts';
+import { SERVER_PUSH } from '../config';
 // Keeps the device's scheduled alerts in step with the next race and the user's preferences, on every launch.
 export default function AlertScheduler() {
   const season = useSeason(); const { prefs } = usePrefs();
@@ -17,7 +18,7 @@ export default function AlertScheduler() {
   // Tapping a news notification opens the story in the in-app reader (which has a link to the original). Also handles a tap that launched the app from closed.
   useEffect(() => {
     const n = notificationsModule(); if (!n) return undefined; let dead = false;
-    const open = (item, tries = 0) => { if (dead) return; if (navRef.isReady()) navRef.navigate('Article', { item }); else if (tries < 25) setTimeout(() => open(item, tries + 1), 400); };
+    const open = (item, tries = 0) => { if (dead) return; if (navRef.isReady()) navRef.navigate('Browser', { url: item.link }); else if (tries < 25) setTimeout(() => open(item, tries + 1), 400); };
     const go = async (resp) => {
       try {
         const id = resp && resp.notification && resp.notification.request && resp.notification.request.identifier; const d = resp && resp.notification.request.content.data;
@@ -50,6 +51,7 @@ export default function AlertScheduler() {
   // Results alerts: background task on or off with the switch, plus a check at launch and whenever the app comes back to the front.
   useEffect(() => {
     const anyNews = Object.values(prefs.opts?.newsAlerts || {}).some(Boolean);
+    if (SERVER_PUSH) { syncResultTask(false); return undefined; }
     syncResultTask(prefs.results || anyNews);
     if (!prefs.results && !anyNews) return undefined;
     const run = () => { checkResults().catch(() => {}); checkNews().catch(() => {}); };

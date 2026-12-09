@@ -12,14 +12,14 @@ import SeasonSwitch from '../components/SeasonSwitch';
 import { Alert } from '../lib/dialog';
 import { shareCalendar } from '../lib/ics';
 import CalendarPicker from '../components/CalendarPicker';
-import TrackMap from '../components/TrackMap';
+import TrackMap, { contrastOf } from '../components/TrackMap';
 import { useTeamColor } from '../hooks/useTeams';
 import { SprintBadge, Pill } from '../components/Badge';
 import { useSeason, useNow } from '../hooks/useSeason';
 import { useAsync } from '../hooks/useAsync';
 import { winnersByRound, jolpicaSchedule } from '../api/jolpica';
 import { scheduleToMeeting } from '../api/season';
-import { YEAR } from '../api/openf1';
+import { YEAR, NEXT_YEAR, circuitKeyOf } from '../api/openf1';
 import { wantOutlines, outlineFor, useOutlinesVersion } from '../lib/outlines';
 import { colors, alpha } from '../theme';
 import { placeLine, shortRange, monthLabel, shortName, flag, daysUntil } from '../lib/time';
@@ -52,7 +52,7 @@ export default function CalendarScreen({ navigation }) {
   useEffect(() => { if (cur && races?.length && did.current !== nextKey) { did.current = nextKey; const t = setTimeout(() => scroller.current?.scrollTo({ y: target, animated: false }), 60); return () => clearTimeout(t); } }, [races, target, cur, nextKey]);
   useEffect(() => { // track maps: next race first, then outward
     if (!cur || !races) return; const ni = Math.max(0, races.findIndex((r) => r.meeting_key === nextKey));
-    wantOutlines([...races].sort((a, b) => Math.abs(races.indexOf(a) - ni) - Math.abs(races.indexOf(b) - ni)).map((r) => r.circuit_key));
+    wantOutlines([...races].sort((a, b) => Math.abs(races.indexOf(a) - ni) - Math.abs(races.indexOf(b) - ni)).map((r) => circuitKeyOf(r)));
   }, [races, cur, nextKey]);
   if (cur && season.status !== 'ready') return <Screen scrollRef={scroller}><Skeleton /></Screen>;
   const w = spoil ? {} : (win.v || {});
@@ -63,7 +63,7 @@ export default function CalendarScreen({ navigation }) {
     <Screen scrollRef={scroller}>
       {spoil ? <Pressable accessibilityRole="button" accessibilityLabel="Winners hidden. Tap to reveal." onPress={() => reveal('calendar')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line, marginBottom: 8 }}><Ionicons name="eye-off-outline" size={20} color={colors.muted} /><Text style={{ color: colors.muted, fontWeight: '700', flex: 1 }}>Winners hidden. Tap to reveal.</Text></Pressable> : null}
       <CalendarPicker visible={pickCal} onClose={() => setPickCal(false)} onDone={(k) => { setPickCal(false); go(k); }} />
-      <SeasonSwitch year={year} onChange={setYear} max={YEAR + 1} />
+      <SeasonSwitch year={year} onChange={setYear} max={NEXT_YEAR} />
       {year === YEAR ? (<Pressable accessibilityRole="button" accessibilityLabel="Add upcoming sessions to your calendar" onPress={() => setPickCal(true)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 18, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line }, pressed && { opacity: 0.8 }]}><Ionicons name="calendar-outline" size={16} color={colors.accentText} /><Text style={{ color: colors.fg, fontWeight: '700', fontSize: 13 }}>Add to my calendar</Text></Pressable>) : null}
       {!cur && past.loading && <Skeleton rows={5} />}
       {!cur && past.error && <ErrorNote error={past.error} onRetry={past.reload} />}
@@ -73,7 +73,7 @@ export default function CalendarScreen({ navigation }) {
           {g.items.map((r) => {
             const done = cur ? Date.parse(r.date_end) < now : true, live = cur && !done && Date.parse(r.date_start) <= now;
             const isNext = cur && !live && !done && r.meeting_key === upKey;
-            const wn = w[Number(r.round)], wcol = done && wn?.teamId ? tc(wn.teamId) : null, pts = cur ? outlineFor(r.circuit_key) : null;
+            const wn = w[Number(r.round)], wcol = done && wn?.teamId ? tc(wn.teamId) : null, pts = cur ? outlineFor(circuitKeyOf(r)) : null;
             const body = (<>
               <View style={[s.rn, (isNext || live) && { backgroundColor: alpha(colors.accent, 0.3) }, wcol && { backgroundColor: alpha(wcol, 0.34) }]}><Text style={[s.rb, (isNext || live) && { color: colors.fg }]}>{`R${r.round}`}</Text></View>
               <View style={{ flex: 1, gap: 1 }}>
@@ -87,7 +87,7 @@ export default function CalendarScreen({ navigation }) {
             </>);
             const map = pts ? (
               <View pointerEvents="none" style={s.map}>
-                <TrackMap pts={pts} width={150} height={CARD - 12} stroke={2.2} opacity={0.5} fade />
+                <TrackMap pts={pts} width={150} height={CARD - 12} stroke={2.2} opacity={0.75} fade color={wcol ? contrastOf(wcol) : colors.fg} />
               </View>) : null;
             const card = wcol
               ? <Grad color={wcol} from={0.42} to={0.05} dir="h" radius={22} border={0.4} style={s.card}>{map}{body}</Grad>

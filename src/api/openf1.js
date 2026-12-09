@@ -3,8 +3,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { cachedJSON, liveJSON, HOUR, DAY } from '../lib/cache';
 import { nicePart, splitName } from '../lib/names';
+import { circuitFor } from '../data/circuits';
+import { STATIC_OUTLINES } from '../data/staticOutlines';
 export const OPENF1 = 'https://api.openf1.org/v1';
-export const YEAR = 2026;
+// The current season. It switches by itself on 1 January 2027 (the app picks it up the next time it starts). Until then the app shows 2026 and offers 2027 as the next season.
+export const YEAR = new Date().getFullYear() >= 2027 ? 2027 : 2026;
+export const NEXT_YEAR = Math.min(YEAR + 1, 2027); // there is no data beyond 2027 yet, so in 2027 there is no "next season" to show
 const get = (path, ttl) => cachedJSON(`${OPENF1}${path}`, ttl);
 
 export async function openf1Season() {
@@ -28,8 +32,18 @@ export async function fetchSessions(meetingKey) {
   return s.filter((x) => !x.is_cancelled).sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
 }
 // Real track outline: one clean lap of a past race at this circuit, plotted from x/y samples (about 3.7 per second).
+// A meeting from the timing service carries its own circuit key. A meeting from the schedule (a new season, not yet on the timing service) does not, so the circuit
+// is recognised by name and its map is found through an earlier season, or from the bundled outline.
+export const circuitKeyOf = (m) => { if (!m) return null; if (m.circuit_key) return m.circuit_key; const c = circuitFor(m); return c ? `c:${c.key}` : null; };
 export async function fetchOutline(circuitKey) {
   if (!circuitKey) return null;
+  if (typeof circuitKey === 'string' && circuitKey.startsWith('c:')) {
+    const ck = circuitKey.slice(2); if (STATIC_OUTLINES[ck]) return STATIC_OUTLINES[ck];
+    for (const y of [2026, 2025, 2024]) {
+      try { const ms = await get(`/meetings?year=${y}`, 7 * DAY); const hit = Array.isArray(ms) && ms.find((m) => { const c = circuitFor(m); return c && c.key === ck; }); if (hit) { const p = await fetchOutline(hit.circuit_key); if (p && p.length > 20) return p; } } catch {}
+    }
+    return null;
+  }
   const all = await get(`/sessions?circuit_key=${circuitKey}&session_name=Race`, 7 * DAY);
   const sess = all.filter((x) => Date.parse(x.date_end) < Date.now()).sort((a, b) => Date.parse(b.date_start) - Date.parse(a.date_start))[0];
   if (!sess) return null;

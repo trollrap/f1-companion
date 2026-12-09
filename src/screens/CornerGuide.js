@@ -7,7 +7,7 @@ import Skeleton from '../components/Skeleton';
 import Dropdown from '../components/Dropdown';
 import { StatHeader } from '../components/StatRows';
 import { useAsync } from '../hooks/useAsync';
-import { openf1Season, fetchOutline } from '../api/openf1';
+import { openf1Season, fetchOutline, circuitKeyOf } from '../api/openf1';
 import { circuitFor } from '../data/circuits';
 import { fitOutline, analyseCorners } from '../lib/corners';
 import { colors, alpha } from '../theme';
@@ -74,7 +74,7 @@ export default function CornerGuideScreen({ route }) {
   const season = useAsync(() => openf1Season(), []); const races = season.v || [];
   useEffect(() => { if (races.length && !key) setKey(races[0].meeting_key); }, [races.length]);
   const m = races.find((x) => x.meeting_key === key); const c = m ? circuitFor(m) : null;
-  const out = useAsync(() => (m ? fetchOutline(m.circuit_key) : Promise.resolve(null)), [key, races.length]);
+  const out = useAsync(() => (m ? fetchOutline(circuitKeyOf(m)) : Promise.resolve(null)), [key, races.length]);
   return (
     <Screen header={false}>
       <StatHeader title="Corner guide" icon="trail-sign" color={colors.good} note="Every bend of a circuit on its real outline: numbered from the start line, left or right, slow, medium or fast." />

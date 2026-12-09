@@ -27,7 +27,8 @@ import CalendarScreen from './screens/CalendarScreen';
 import StandingsScreen from './screens/StandingsScreen';
 import PaddockScreen from './screens/PaddockScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
-import NewsScreen, { ArticleScreen } from './screens/NewsScreen';
+import NewsScreen from './screens/NewsScreen';
+import BrowserScreen from './screens/BrowserScreen';
 import RaceDetailScreen from './screens/RaceDetailScreen';
 import RoundScreen from './screens/RoundScreen';
 import CircuitScreen from './screens/CircuitScreen';
@@ -316,7 +317,8 @@ function Shell() {
               <Stack.Screen name="FantasyDriver" getComponent={() => guardScreen(require('./screens/FantasyScreens').FantasyDriver, 'FantasyDriver')} options={{ title: 'Driver' }} />
               <Stack.Screen name="FantasyTransfers" getComponent={() => guardScreen(require('./screens/FantasyScreens').FantasyTransfers, 'FantasyTransfers')} options={{ title: 'Transfers' }} />
               <Stack.Screen name="SavedNews" getComponent={() => guardScreen(require('./screens/NewsScreen').SavedNewsScreen, 'SavedNewsScreen')} options={{ title: tr('Saved articles') }} />
-              <Stack.Screen name="Article" component={guardScreen(ArticleScreen, 'ArticleScreen')} options={{ title: tr('News') }} />
+              <Stack.Screen name="Article" component={guardScreen(BrowserScreen, 'BrowserScreen')} options={{ headerShown: false }} />
+              <Stack.Screen name="Browser" component={guardScreen(BrowserScreen, 'BrowserScreen')} options={{ headerShown: false }} />
               <Stack.Screen name="Settings" component={guardScreen(SettingsScreen, 'SettingsScreen')} options={{ title: tr('Settings') }} />
               </Stack.Navigator>
             )}

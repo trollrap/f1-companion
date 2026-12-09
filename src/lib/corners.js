@@ -41,12 +41,24 @@ export function analyseCorners(P, lengthM, turns) {
   };
   // With the official turn count known, more sensitive settings are tried until at least that many bends are found, then the weakest are dropped,
   // so the count always equals the official number of turns.
-  const LEVELS = [[380, 22, 5], [380, 16, 5], [520, 14, 4], [700, 11, 3], [1000, 9, 2], [1400, 7, 2]];
-  let corners = null;
-  if (turns > 0) { for (const lv of LEVELS) { const c = detect(...lv); if (c && c.length >= turns) { corners = c; break; } if (c && (!corners || c.length > corners.length)) corners = c; } }
-  else corners = detect(...LEVELS[0]);
-  if (!corners) return null;
-  while (turns > 0 && corners.length > turns) { let w = 0; corners.forEach((c, i) => { if (c.a < corners[w].a) w = i; }); corners.splice(w, 1); }
+  // With the official number of turns known, the strongest N turning points of the lap are the corners: the shape of the lap decides where they are,
+  // the official count decides how many. (Counting by threshold never matched the real numbers.)
+  const byPeaks = (count) => {
+    const a = sm.map(Math.abs); const found = [];
+    for (const [win, sepDiv] of [[3, 3], [2, 4], [1, 6]]) {
+      const cand = []; for (let i = 0; i < N; i++) { let ok = a[i] > 1e-4; for (let k = -win; ok && k <= win; k++) if (k && a[(i + k + N) % N] > a[i]) ok = false; if (ok) cand.push(i); }
+      cand.sort((x, y) => a[y] - a[x]); const sep = Math.max(2, Math.floor(N / (count * sepDiv)));
+      const pick = []; for (const i of cand) { if (pick.length >= count) break; if (pick.every((j) => Math.min(Math.abs(i - j), N - Math.abs(i - j)) >= sep)) pick.push(i); }
+      if (pick.length > found.length) { found.length = 0; found.push(...pick); } if (found.length >= count) break;
+    }
+    return found.map((pk) => {
+      const sg = Math.sign(sm[pk]); let lo = 0, hi = 0; while (lo < 24 && Math.sign(sm[(pk - lo - 1 + N) % N]) === sg && a[(pk - lo - 1 + N) % N] > 0.3 * a[pk]) lo++; while (hi < 24 && Math.sign(sm[(pk + hi + 1) % N]) === sg && a[(pk + hi + 1) % N] > 0.3 * a[pk]) hi++;
+      let ang = 0; for (let k = -lo; k <= hi; k++) ang += d0[(pk + k + N) % N]; const deg = Math.abs(ang) * 180 / Math.PI; const n = lo + hi + 1; const lenM = n * step; const rad = lenM / Math.max(0.05, Math.abs(ang));
+      return { a: deg, dir: ang > 0 ? 'right' : 'left', radius: rad, kind: rad < 70 ? 'slow' : rad < 170 ? 'medium' : 'fast', x: R[pk][0], y: R[pk][1], idx: [(pk - lo + N) % N, (pk + hi) % N], lenM };
+    });
+  };
+  let corners = turns > 0 ? byPeaks(turns) : detect(380, 22, 5);
+  if (!corners || !corners.length) return null;
   // number them from the start line (smallest distance after the line first)
   corners.sort((a, b) => ((a.idx[0] - 0 + N) % N) - ((b.idx[0] - 0 + N) % N));
   corners.forEach((c, i) => { c.n = i + 1; c.atM = Math.round((c.idx[0] / N) * L); });

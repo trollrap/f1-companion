@@ -8,7 +8,8 @@ const hex = (c) => (/^#[0-9a-fA-F]{6}$/.test(String(c)) ? c : '#8E96A4');
 const BG = '#14171D', LINE = '#262B35', FG = '#F4F6F8', MUTED = '#8E96A4', ACCENT = '#F43F4B';
 const root = (extra) => ({ width: 'match_parent', height: 'match_parent', backgroundColor: BG, borderRadius: 24, padding: 14, borderWidth: 1, borderColor: LINE, ...extra });
 const Label = ({ text, color = MUTED }) => <TextWidget text={text} style={{ fontSize: 11, fontWeight: '700', color, letterSpacing: 1.2 }} />;
-const Stale = ({ s }) => (s && s.stale ? <TextWidget text="Saved copy, no connection" style={{ fontSize: 10, color: MUTED }} /> : null);
+// A widget component must never return null (the widget library reads .type of every child and crashes), so a fresh copy draws a one-pixel space instead.
+const Stale = ({ s }) => <TextWidget text={s && s.stale ? 'Saved copy, no connection' : ' '} style={{ fontSize: s && s.stale ? 10 : 1, color: MUTED }} />;
 const empty = (title, line) => (
   <FlexWidget clickAction="OPEN_APP" style={root({ flexDirection: 'column', justifyContent: 'center' })}>
     <Label text={title} /><TextWidget text={line} style={{ fontSize: 14, color: FG, marginTop: 4 }} maxLines={3} />

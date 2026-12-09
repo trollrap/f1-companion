@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TextInput, Pressable, ScrollView, Switch } from 'react-native';
+import { View, Pressable, ScrollView, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,6 +7,8 @@ import { Text } from '../components/Text';
 import Reveal from '../components/Reveal';
 import Press from '../components/Press';
 import { usePrefs } from '../hooks/usePrefs';
+import ProfileFields from '../components/ProfileFields';
+import { useProfile } from '../components/Avatar';
 import { ensurePermission, notificationsAvailable } from '../lib/notifications';
 import { colors, alpha } from '../theme';
 
@@ -19,13 +21,13 @@ const FEATURES = [
 ];
 // Shown once, on the first launch: what the app does, a name (kept on the phone only) and the permissions it uses.
 export default function WelcomeScreen() {
-  const { setOpts } = usePrefs(); const [step, setStep] = useState(0); const [name, setName] = useState(''); const [notif, setNotif] = useState(false); const [note, setNote] = useState('');
+  const { setOpts } = usePrefs(); const [step, setStep] = useState(0); const [profile] = useProfile(); const name = profile.name; const [notif, setNotif] = useState(false); const [note, setNote] = useState('');
   const finish = () => setOpts({ name: name.trim().slice(0, 24), welcomed: true });
   const Next = ({ label, onPress }) => (<Press onPress={onPress}><View style={{ height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accent }}><Text style={{ color: colors.onAccent, fontWeight: '800', fontSize: 18 }}>{label}</Text></View></Press>);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <LinearGradient pointerEvents="none" colors={[alpha(colors.accent, 0.35), 'transparent']} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 320 }} />
-      <ScrollView contentContainerStyle={{ padding: 22, paddingTop: 40, gap: 18, flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ padding: 22, paddingTop: 40, gap: 18, flexGrow: 1 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets showsVerticalScrollIndicator={false}>
         {step === 0 && (<>
           <Reveal><Text style={{ color: colors.accentText, fontFamily: 'label', fontSize: 13, letterSpacing: 3 }}>WELCOME</Text></Reveal>
           <Reveal index={1}><Text style={{ color: colors.fg, fontSize: 42, fontWeight: '800', lineHeight: 46 }}>F1 Companion</Text></Reveal>
@@ -40,10 +42,10 @@ export default function WelcomeScreen() {
           <View style={{ flex: 1 }} /><Next label="Let's go" onPress={() => setStep(1)} />
         </>)}
         {step === 1 && (<>
-          <Reveal><Text style={{ color: colors.fg, fontSize: 32, fontWeight: '800', fontStyle: 'italic' }}>What should we call you?</Text></Reveal>
-          <Reveal index={1}><Text style={{ color: colors.muted, fontSize: 17 }}>Your name stays on this phone. It is used for greetings and as the default name of your driver in Fun.</Text></Reveal>
-          <Reveal index={2}><TextInput value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={colors.muted} maxLength={24} autoFocus style={{ height: 56, borderRadius: 16, paddingHorizontal: 16, color: colors.fg, fontSize: 20, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.accent }} /></Reveal>
-          <View style={{ flex: 1 }} /><Next label={name.trim() ? 'Continue' : 'Skip'} onPress={() => setStep(2)} />
+          <Reveal><Text style={{ color: colors.fg, fontSize: 32, fontWeight: '800', fontStyle: 'italic' }}>Make it yours</Text></Reveal>
+          <Reveal index={1}><Text style={{ color: colors.muted, fontSize: 17 }}>All of this stays on this phone. You can change or skip any of it, and find the same questions later under My profile.</Text></Reveal>
+          <ProfileFields />
+          <View style={{ flex: 1 }} /><Next label={profile.name.trim() ? 'Continue' : 'Skip'} onPress={() => setStep(2)} />
         </>)}
         {step === 2 && (<>
           <Reveal><Text style={{ color: colors.fg, fontSize: 32, fontWeight: '800', fontStyle: 'italic' }}>Stay in the loop</Text></Reveal>

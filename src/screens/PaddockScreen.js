@@ -14,7 +14,7 @@ import { useAsync } from '../hooks/useAsync';
 import { useFavs } from '../hooks/useFavs';
 import { usePaddockMeta } from '../hooks/useTeams';
 import { driverStandings, constructorStandings, lineups, allDrivers, allConstructors, driverTeamsList } from '../api/jolpica';
-import { YEAR } from '../api/openf1';
+import { YEAR, NEXT_YEAR } from '../api/openf1';
 import Press from '../components/Press';
 import { colors } from '../theme';
 
@@ -66,10 +66,10 @@ export default function PaddockScreen({ navigation }) {
         <Pressable key={`t${x.teamId}`} onPress={() => navigation.navigate('Team', { teamId: x.teamId, name: x.name })} style={({ pressed }) => [s.hit, pressed && { opacity: 0.7 }]}>
           <TeamBadge teamId={x.teamId} name={x.name} size={26} /><View style={{ flex: 1 }}><Text style={s.hitT}>{x.name}</Text><Text style={s.hitS}>{`Team · ${x.nationality || ''}`}</Text></View><Ionicons name="chevron-forward" size={16} color={colors.muted} />
         </Pressable>))}
-      {!searching && seg === 'drivers' && (
+      {!searching && seg === 'drivers' && NEXT_YEAR > YEAR && (
         <Press onPress={() => navigation.navigate('Grid')}>
           <View style={{ height: 48, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.accentSoft, borderWidth: 1, borderColor: colors.accent }}>
-            <Ionicons name="people-outline" size={18} color={colors.accentText} /><Text style={{ color: colors.fg, fontWeight: '700', fontSize: 16 }}>{`View the ${YEAR + 1} grid`}</Text>
+            <Ionicons name="people-outline" size={18} color={colors.accentText} /><Text style={{ color: colors.fg, fontWeight: '700', fontSize: 16 }}>{`View the ${NEXT_YEAR} grid`}</Text>
           </View>
         </Press>)}
       {!searching && (st.loading || lu.loading) && <Skeleton rows={4} />}
